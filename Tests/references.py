@@ -15,12 +15,14 @@ BLOCKED = {
     "d6e0048f0d77b76445ee2d324ed4a54e475d9cdc36772e7c275293f1568e000e",
     "6dcc0ee7c25b65d2913f62a24c232306deda69d8589bfcbdf53c4b430673fdfe",
 }
-LOCAL = re.compile(r"/(?:home|users)/|\bMF-[0-9]+|private\s+repo", re.I)
+LOCAL = re.compile(r"/(?:home|users)/|private\s+repo", re.I)
+# Allow common encoding, license and Lean projection expressions.
+TICKET = re.compile(r"\b(?!(?:utf-8|apache-2|license-2|tonat-1)\b)[a-z]{2,}-[0-9]+", re.I)
 REPOSITORY = re.compile(r"github\.com[/:]([\w.-]+/[\w.-]+)", re.I)
 
 
 def unsafe(text):
-    if LOCAL.search(text):
+    if LOCAL.search(text) or TICKET.search(text):
         return True
     for repo in REPOSITORY.findall(text.lower()):
         if repo.removesuffix(".git") != "huru-io/queens" and not repo.startswith(
