@@ -1,0 +1,6 @@
+Queens
+Copyright 2026 J. and Huru
+
+This distribution contains the Lean proofs and supporting checks for
+N-Queens completion bounds. Its count cross-check uses the generating
+function for OEIS A108792, revision 29 (https://oeis.org/A108792).
