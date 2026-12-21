@@ -23,7 +23,7 @@ Use Lean 4.35.0 and the pinned Mathlib revision. Add this to your project's `lak
 [[require]]
 name = "queens"
 git = "https://github.com/huru-io/queens.git"
-rev = "v0.1.0"
+rev = "v0.1.1"
 ```
 
 Run `lake update queens` and commit the resolved manifest. Try this in a Lean file with `lake env lean Example.lean`.
@@ -40,10 +40,12 @@ example : Queens.validPlacement [1, 3, 0, 2] = true := Queens.fourQueens
 With Git, elan and Python 3 installed, run the [CI checks](.github/workflows/ci.yml) from a clean checkout of the Queens repository.
 
 ```sh
+python3 Tests/references.py
 lean --version
 lake exe cache get
 lake build
 python3 Tests/counts.py
+python3 Tests/rotations.py
 lake env lean -DwarningAsError=true Tests/Smoke.lean
 lake env lean -DwarningAsError=true Tests/Axioms.lean
 git diff --exit-code HEAD -- lean-toolchain lakefile.toml lake-manifest.json
@@ -69,10 +71,11 @@ git diff --exit-code HEAD -- lean-toolchain lakefile.toml lake-manifest.json
 
 * [Can these queens stay?](docs/completion.md) walks through two starts on a tiny board.
 * [What do the counts count?](docs/counts.md) explains why rotating a board matters.
+* [Which boards stay the same when turned?](docs/rotations.md) works through a five-queen example and checks the rotation counts.
 
 ## Citation and license
 
-J. and Huru (2026). *Queens. N-Queens completion bounds*, v0.1.0. See [CITATION.cff](CITATION.cff) and include the revision and declaration you used.
+J. and Huru (2026). *Queens. N-Queens completion bounds*, v0.1.1. See [CITATION.cff](CITATION.cff) and include the revision and declaration you used.
 
 Licensed under [Apache 2.0](LICENSE). See [NOTICE](NOTICE) for attribution.
 
