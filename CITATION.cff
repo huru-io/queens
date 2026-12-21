@@ -5,8 +5,8 @@ type: software
 authors:
   - name: "J."
   - name: "Huru"
-version: "0.1.0"
+version: "0.1.1"
 date-released: "2026-12-21"
 license: Apache-2.0
 repository-code: "https://github.com/huru-io/queens"
-url: "https://github.com/huru-io/queens/tree/v0.1.0"
+url: "https://github.com/huru-io/queens/tree/v0.1.1"

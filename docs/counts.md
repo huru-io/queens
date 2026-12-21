@@ -8,4 +8,4 @@ For side 25 the supplied counts include 26,116 starts unchanged by a half turn a
 
     (190849299076 + 26116 + 2 × 132) / 8 = 23856165682
 
-Lean checks this arithmetic for sides 25 through 28 and sums the four board counts to 1,648,766,872,888. A [Python check](../Tests/counts.py) independently computes the board counts from the generating function for [OEIS A108792](https://oeis.org/A108792). The rotation counts remain inputs. Neither check establishes how many starts extend to full solutions.
+Lean checks this arithmetic for sides 25 through 28 and sums the four board counts to 1,648,766,872,888. A [Python check](../Tests/counts.py) independently computes the board counts from the generating function for [OEIS A108792](https://oeis.org/A108792). The [rotation checker](rotations.md) recomputes the rotation inputs separately. None of these checks establishes how many starts extend to full solutions.
