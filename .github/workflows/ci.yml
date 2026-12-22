@@ -6,7 +6,7 @@ env:
   LEAN_NUM_THREADS: "2"
 jobs:
   verify:
-    runs-on: [self-hosted, linux, x64, math-ci]
+    runs-on: [self-hosted, public-ephemeral]
     timeout-minutes: 45
     steps:
       - name: Require a low-priority runner
