@@ -30,16 +30,16 @@
 
 \title[Formally verified bounds for the $n$-queens completion threshold]{Formally verified bounds for the\\ $n$-queens completion threshold}
 \author{J., Huru}
-\date{Draft of 18 December 2026}
+\date{Draft of 22 December 2026}
 
 \begin{document}
 
 \begin{abstract}
-A legal placement of $k$ queens on the $n\times n$ board extends if $n-k$ further queens can be added so that no two of the $n$ queens attack each other. Let $\qc(n)$ be the largest $k$ such that every legal placement of at most $k$ queens extends, and $\qcf(n)\ge\qc(n)$ its fractional analogue. Glock, Munh\'a Correia and Sudakov proved $n/60\le\qc(n)\le n/4$ for large $n$ and sharpened the upper bound to $0.241n$; Nielsen recently obtained $\qc(n)<0.216n$. We prove that for all sufficiently large $n$ every legal placement of at most $0.10168n$ queens extends, and that for every $n\ge 441$ there is a central legal placement of fewer than $\alpha n+53$ queens with no fractional completion, where $\alpha=1/(3+\sqrt{1496/507})=0.2119651\ldots$. Hence
+A legal placement of $k$ queens on the $n\times n$ board extends if $n-k$ further queens can be added so that no two of the $n$ queens attack each other. Let $\qc(n)$ be the largest $k$ such that every legal placement of at most $k$ queens extends, and $\qcf(n)\ge\qc(n)$ its fractional analogue. Glock, Munh\'a Correia and Sudakov proved $n/60\le\qc(n)\le n/4$ for large $n$ and sharpened the upper bound to $0.241n$; Nielsen recently obtained $\qc(n)<0.216n$. We prove that for all sufficiently large $n$ every legal placement of at most $0.1123095n$ queens extends, and that for every $n\ge 441$ there is a central legal placement of fewer than $\alpha n+53$ queens with no fractional completion, where $\alpha=1/(3+\sqrt{1496/507})=0.2119651\ldots$. Hence
 \[
-0.10168\le\liminf_{n\to\infty}\frac{\qc(n)}{n}\le\limsup_{n\to\infty}\frac{\qcf(n)}{n}\le\alpha<0.211966 .
+0.1123095\le\liminf_{n\to\infty}\frac{\qc(n)}{n}\le\limsup_{n\to\infty}\frac{\qcf(n)}{n}\le\alpha<0.211966 .
 \]
-The lower bound uses a finite weight table on ranks, an additive repair of the mass lost to occupied diagonals, and a deterministic rounding procedure in place of random sampling. The upper bound uses a central configuration built as a product of an order 13 solution with a toroidal solution, which has smaller diagonal offsets than the configurations used before. Both bounds, including the rounding step, are verified in Lean~4 with Mathlib, with only the standard axioms. The cutoff for the lower bound produced by the formal proof is astronomically large; the upper bound holds from $n=441$, with the decimal form $0.211966n$ verified for $n\ge 61\,030\,304$.
+We construct fractional weights on an enlarged cyclic board. A Fourier estimate for the deleted lines gives a uniform margin beyond one ninth. We then round the weights deterministically on the original square. The upper bound uses a central configuration built as a product of an order 13 solution with a toroidal solution, which has smaller diagonal offsets than the configurations used before. Both bounds, including the rounding step, are verified in Lean~4 with Mathlib, with only the standard axioms. We give no numerical starting size for the lower bound. The upper bound holds from $n=441$, with the decimal form $0.211966n$ verified for $n\ge 61\,030\,304$.
 \end{abstract}
 
 \maketitle
@@ -59,7 +59,7 @@ Gent, Jefferson and Nightingale~\cite{GJN} showed that deciding whether a given 
 \subsection{Results}
 
 \begin{theorem}[Lower bound]\label{thm:lower}
-There is $N_0$ such that for every $n\ge N_0$, every legal placement of at most $0.10168n=\tfrac{1271}{12500}n$ queens on the $n\times n$ board extends to an $n$-queens solution. In particular $\qc(n)\ge\lfloor 0.10168n\rfloor$ for $n\ge N_0$.
+There is $N_0$ such that for every $n\ge N_0$, every legal placement of at most $0.1123095n=\tfrac{1123095}{10000000}n$ queens on the $n\times n$ board extends to an $n$-queens solution. In particular $\qc(n)\ge\lfloor 0.1123095n\rfloor$ for $n\ge N_0$.
 \end{theorem}
 
 \begin{theorem}[Upper bound]\label{thm:upper}
@@ -71,7 +71,7 @@ Moreover the placement has fewer than $0.212n$ queens for $n\ge 1\,520\,000$ and
 \end{theorem}
 
 \begin{corollary}\label{cor}
-$0.10168\le\liminf\qc(n)/n\le\limsup\qcf(n)/n\le\alpha<0.211966$.
+$0.1123095\le\liminf\qc(n)/n\le\limsup\qcf(n)/n\le\alpha<0.211966$.
 \end{corollary}
 
 Table~\ref{tab:compare} compares these with the previous bounds.
@@ -85,7 +85,7 @@ Table~\ref{tab:compare} compares these with the previous bounds.
 Glock--Munh\'a Correia--Sudakov~\cite{GMS} & $1/60\approx0.01667$ & $1/4$; $0.241$ \\
 Eitelmann~\cite{Eit} (thesis) & $1/52\approx0.01923$ & \\
 Nielsen~\cite{Nie} & & $0.216$ \\
-This paper & $0.10168$ & $\alpha=0.2119651\ldots$ \\
+This paper & $0.1123095$ & $\alpha=0.2119651\ldots$ \\
 \bottomrule
 \end{tabular}
 \caption{Asymptotic bounds on the completion threshold. All upper bounds listed also bound $\qcf(n)/n$.}\label{tab:compare}
@@ -93,13 +93,13 @@ This paper & $0.10168$ & $\alpha=0.2119651\ldots$ \\
 
 Two features of the upper bound are worth stating plainly. The blocking placement is central: its queens occupy a square block of side $m$ in the middle of the board, as in~\cite{GMS,Nie}. And the obstruction is fractional: the placement has no fractional completion, which implies it has no completion. The improvement over~\cite{Nie} comes from the choice of central configuration (Section~\ref{sec:perm}), not from a new weighting: the dual weights of Section~\ref{sec:dual} are of the same general kind as in~\cite{GMS,Nie}.
 
-For the lower bound, we follow the overall plan of~\cite{GMS} (fractional weights, then rounding) but change both halves. The fractional half (Section~\ref{sec:frac}) uses a fixed $64\times64$ table on ranks of the free rows and columns, rescaled to the board, and restores the weight lost to diagonals through the queens by an explicit additive iteration. The rounding half (Section~\ref{sec:round}) is deterministic: it replaces the random sampling and reservation of~\cite{GMS} by an averaging argument for the split into main and reserve cells, a potential-function packing, and four-cell augmenting walks.
+We first give a construction at $0.10168n$ based on a table of weights on the ranks of free rows and columns. It illustrates the two ingredients needed for deterministic rounding: slack on every diagonal and a bound on each individual weight. The table method has a ceiling below $n/9$. To pass it we use a different construction. On a slightly larger cyclic board, pairs of line families meet in a particularly simple way. Comparing the values on lines that meet at deleted cells recovers enough weight to reach $0.1123095n$. The same rounding principle applies to both constructions.
 
 \subsection{Formal verification}
-Both theorems are proved in Lean~4~\cite{Lean4} with Mathlib~\cite{Mathlib}. The formal statements, the definitions they use, and the precise list of what is and is not checked are in Section~\ref{sec:formal}. In short: Theorem~\ref{thm:lower} is checked in full, including the rounding step, with an existentially quantified cutoff $N_0$ whose value, if extracted, is astronomically large (its logarithm is about $4C$, with $C\approx1.27\times10^{141}$). Theorem~\ref{thm:upper} is checked for ordinary completions and for fractional completions with rational weights; the reduction from real to rational weights (Lemma~\ref{lem:rational}) is standard and is proved by hand only. All headline theorems depend only on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+Both theorems are proved in Lean~4~\cite{Lean4} with Mathlib~\cite{Mathlib}. The formal statements, the definitions they use, and the precise list of what is and is not checked are in Section~\ref{sec:formal}. Theorem~\ref{thm:lower} is checked in full, including rounding, with a single existential cutoff for all the permitted placements. Theorem~\ref{thm:upper} is checked for ordinary completions and for fractional completions with rational weights; the reduction from real to rational weights (Lemma~\ref{lem:rational}) is standard and is proved by hand only. All headline theorems depend only on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
 
 \subsection{Organization}
-Section~\ref{sec:upper} proves Theorem~\ref{thm:upper}. Section~\ref{sec:frac} constructs fractional weights for the lower bound, and Section~\ref{sec:round} rounds them. Section~\ref{sec:formal} describes the formalization. Section~\ref{sec:open} lists open questions.
+Section~\ref{sec:upper} proves Theorem~\ref{thm:upper}. Sections~\ref{sec:frac} and~\ref{sec:round} give the table construction and deterministic rounding. Section~\ref{sec:joint} replaces the table by a line system and proves Theorem~\ref{thm:lower}. Section~\ref{sec:formal} describes the formalization. Section~\ref{sec:open} lists open questions.
 
 \section{The upper bound}\label{sec:upper}
 
@@ -223,7 +223,7 @@ For a central configuration with energy $E=cm^2+O(m)$, the leading term of~\eqre
 
 Nielsen~\cite[p.~8]{Nie} suggests two refinements of the dual weights: keeping only the largest weights per line family, and adding row and column constraints. Neither changes our bound. After adding $h$ to each free axis weight and dividing all weights by $2h$ the weights form a nonnegative cover, and each diagonal family has $2h-1-m\le t-1$ positive entries after the occupied labels are deleted, so keeping the largest $n-m$ entries per family changes nothing. We make no optimality claim about unrestricted covers, central configurations, or the threshold itself.
 
-\section{The lower bound: fractional weights}\label{sec:frac}
+\section{The table construction at 10.168 percent}\label{sec:frac}
 
 Fix a legal placement of $k\le\rho n$ queens, $\rho=1271/12500=0.10168$. Put $m=n-k$; the free rows and free columns are those without a queen, $m$ of each. Order each set by coordinate and refer to the position of a free row or column in this order as its \emph{rank}. A free cell is a pair (free row, free column) sharing no diagonal with a queen.
 
@@ -254,7 +254,7 @@ The margin between the axis level $Ak_0+t$ and the largest diagonal load is at l
 \[
 G=A-D-\frac{eD}{1-2e}=\frac{79456}{1229}\approx64.65>0 .
 \]
-The condition $G>0$ (with $e<1/4$) is equivalent to $\rho<(A-D)/(5A-3D)=3309387/32547040=0.10168012\ldots$; our rate $0.10168$ lies just inside.
+The condition $G>0$ (with $e<1/4$) is equivalent to $\rho<(A-D)/(5A-3D)=3309387/32547040=0.10168012\ldots$; the table rate $0.10168$ lies just inside.
 
 \subsection{The normalized board weights}
 Dividing by the appropriate integer scale, the formal development (\lean{SparseRefundBoard}) produces, for every legal placement with $100000k\le10168n$ and $m\ge2\cdot10^9$, nonnegative weights on the free cells, all at most one, and a level $T$ with $m/10\le T\le m$ such that
@@ -266,7 +266,7 @@ Dividing by the appropriate integer scale, the formal development (\lean{SparseR
 The diagonal slack is a fixed proportion of $T$: at least $T/(12U)$ for large $m$.
 
 \begin{remark}[A ceiling for this table method]
-For any square table, a second-moment argument (not formalized) gives $A/D\le\sqrt{2-1/s^2}$ for side $s$, so this method cannot pass $\rho=(\sqrt2-1)/(5\sqrt2-3)=0.1017456\ldots$. A $128\times128$ table, checked by computer but not formalized, reaches $0.101727$ in the fractional step; we do not claim that rate here.
+For any square table, a second-moment argument (not formalized) gives $A/D\le\sqrt{2-1/s^2}$ for side $s$, so this method cannot pass $\rho=(\sqrt2-1)/(5\sqrt2-3)=0.1017456\ldots$. A $128\times128$ table, checked by computer but not formalized, reaches $0.101727$ in the fractional step; we do not rely on that computation.
 \end{remark}
 
 \section{The lower bound: deterministic rounding}\label{sec:round}
@@ -278,7 +278,7 @@ A \emph{frame} of size $m$ consists of $m$ rows and $m$ columns with injective i
 Let $E$ be a set of cells of a frame of size $m$ such that each row and each column has at least $(1/2+\gamma)m$ cells of $E$. Let $0\le w\le1$ be weights on $E$ whose row and column sums are within $\ell$ of $T$ and whose diagonal sums are at most $(1-p)^2T$. Under explicit numerical side conditions on $m,T,p,\ell,\gamma$ and auxiliary constants, there is a rainbow set of $m$ cells inside $E$.
 \end{theorem}
 
-We apply it with $E$ the free cells, the weights of Section~\ref{sec:frac}, $\gamma=1/4$, $\ell=32$ and $p=1/(24U)=1/157\,612\,032$, so that $(1-p)^2T\ge T-T/(12U)$ dominates the diagonal bound. The auxiliary constants are
+For the table construction we apply it with $E$ the free cells, the weights of Section~\ref{sec:frac}, $\gamma=1/4$, $\ell=32$ and $p=1/(24U)=1/157\,612\,032$, so that $(1-p)^2T\ge T-T/(12U)$ dominates the diagonal bound. The auxiliary constants are
 \[
 \eta=\frac{p^2}{1000},\quad\kappa=\frac{\eta^3}{160},\quad\lambda=\frac{\eta^4}{40},\quad K=2+\frac2\kappa,\quad C=\frac{17K+15}{\lambda}\approx1.27\times10^{141},
 \]
@@ -305,13 +305,586 @@ Given an unmatched row $x$ and unmatched column $y$, with current matched pairs 
 \]
 whose diagonals avoid the current set. Exchanging the three matched cells $(r_i,c_i)$, $(r_h,c_h)$, $(r_j,c_j)$ for these four increases the rainbow set by one. Interference with earlier placements is excluded first, by restricting the reserve to cells whose labels avoid the current set (\lean{Rounding.Frame.complete}). On that restricted reserve, the degree and rectangle bounds of Step~1 and the quantitative inequality on $\gamma$ used in \lean{Rounding.Walk} give at least of order $m^3$ walks, and at most $15|P|^2$ of them are degenerate, where $P$ is the current set: the fifteen bad events are three repetitions of indices and twelve coincidences of same-family diagonals among the four proposed cells, two for each pair. Since at most $\eta m$ augmentations are needed, the reserve labels used by earlier augmentations do not exhaust the count, and induction finishes the completion.
 
-\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+\begin{proof}[Completion at the table rate]
 Section~\ref{sec:frac} supplies the hypotheses of Theorem~\ref{thm:round} on the frame of free rows and columns, and Theorem~\ref{thm:round} returns $m=n-k$ free cells forming a rainbow set. Together with the given queens they form an $n$-queens solution. Formally this is \lean{Rounding.Final.every\_placement\_extends}, transferred to the board-level statement in \lean{Audit135.full\_10168}.
+\end{proof}
+
+\section{The lower bound at 11.23095 percent}\label{sec:joint}
+
+Write $\rho=1123095/10^7$. The plan from Section~\ref{sec:frac}
+has little room to increase its density. We now construct weights by
+solving a linear system on four families of lines. Its quadratic form
+has a simple lower bound with leading term $n-9k$. To get beyond
+$n/9$ we keep track of the positive terms discarded by that bound.
+They measure how well functions on distinct lines agree under shifts.
+A function concentrated on a few frequencies can agree well under
+some shifts. The geometry of the two diagonal families forces us
+to test it at doubled frequencies too.
+
+\subsection{Reducing to one density}
+It suffices to consider exactly $k=\lfloor\rho n\rfloor$ queens.
+Indeed, given $j<k$ legal queens, choose any unused row. At most $j$
+columns are occupied and at most $2j$ more meet a diagonal through
+a queen. Since $3j<n$, we may add a queen. Iterating gives a legal
+placement of size $k$, and any completion of this larger placement
+contains all the original queens. This argument concerns ordinary
+completions. It makes no assertion about extending a fractional plan
+with small individual weights to a different set of clues.
+
+For $n>10^7/67$ we therefore have
+\[
+  1123028n < 10^7 k \le 1123095n .
+\]
+This reduction lets us present just the dense case of
+\lean{Joint206.coercive}. The formal proof needs a fractional plan
+at \emph{every} smaller size and uses \lean{Dense204.coercive}
+there instead.
+
+\subsection{Embedding the available cells}
+Set $m=n-k$. Choose an integer $h$ with
+\[
+   n/10^7\le h\le n/5000000,\qquad N=n+h\equiv1\pmod{10000!}.
+\]
+Such a choice exists for all sufficiently large $n$ since the interval
+has length $n/10^7$. Thus $N$ is odd and every prime factor exceeds
+$10000$ (\lean{Reflect174.padding}). In particular
+\begin{equation}\label{eq:dense-range}
+  561514N\le5000001k,\qquad 8k\le N .
+\end{equation}
+Indeed $N\le(5000001/5000000)n$ and $1123028=2\cdot561514$.
+The second inequality follows from $8\rho<1$.
+
+On $G=\mathbb Z/N\mathbb Z$ use the four labels
+$r,c,r+c,r-c$. In each of the first two families retain the $m$
+unused coordinates of the original square. In each diagonal family
+delete the residues of the occupied diagonals. If two of those
+residues coincide, delete enough additional residues to bring the
+number deleted to $k$. Thus the retained label sets $R_a$ have sizes
+$m,m,m+h,m+h$. Keep a cell when all four of its labels are retained.
+Every kept cell lies on the physical board and is safe from the
+given queens. Some safe cells may be lost. A bound on the weight of
+a residue class bounds the weight of each physical diagonal it
+contains, by nonnegativity. We will round on the full set of safe
+cells, assigning weight zero to those lost in this construction.
+
+\subsection{A matrix on the retained lines}\label{sec:line-matrix}
+
+Write $G=\mathbb Z/N\mathbb Z$. The four label maps on $G^2$ are
+\[
+ (L_r,L_c,L_+,L_-)(u,v)=(u,v,u+v,u-v).
+\]
+Any two distinct maps together give a bijection $G^2\to G^2$:
+their determinant is $\pm1$ or $\pm2$, a unit since $N$ is odd.
+Let $P$ consist of the cells $p$ for which $L_a(p)\in R_a$ for every
+family $a$. The matrix $B$ has rows indexed by retained lines $(a,t)$,
+columns indexed by $p\in P$, and entries $\mathbf 1_{L_a(p)=t}$.
+Define
+\[
+ A=BB^{\mathsf T}-H,\qquad
+ H_{(a,t),(b,s)}=\mathbf 1_{a\ne b}.
+\]
+This subtraction has two uses. It cancels the cross terms when we sum
+over the full torus, and it makes every off-diagonal entry of $A$ lie
+in $\{-1,0\}$, since two distinct lines meet at most once.
+
+Extend an arbitrary real vector on the retained lines by zero to give
+functions $y_a$ on $G$. Put
+\[
+ M=\sum_a\sum_{t\in G} y_a(t)^2,\quad
+ T_a=\sum_{t\in G}y_a(t),\quad
+ F(p)=\sum_a y_a(L_a(p)).
+\]
+By the bijections above,
+$\sum_{p\in G^2} F(p)^2=NM+2\sum_{a<b}T_aT_b$,
+using any fixed order on the families. Consequently
+\[
+ y^{\mathsf T}Ay=NM-\sum_{p\notin P}F(p)^2.
+\]
+To control the subtracted sum, for each $b$ select any $k$ deleted
+labels $D_b\subseteq G\setminus R_b$. Keep these choices fixed.
+Define the following sum of twelve nonnegative terms:
+\begin{equation}\label{eq:line-charges}
+ \mathcal E(D)=
+ \sum_b\ \sum_{\substack{a<c\\a,c\ne b}}
+ \ \sum_{\substack{p\in G^2\\L_b(p)\in D_b}}
+ \bigl(y_a(L_a(p))-y_c(L_c(p))\bigr)^2 .
+\end{equation}
+Here the inner sum includes cells even when several labels were deleted.
+
+For a cell with a deleted $b$-label let $x_1,x_2,x_3$ be its values
+in the three remaining families. Its $b$-value is zero, so
+\[
+ F(p)^2+\sum_{i<j}(x_i-x_j)^2=3\sum_{i=1}^3 x_i^2.
+\]
+Sum over all deleted labels of each family, counting a cell once for
+each deletion. The left side covers every omitted $F(p)^2$ at least
+once and includes all of \eqref{eq:line-charges}. A fixed retained
+line of family $a$ contributes its squared value to the right side
+with coefficient $3\sum_{b\ne a}(N-|R_b|)$, by unique intersections.
+The four deletion counts are $k+h,k+h,k,k$, so this coefficient is at
+most $9k+6h$. We obtain the inequality of \lean{Links168.payment}:
+\begin{equation}\label{eq:line-payment}
+ y^{\mathsf T}Ay\ \ge\ (n-9k-5h)M+\mathcal E(D).
+\end{equation}
+For $k>n/9$ the first term gives no positive lower bound. We need a
+quantitative gain from the squared differences.
+
+\subsection{The spectral estimate for the twelve charges}\label{sec:joint-spectrum}
+
+Assume that the least prime divisor of $N$ exceeds $10000$ and
+\[
+  561514N\le 5000001k,\qquad 8k\le N.
+\]
+Of the deletion data, only the sizes of the four sets $D_a$ and the vanishing of $y_a$ on
+$D_a$ will matter. We prove
+\begin{equation}\label{eq:joint-charges}
+  \mathcal E(D)\ge \beta k M,\qquad
+  \beta=\frac{192156497}{2000000000}.
+\end{equation}
+The key is to compare each frequency with its double before summing
+over the four families. The comparison controls how much Fourier mass
+can be concentrated on a few pairs of frequencies.
+
+\paragraph{Passing to one family.}
+Write $G=\mathbb Z/N\mathbb Z$ and use the unnormalized transform
+$\widehat f(u)=\sum_{t\in G}f(t)e^{-2\pi iut/N}$. Put
+\[
+ \begin{gathered} X_a(u)=|\widehat y_a(u)|,\quad
+ \nu_a(u)=|\widehat{\mathbf 1_{D_a}}(u)|/k,\\
+ b_a(u)=1-\nu_a(u),\quad c_a(u)=\min\{b_a(u),\delta\},
+ \qquad \delta=.318 .\end{gathered}
+\]
+All four functions are even. In particular each pair $\{u,-u\}$ contributes twice its value at one representative. In the following formulas finite decimals
+are exact. Set $t=1.91$, $w=(1-\delta)/t=682/1910$,
+$e=(2-t)^2=.09^2$. For a family $a$, let $a'$ be the other member
+of its pair $\{r,c\}$ or $\{+,-\}$. Define
+\[
+ d_a(u)+we = 2c_{a'}(u)+
+ \begin{cases}
+ \displaystyle\sum_{b\in\{+,-\}}[b_b(u)+c_b(u/2)],&a=r,c,\\
+ \displaystyle\sum_{b\in\{r,c\}}[c_b(u)+b_b(2u)],&a=+,- .
+ \end{cases}
+\]
+Here $u/2$ uses the inverse of $2$ in $G$. We claim that
+\begin{equation}\label{eq:joint-reduction}
+ \frac{N}{k}\mathcal E(D)\ge
+ \sum_a\sum_{u\ne0}\bigl[d_a(u)X_a(u)^2+
+ w\bigl(X_a(u)-X_a(2u)\bigr)^2\bigr].
+\end{equation}
+
+Indeed, consider a comparison of $a,b$ on the lines $L_c=s\in D_c$.
+If $L_b=\pm iL_a\pm j L_c$ with $i,j\in\{1,2\}$, use $L_a$
+as the coordinate along the line. Parseval in that coordinate and
+summation over $s$ give, after multiplication by $N/k$, a lower bound
+at frequency $u$ of
+\[
+ X^2+Y^2-2\nu_c(ju)XY,\qquad X=X_a(iu),\quad Y=X_b(u).
+\]
+The cross term was bounded by its modulus. Discard the nonnegative
+zero-frequency term. For row against column $(i,j)=(1,1)$, and for
+one diagonal against the other $(i,j)=(1,2)$. In these four comparisons
+use $b_c(ju)(X^2+Y^2)$ as lower bound. For each of the four pairs
+consisting of an axis $a$ and a diagonal $b$, the two comparisons have
+$(i,j)=(1,1)$ on the other axis and $(2,1)$ on the other diagonal.
+Use the lower bound
+\[
+ c_c(u)(X^2+Y^2)+(1-\delta)(X-Y)^2,
+\]
+which follows by splitting at $\nu_c(u)=1-\delta$.
+
+For the last two comparisons put $A=X_a(u)$, $B=X_b(u)$, and use
+primes for values at $2u$. Summing over $u\ne0$ gives
+\begin{align*}
+ 2t\sum\bigl[(A-B)^2+(A'-B)^2\bigr]
+ &\ge \sum\bigl[(A-A')^2+(B-B')^2-e(A^2+B^2)\bigr].
+\end{align*}
+The difference is $\sum[(A+A'-tB)^2+(B+B'-tA')^2]$, since doubling
+permutes the frequencies. Each family occurs in two such pairs.
+Reindexing the terms containing $A'^2$ gives precisely
+\eqref{eq:joint-reduction} (\lean{Tilt201.regroup}).
+
+\paragraph{Fourier data of a deleted set.}
+Fix one deleted set $S$ of size $k$, write $\nu=|\widehat{\mathbf 1_S}|/k$,
+$b=1-\nu$, $c=\min\{b,\delta\}$, and order the values of $\nu$ on
+nonzero pairs $\{u,-u\}$ as $v_0\ge\cdots\ge v_{q-1}$, $q=(N-1)/2$.
+Take $n$ large enough that $k\ge1122$.
+We use the following moment bounds (\lean{Moments206.rounded}):
+\begin{equation}\label{eq:joint-moments}
+ 2\sum_i v_i^2\le 7.904500,\qquad
+ \sum_i v_i^4\le 2.468170 .
+\end{equation}
+The first left side equals $N/k-1$. For the second let $r(x)$ count
+ordered representations $x=s+s'$ from $S$, and let $h_0$ be $N$ divided
+by its least prime divisor. The clipped convolution inequality
+\lean{Poll174.clipped} gives, for $1\le l\le k$,
+$\sum_x\min\{l,r(x)\}\ge 2kl-l^2-h_0^2/4$.
+
+Here is the counting argument, also needed below for differences.
+For nonempty $A,B\subset G$ with $|A|+|B|\le N$ and
+$1\le l\le\min(|A|,|B|)$, write $r_{A,B}$ for the sum histogram.
+We claim that its mass clipped at $l$ is at least
+$l(|A|+|B|-l)-h_0^2/4$. Induct on $|B|$. If $|B|\le h_0$, clipping
+keeps at least the fraction $l/|B|$ of the total, and
+$l(|B|-l)\le h_0^2/4$. Otherwise translate $B$ so that
+$i=|A\cap B|$ lies strictly between zero and $|B|$. Indeed, if
+every translate were disjoint from or contained in $A$, then
+$A$ would be invariant under all differences of elements of $B$.
+These generate $G$, since a proper subgroup has size at most $h_0$.
+This contradicts $0<|A|<N$. Translation only permutes the histogram.
+The identity
+\[
+ r_{A,B}=r_{A\cup B,A\cap B}+r_{A\setminus B,B\setminus A}
+\]
+follows by expanding the disjoint parts and using commutativity.
+If $i\ge l$, apply induction to the first term alone. Otherwise
+its entries are at most $i$, so we can keep its entire mass
+$i(|A|+|B|-i)$ and the second term clipped at $l-i$. Applying
+induction to that term gives the claim, since
+$i(s-i)+(l-i)(s-i-l)=l(s-l)$ for $s=|A|+|B|$.
+
+Now take $A=B=S$. Summing for $1\le l<k$ and using
+$2\sum_{l=1}^{k-1}\min\{l,r\}=(2k-1)r-r^2$ yields
+\[
+ 6\sum_x r(x)^2\le 4k^3+2k+3(k-1)h_0^2 .
+\]
+Parseval gives $1+2\sum_i v_i^4=N\sum_x r(x)^2/k^4$.
+Substitute $N/k\le5000001/561514$, $k\ge1122$ and $1121h_0\le k$
+to obtain \eqref{eq:joint-moments}.
+
+We also need $2v_0^2\le1+v_1$ and $2v_1^2\le1+v_3$.
+For $j=1,2$, take the symmetric set consisting of zero and the top
+$j$ pairs. Its sumset has size at least $4j+1$ by the small-set
+sumset bound (\lean{Arc175.bridge}). Thus there are $a,b$ in the set
+with $\nu(a+b)\le v_{2j-1}$. On a uniform element of $S$ take the
+characters at $a,-b$, each rotated to have nonnegative mean. The
+squared modulus of the mean of their sum is at least $4v_{j-1}^2$,
+while the mean squared modulus is at most $2+2v_{2j-1}$, as required.
+
+\paragraph{Deficits on short lists.}
+For any $j$ distinct nonzero pairs, represented by $u_i$, we use
+\begin{equation}\label{eq:joint-prefix}
+ \sum_{i<j} c(u_i)\ge s_j,\qquad
+ \sum_{i<j}\bigl[c(u_i)+b(2u_i)\bigr]\ge J_j .
+\end{equation}
+The constants are
+\[
+\begin{array}{c|rrrrr}
+ j &0&1&2&3&4\\ \hline
+ s_j&0&.0195&.097&.2656&.57173\\
+ J_j&0&.101065&.3916&.7833&1.2539
+\end{array}
+\]
+and $s_j=.318j-.70027$ for $j\ge4$, $J_j=2s_j$ for $j=5,6$,
+$J_j=s_j+j-U_j$ for $j\ge7$, where
+\begin{align*}
+ (U_7,U_8,U_9)&=(5.259824141547,5.622988529244,5.964079979344),\\
+ U_j&=6.286692294045(1+j/10)/2\qquad(j\ge10).
+\end{align*}
+We give the derivation, specifying the auxiliary finite inequalities
+by their names in the formal proof. For $j\le3$ the first bound is
+\lean{Tight177.cost}. For $2\le j\le4$ the second follows from
+\lean{Gram181.joint}, which even allows $c$ in place of $b$.
+These lemmas require $560684N\le5000001k$, $2k\le N$ and least
+prime factor greater than $10000$, all satisfied here. The first
+uses ranked fourth moments and the character-sum inequality above
+with unequal coefficients. The second groups the selected edges
+$u\mapsto 2u$ into paths, accounting for repeated interior vertices.
+For a single path the endpoint deficits have weight one and interior
+deficits weight two. The quadratic bounds for paths of two, three
+and four edges are certified in \texttt{Gram181/Raw.lean}.
+
+For $j\ge4$ the first bound follows from
+\[
+ \sum_{u\ne0}(\nu(u)-.682)_+ < 2\cdot .70027,
+\]
+since $c(u)=.318-(\nu(u)-.682)_+$. Indeed, if this failed then
+\lean{FourMass198.rigidity} applies (the sum would be at least $1.388$).
+It places the frequencies with $\nu(u)>.682$ exactly at
+$\pm a,\pm2a,\pm3a,\pm4a$ for some $a\ne0$. Hence
+$\sum_{i=1}^4\nu(ia)\ge3.42827$, contradicting \lean{Ninth204.peak}.
+This is the argument in \texttt{Total205/Final.lean}.
+For $j=5,6$ apply the first bound twice. For $j\ge7$ Cauchy--Schwarz
+gives $\sum_{i<j}\nu(2u_i)\le\sqrt{7.9045j/2}\le U_j$ by squaring
+through $j=10$ and using the tangent bound thereafter.
+
+For clarity, the one-edge inequality and the four-frequency peak
+use the following two numerical estimates, respectively. Write
+$V_i=\nu(ia)$ for $a\ne0$. Then
+\begin{align*}
+ 1021(1-V_1^2)+1088(1-V_2^2)&\ge209.68,\\
+ \sum_{i=1}^4 A_i(1-V_i^2)+72(1-V_9^2)&\ge199.6658,
+ \qquad A=(102,110,120,135).
+\end{align*}
+Cauchy--Schwarz bounds $V_1+V_2$ by
+$\sqrt{(2109-209.68)(1/1021+1/1088)}<1.898935$.
+Thus $c(a)+b(2a)\ge.101065$ even if the first deficit is capped.
+Likewise $\sum_{i=1}^4 V_i\le
+\sqrt{(539-199.6658)\sum_{i=1}^4 1/A_i}<3.42827$.
+
+Here are reproducible rational bounds for these estimates.
+For either list of coefficients $A_i$ (including the ninth term
+in the second list), define the polynomial
+$P(1-\cos\theta)=\sum_i A_i(1-\cos i\theta)$ by the cosine recurrence.
+The left side is its average at $\theta=2\pi a(s-s')/N$ over $S^2$.
+Let $R=.112$ or $.0937$, respectively, $r_l=Rl/200000$,
+$z_l=(6.28318r_l)^2/2-(6.28318r_l)^4/24$ and
+$g_l=P(z_l)-P(z_{l-1})$ for $1\le l\le200000$.
+The $g_l$ are nonnegative and $P(z)\ge P(z_l)$ for $z_l\le z\le2$
+(\lean{Pair205.minor}, \lean{Ninth204.minor}). Outside the arc of
+radius $r_l$ in turns, $1-\cos\theta\ge z_l$ by Taylor's inequality.
+The preimage of that arc in $G$ has relative size at most
+$2r_l+1/10000$ since the character has order greater than $10000$.
+For $\rho_*=560684/5000001$, the average is therefore at least
+\[
+ \sum_{l=1}^{200000} g_l
+ \left[\left(1-\frac{2r_l+1/10000}{2\rho_*}\right)_+^2
+       -\frac1{2(10000\rho_*)^2}\right].
+\]
+Indeed, apply the clipped convolution bound to differences:
+for a set of $Q\le 2k$ labels take $l'=\lfloor(2k-Q)/2\rfloor$.
+At most $Ql'$ of the clipped mass lies in the set, so the mass
+outside is at least $((2k-Q)^2-1-h_0^2)/4$. For $Q>2k$ use zero.
+This proves the displayed bound by summing the nested arc complements.
+For a short way to check the arithmetic, decrease $\rho_*$ to
+$.112136$ and increase the subtracted error to $10^{-6}$.
+Since $R+.00005<.112136$, the positive part is unnecessary.
+The resulting summand $f(l)$ is a polynomial of degree at most
+$4\deg P+1$. Its sum is
+$\sum_{j=0}^{4\deg P+1}\binom{200000}{j+1}\Delta^j f(1)$
+by the binomial expansion in forward differences
+$\Delta f(l)=f(l+1)-f(l)$. The two rational sums lie respectively
+in $(209.6806,209.6807)$ and $(199.66581,199.66582)$.
+The formal proof uses a telescoping polynomial for the same bounds in
+\lean{Pair205.enough} and \lean{Ninth204.enough}.
+
+\paragraph{The ten leading ranks.}
+Fix a family $a$ and order the nonzero pairs by decreasing
+$x_i=X_a(u_i)$. Let $p$ be the permutation of ranks induced by
+doubling. Define
+\[
+ L_i=2(s_{i+1}-s_i)+2(J_{i+1}-J_i)-we.
+\]
+By \eqref{eq:joint-prefix}, applied also to the representatives
+$u_i/2$, every prefix of $d_a(u_i)$ has sum at least that of $L_i$.
+This holds for every prefix length, including those beyond the ten
+leading ranks, where $L_i$ is constant for $i\ge10$.
+Partial summation thus gives $\sum_i d_a(u_i)x_i^2\ge\sum_i L_i x_i^2$.
+
+The doubling permutation has no cycle of length $l\le9$, since
+$2^lu=\pm u$ would make the order of $u$ divide $2^l\mp1$.
+Consequently each of the first nine nonempty prefixes has an edge
+leaving it and an edge entering it. Write $g_i=x_i-x_{i+1}\ge0$.
+In the expansion of $\sum_i(x_i-x_{p(i)})^2$, each $g_i^2$ for
+$i<9$ occurs at least twice and each $2g_i g_{i+1}$ for $i<8$
+at least once. Indeed, unless an edge crosses both cuts, the edge
+entering the shorter prefix must start at the intervening rank,
+as must the edge leaving the longer prefix, which is impossible.
+Discarding other nonnegative terms gives
+\[
+ \sum_i(x_i-x_{p(i)})^2\ge
+ 2\sum_{i<9}g_i^2+2\sum_{i<8}g_i g_{i+1}
+ =\sum_{ij\in C}(x_i-x_j)^2
+\]
+for the cycle $C=(0,1,3,5,7,9,8,6,4,2,0)$.
+
+Use the following positive numbers $P_i,T_i$:
+\[
+\begin{array}{r|rr}
+i&10^{10}P_i&T_i\\ \hline
+0&21930643585&1000000000000\\
+1&15287388873&653765606147\\
+2&12177640976&467344574969\\
+3&8633025624&276342356523\\
+4&7647748558&197049021058\\
+5&6268936972&128113425118\\
+6&5271632161&81589638753\\
+7&4731916324&56616877730\\
+8&4473132136&44042761944\\
+9&4356027698&37983119953\\
+i\ge10&3930261046&\text{unused}
+\end{array}
+\]
+Direct rational substitution gives, with the neighbor sum empty for
+$i\ge10$ (where $L_i$ is constant),
+\[
+ \beta+1/P_i\le L_i+w\sum_{j\sim_C i}(1-T_j/T_i).
+\]
+Multiplying by $x_i^2$ and summing gives
+\begin{equation}\label{eq:joint-ranks}
+ \sum_i(\beta+1/P_i)x_i^2\le
+ \sum_i\bigl[d_a(u_i)x_i^2+w(x_i-x_{p(i)})^2\bigr],
+\end{equation}
+because the slack in bounding each edge by its squared difference is
+$(T_j x_i-T_i x_j)^2/(T_iT_j)$.
+
+\paragraph{Restoring the zero frequency.}
+Take $S=D_a$ and use the decreasing list $v_i$ for this set,
+ordered independently of $x_i$. The vanishing of $y_a$ on $D_a$,
+Parseval applied to the inner product with its indicator, and
+rearrangement give
+\[
+ X_a(0)\le 2\sum_i\nu_a(u_i)x_i\le2\sum_i v_i x_i .
+\]
+We verify $\beta\sum_i 2P_i v_i^2\le1$ by a rational certificate.
+Put $q_i=2v_i^2$, $z=1.8371489763$, $z'=1.3751181751$.
+The two rank inequalities following \eqref{eq:joint-moments} and
+$2v\le 2v^2/z+z/2$ give
+\[
+ 2q_0-q_1/z\le2+z/2,\qquad 2q_1-q_3/z'\le2+z'/2 .
+\]
+For this certificate alone, set $A=.3034284882$, $B=.3178688453$, $F=.1423141959$.
+For $i<10$ start with $r_i=P_i-P_{10}$ and add
+$(-2B,B/z-2F,0,F/z')$ to the first four entries.
+Using \eqref{eq:joint-moments} and $r_iq_i\le Aq_i^2+r_i^2/(4A)$ gives
+\begin{align*}
+ \sum_i P_i q_i &\le 7.9045P_{10}+4\cdot 2.46817 A+
+ B(2+z/2)+F(2+z'/2)+\frac{\sum_{i<10}r_i^2}{4A}\\
+ &<10.408182<1/\beta .
+\end{align*}
+Cauchy--Schwarz now gives $\beta X_a(0)^2\le2\sum_i x_i^2/P_i$.
+Twice \eqref{eq:joint-ranks} therefore bounds
+$\beta(X_a(0)^2+2\sum_i x_i^2)=\beta N\sum_s y_a(s)^2$
+from above by the contribution of family $a$ on the right of
+\eqref{eq:joint-reduction}. Summing the four inequalities proves
+\eqref{eq:joint-charges}. The formal counterparts are
+\lean{Fourier171.JointPrice206.ranked}, \lean{Joint206.lines} and
+\lean{Joint206.bound}.
+
+\subsection{From the quadratic estimate to a fractional placement}\label{sec:line-plan}
+
+Combining \eqref{eq:line-payment} and \eqref{eq:joint-charges} gives
+\[
+ y^{\mathsf T}Ay\ge \bigl(n-(9-\beta)k-5h\bigr)M
+ \ge \frac{59}{16000000}\,nM.
+\]
+Indeed, with $\beta=192156497/2000000000$, the difference
+\[
+ 1-(9-\beta)\frac{1123095}{10000000}
+   -\frac{5}{5000000}-\frac{59}{16000000}
+ =\frac{6250998215}{20000000000000000}
+\]
+is positive. This is the margin used in \lean{Joint206.coercive}.
+
+The matrix $A$ is therefore invertible. Now let $y$ be the solution of
+$Ay=\mathbf 1$. Write $y=y^+-y^-$ with nonnegative parts of disjoint
+support. The off-diagonal sign gives $(y^-)^{\mathsf T}Ay^+\le0$.
+If $y^-\ne0$, positive definiteness gives
+$(y^-)^{\mathsf T}Ay<0$, contrary to $(y^-)^{\mathsf T}\mathbf 1\ge0$.
+Thus $y\ge0$.
+
+For each retained line $i$, $A_{ii}$ counts its cells in $P$.
+At most $3k+2h$ of its $N$ cells are lost to the other three families.
+There are at most $m$ cells left, by intersecting with the retained
+lines of an axis different from its own family. Hence
+\[
+ n/2\le n-3k-h\le A_{ii}\le m.
+\]
+In particular $1=(Ay)_i\le m y_i$. For the opposite bound put
+$S=\sum_i y_i=y^{\mathsf T}Ay$ and $d=4m+2h\le5n$.
+By Cauchy--Schwarz and the weaker margin $n/500000$,
+\[
+ S^2\le dM\le d\frac{500000}{n}S,
+ \qquad S\le2500000 .
+\]
+Since $A_{ij}\ge -1$ for $i\ne j$,
+$(n/2)y_i\le A_{ii}y_i\le1+S$. This proves the bounds of
+\lean{Inverse168.response}:
+\[
+ \frac1m\le y_i\le\frac{5000002}{n}.
+\]
+
+Assign the raw weight $F(p)=(B^{\mathsf T}y)_p$ to each $p\in P$.
+The equation $BB^{\mathsf T}y=\mathbf 1+Hy$ says that every retained
+line of family $a$ has the same raw load
+$W_a=1+\sum_{b\ne a}T_b$. Each family counts the same total weight,
+so
+\[
+ mW_r=mW_c=(m+h)W_+=(m+h)W_- .
+\]
+Also $W_r\ge1+(3m+2h)/m\ge4$. Divide all weights by $W_r$ and give
+weight zero to cells outside $P$. Each free row and column now has load
+one. Every physical diagonal is contained in a single modular diagonal,
+so nonnegativity bounds its load by
+\[
+ \frac{m}{m+h}=1-\frac{h}{m+h}
+ \le 1-\frac{1}{20000000},
+\]
+using $m+h\le2n$ and $h\ge n/10000000$. Each normalized cell weight is
+at most $4(5000002/n)/W_r\le5000002/m$. The support lies entirely on
+safe cells of the original board. Thus we have the fractional plan of
+\lean{Real168.plan} with uniform slack $\sigma=1/20000000$ and peak
+parameter $U=5000002$.
+
+\subsection{Rounding on the original board}
+\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+Use the enlarged placement from the start of this section. The frame
+consists of its $m$ free rows and $m$ free columns in their original
+coordinates. Write $E$ for the cells in this frame safe from all $k$
+queens. Each row and column has at least $m-2k$ choices in $E$.
+Put $\gamma=(1-5\rho)/2>0$. Then
+\[
+  m-2k-\tfrac12m=\tfrac12(n-5k)\ge\gamma n\ge\gamma m.
+\]
+We use this degree estimate for $E$ even though the weights may
+vanish on many of its cells.
+
+The uniform form of Theorem~\ref{thm:round}
+(\lean{Audit159.uniform}) applies for fixed $\gamma,\sigma,U>0$
+once $m$ is sufficiently large. Here the row and column sums are
+one, the diagonal sums are at most $1-\sigma$, and the individual
+weights are at most $U/m$. To see why the same rounding argument
+works, put $V=\max(1,U)$, $T=m/V$ and $p=\min(1/4,\sigma/2)$.
+Multiplication by $T$ gives weights in $[0,1]$, exact margins $T$
+and diagonal sums at most $(1-p)^2T$, since $2p\le\sigma$.
+In the notation of Section~\ref{sec:round} one now takes
+\[
+ \eta=\gamma p^2/1000,\quad \kappa=\eta^3/(16V),\quad
+ \lambda=\eta^4/(4V),\quad K=2+2/\kappa,\quad C=(17K+15)/\lambda.
+\]
+For example, writing $D=(1-p)^2T\ge m/(2V)$, when
+$s\ge\eta m\ge2$ we have
+\[
+  \frac{D(s-1)^3}{m^3}\ge\kappa m,\qquad
+  \frac{Ds^4}{m^3}\ge2\lambda m^2 .
+\]
+The error $\varepsilon=2(\lfloor m^{1/4}\rfloor+1)^3$ is $o(m)$,
+so $e^C(64+4\varepsilon+C)\le\lambda^2m$ eventually. All constants
+are independent of the placement. This is the scaling used in
+\lean{Audit159.uniform}, which supplies the remaining numerical
+conditions on splitting and augmentation as well.
+
+Consequently a rainbow set of $m$ cells exists in $E$ for every
+sufficiently large $m$. Since $m\ge(1-\rho)n$, one threshold on
+$n$ suffices for the padding, density and rounding steps. The new
+queens cover each free row and column once, have distinct integer
+sums and differences and avoid the occupied diagonals. Restoring
+the $k$ queens gives the required completion.
 \end{proof}
 
 \section{Formalization}\label{sec:formal}
 
 \subsection{What is checked}
+The strongest lower bound is \lean{Queens.Joint206.board} in
+\texttt{Queens/Bounds/Joint206/Board.lean}. In mathematical notation
+its conclusion is
+\[
+ C\subseteq B,\quad |B|=n,\quad B\text{ legal},\qquad
+ (\forall r\,\exists!c:(r,c)\in B),\quad
+ (\forall c\,\exists!r:(r,c)\in B).
+\]
+Here $C$ and $B$ are finite sets of pairs in $\{0,\ldots,n-1\}^2$.
+The hypotheses are legality of $C$ and
+$|C|\le\lfloor1123095n/10000000\rfloor$ for $n$ above a single
+threshold. The predicate \lean{Joint206.Legal} compares rows,
+columns and the two \emph{integer} diagonal labels of distinct cells.
+The intermediate \lean{Joint206.permutation} gives the corresponding
+bijection, and \lean{Joint206.lower\_limit} gives the asymptotic
+lower bound. The finite reductions in Section~\ref{sec:joint} use
+the public Lean lemmas cited there. In particular, the earlier
+one-ninth and Fourier notes alone do not prove this final rate.
+
+For comparison, the first statement below records the table rate.
+
 The Lean project accompanying this paper (directory \texttt{Queens/Bounds}, Lean~4.35.0 and Mathlib tag \texttt{v4.35.0}) contains \lean{Headline.lean} with the two statements below. A placement is a list of integer pairs; \lean{Route100.Legal n C} says all coordinates lie in $[0,n)$ and any two queens differ in row, column, $r+c$ and $r-c$. \lean{Completes n C f} says that $f:\mathbb Z\to\mathbb Z$ restricted to $[0,n)$ is an $n$-queens solution (values in $[0,n)$, pairwise non-attacking) and that $f(r)=c$ for every queen $(r,c)\in C$.
 
 \begin{verbatim}
@@ -329,13 +902,21 @@ theorem Queens.Headline.upper (n : Nat) (large : 61030304 ≤ n) :
 \noindent \lean{ThresholdFractional.Fractional n qs} asserts a rational fractional completion: some $d>0$ and a list of squares in which each row and column not used by \lean{qs} occurs exactly $d$ times, each other row and column not at all, each diagonal through a queen of \lean{qs} not at all, and each other diagonal at most $d$ times. The form of Theorem~\ref{thm:upper} for $n\ge441$ is \lean{ThresholdAssembly.sharp\_upper} (ordinary completions) and \lean{UpperDraft.fractional\_upper} (rational fractional completions), stated through the polynomial in~\eqref{eq:H2}; the $0.212n$ form is \lean{UpperDraft.decimal\_upper}. The toroidal energy identity used in the comparison of Section~\ref{sec:upper} is \lean{Upper15.universal}. These theorems do not all name the same placement: \lean{Upper15.decimal} and \lean{Upper15.cannot\_round\_down} concern an executable construction with rational rounding, while \lean{ThresholdAssembly.sharp\_upper} uses \lean{least\_construction}, which bounds a guaranteed size by a polynomial sign test; the proof in Section~\ref{sec:upper} picks the least size using $\alpha$ itself. Each statement is proved for its own witness. A Lean formalization of the Latin-square transference of Barber, K\"uhn, Lo, Osthus and Taylor~\cite{BKLOT} is available separately~\cite{Trav}; it is the closest formal work we know of.
 
 \subsection{Axioms and trusted base}
-The command \verb|#print axioms| reports exactly \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} for \lean{Headline.lower}, \lean{Headline.upper}, \lean{Headline.bounds} and the intermediate theorems named above. There is no \lean{sorry}, no added axiom, and no use of \lean{native\_decide} or \lean{Lean.ofReduceBool}; finite checks such as the table values use \lean{decide} in the kernel. The trusted base is the Lean kernel, Mathlib's definitions of the real numbers and finite sums used in the rounding step, and the reader's agreement that the definitions above express the mathematical statements.
+The checks in \texttt{Tests/Axioms.lean} include
+\lean{Joint206.board}, \lean{Joint206.permutation},
+\lean{Joint206.ordinary}, \lean{Joint206.lower\_limit},
+\lean{Headline.lower}, \lean{Headline.upper} and \lean{Headline.bounds}.
+They allow only \lean{propext}, \lean{Classical.choice} and
+\lean{Quot.sound}. There is no \lean{sorry}, no added axiom, and no use of \lean{native\_decide} or \lean{Lean.ofReduceBool}; finite checks such as the table values use \lean{decide} in the kernel. The trusted base is the Lean kernel, Mathlib's definitions of the real numbers and finite sums used in the rounding step, and the reader's agreement that the definitions above express the mathematical statements.
 
 \subsection{What is not checked}
 \begin{itemize}
 \item Lemma~\ref{lem:rational} (real to rational fractional completions). The upper bound for ordinary completions does not need it.
 \item The second-moment ceiling and the $128\times128$ table in the remark of Section~\ref{sec:frac}; neither is used.
-\item The cutoff $N_0$ in Theorem~\ref{thm:lower} is proved to exist. The proof constructs it explicitly, but its size (its logarithm is about $4C$ with $C\approx1.27\times10^{141}$; see Section~\ref{sec:round}) means the formal proof gives no usable bound for any board one could draw. We do not claim any explicit range of $n$ for the lower bound.
+\item Theorem~\ref{thm:lower} gives no numerical starting side.
+The discussion of $4C$ in Section~\ref{sec:round} concerns the
+table construction at $0.10168$, whose constants differ from those
+of the uniform rounding argument in Section~\ref{sec:joint}.
 \end{itemize}
 
 \subsection{Reproduction}
@@ -343,9 +924,9 @@ The package README gives the build command. The ancillary scripts \texttt{table\
 
 \section{Open questions}\label{sec:open}
 \begin{enumerate}
-\item Does $\qc(n)/n$ converge, and does $\qcf(n)/n$ converge to the same limit? Our bounds leave the interval $[0.10168,\,0.21197]$.
+\item Does $\qc(n)/n$ converge, and does $\qcf(n)/n$ converge to the same limit? Our bounds leave the interval $[0.1123095,\,0.21197]$.
 \item Is a central configuration optimal for the fractional obstruction, and which central configuration minimizes the energy? Our product with order $13$ is one choice; we know no matching lower bound on the energy.
-\item In our approach the rounding step is not the bottleneck: improving the lower bound requires better fractional weights. Can the fractional threshold $\qcf(n)/n$ be determined?
+\item Can one construct weights with uniform slack and bounded peak at higher densities? The same rounding theorem applies at any fixed rate below $1/5$ with these properties. Can the fractional threshold $\qcf(n)/n$ be determined?
 \item Can the cutoff in Theorem~\ref{thm:lower} be made explicit and reasonable?
 \end{enumerate}
 

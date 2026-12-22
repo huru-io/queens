@@ -4,9 +4,9 @@ How many queens can you place before a legal start might become impossible to fi
 A lower bound must handle **every** legal start up to a given size. An upper bound
 needs just **one** start that cannot be finished for each board size in its range.
 
-* The [combined paper](bounds/bounds.tex) proves completion up to 10.168% of the board side for sufficiently large boards. It also constructs blockers with fewer than 21.1966% of the side for every side of at least 61,030,304.
+* The [revised paper source](bounds/bounds.tex) proves completion up to 11.23095% of the board side for sufficiently large boards. It also constructs blockers with fewer than 21.1966% of the side for every side of at least 61,030,304.
 * The [blocking argument](upper/paper.md) explains how a central pattern obstructs even a fractional completion.
-* [Reaching one ninth](lower-ninth/ninth-proof.md) and [coupling frequencies](lower-ninth/fourier-proof.md) describe subsequent improvements. These notes are separate from the combined paper. See the [package overview](../README.md) for the headline guarantees.
+* [Reaching one ninth](lower-ninth/ninth-proof.md) and [coupling frequencies](lower-ninth/fourier-proof.md) explain intermediate steps toward 11.23095%. The [v0.2.0 PDF](https://github.com/huru-io/queens/releases/download/v0.2.0/bounds.pdf) covers the earlier 10.168% guarantee. See the [package overview](../README.md) for the headline guarantees.
 
 ## Check the arithmetic
 
