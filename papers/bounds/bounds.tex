@@ -183,9 +183,9 @@ Let $(r,c)$ be such a square. If $r=N$ or $c=N$ then one axis weight is $h$ and 
 
 \begin{proposition}\label{prop:H}
 If the placement above has a fractional completion then
-\[
-0\le H:=t^2-(t\bmod2)-2ht+2h^2-2mh+E(P)+(n-N)h. \tag{1}\label{eq:H}
-\]
+\begin{equation}\label{eq:H}
+0\le H:=t^2-(t\bmod2)-2ht+2h^2-2mh+E(P)+(n-N)h.
+\end{equation}
 \end{proposition}
 
 \begin{proof}
@@ -198,9 +198,9 @@ which is twice~\eqref{eq:H}, using $2\lfloor t^2/2\rfloor=t^2-(t\bmod 2)$.
 
 \subsection{Choice of size}
 Write $s=\sqrt{1496/507}=1.7177573563\ldots$, so that $s^2=8(1-320/507)$ and $\alpha=1/(3+s)$. Substituting Lemma~\ref{lem:energy} and $2h=t+m-((t+m)\bmod2)$ into~\eqref{eq:H} gives the identity
-\[
-H=\frac{\bigl(N-(3+s)m\bigr)\bigl(N-(3-s)m\bigr)}8-\frac23-(t\bmod2)+\frac{(t+m)\bmod2}{2}+(n-N)h. \tag{2}\label{eq:H2}
-\]
+\begin{equation}\label{eq:H2}
+H=\frac{\bigl(N-(3+s)m\bigr)\bigl(N-(3-s)m\bigr)}8-\frac23-(t\bmod2)+\frac{(t+m)\bmod2}{2}+(n-N)h.
+\end{equation}
 
 \begin{proof}[Proof of Theorem~\ref{thm:upper}]
 Choose the least $m=13b$ with $b$ coprime to $6$ and $m\ge\alpha N+1$. Consecutive admissible values of $b$ differ by at most $4$, so $m<\alpha N+53$. Since $s>12/7$ we have $\alpha<7/33$, and for $N\ge441$ (which holds whenever $n\ge441$, as $441$ is odd) we get $m<\tfrac{7}{33}N+53\le N/3$, so Section~\ref{sec:dual} applies.
