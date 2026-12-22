@@ -21,5 +21,14 @@ example : ¬ 100000 * 10169 ≤ 10168 * 100000 := by decide
 example : 1000000 * 211965 < 211966 * 1000000 := by decide
 example : ¬ 1000000 * 211966 < 211966 * 1000000 := by decide
 
+#check Queens.Joint206.ordinary
+#check Queens.Joint206.board
+#check Queens.Joint206.permutation
+#check Queens.Joint206.lower_limit
 #check Queens.Join168.above_ninth
 #check Queens.Audit168.below_ninth
+
+example : ∃ N : Nat, ∀ (n : Nat) (C : Clues), Route100.Legal n C →
+    10000000 * C.length ≤ 1123095 * n → N ≤ n →
+    ∃ f, Completes n C f ∧ ∀ c ∈ indices n, ∃! r : Int, r ∈ indices n ∧ f r = c :=
+  Queens.Joint206.ordinary

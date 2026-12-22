@@ -52,6 +52,34 @@ run_cmd do
 #print axioms Queens.Counts.certificate
 
 run_cmd do
+  let extra := unexpected (← collectAxioms ``Queens.Joint206.ordinary)
+  unless extra.isEmpty do
+    throwError "Queens.Joint206.ordinary uses unexpected axioms: {extra}"
+
+#print axioms Queens.Joint206.ordinary
+
+run_cmd do
+  let extra := unexpected (← collectAxioms ``Queens.Joint206.board)
+  unless extra.isEmpty do
+    throwError "Queens.Joint206.board uses unexpected axioms: {extra}"
+
+#print axioms Queens.Joint206.board
+
+run_cmd do
+  let extra := unexpected (← collectAxioms ``Queens.Joint206.permutation)
+  unless extra.isEmpty do
+    throwError "Queens.Joint206.permutation uses unexpected axioms: {extra}"
+
+#print axioms Queens.Joint206.permutation
+
+run_cmd do
+  let extra := unexpected (← collectAxioms ``Queens.Joint206.lower_limit)
+  unless extra.isEmpty do
+    throwError "Queens.Joint206.lower_limit uses unexpected axioms: {extra}"
+
+#print axioms Queens.Joint206.lower_limit
+
+run_cmd do
   let extra := unexpected (← collectAxioms ``Queens.Join168.above_ninth)
   unless extra.isEmpty do
     throwError "Queens.Join168.above_ninth uses unexpected axioms: {extra}"
