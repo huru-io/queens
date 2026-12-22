@@ -44,7 +44,7 @@ if __name__ == "__main__":
     for name in filter(lambda n: n and n not in GATE, paths):
         path = Path(name)
         if name == "papers/bounds/bounds.pdf" and not path.is_symlink():
-            expected = "3abc9018c43e0666a284c838cd4f322f88432abc323b88fba9eafc40f2319b3e"
+            expected = "2eb1a9e904b352659ba446a70d4e213bc7555ba41ff85c194f3deb5804c9e9b9"
             if sha256(path.read_bytes()).hexdigest() != expected:
                 raise SystemExit("Unexpected paper digest")
             continue
