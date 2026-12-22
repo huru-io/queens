@@ -30,6 +30,6 @@ The equations have a suitable solution if a certain quantity stays positive. For
 
 ## What remains open
 
-The [v0.2.0 PDF](https://github.com/huru-io/queens/releases/download/v0.2.0/bounds.pdf) proves the 10.168% guarantee, not the later ones. For those, use the Lean theorems and the two notes above.
+The [v0.2.1 PDF](https://github.com/huru-io/queens/releases/download/v0.2.1/bounds.pdf) explains the 11.23095% guarantee. It is a draft, not peer reviewed. The [v0.2.0 PDF](https://github.com/huru-io/queens/releases/download/v0.2.0/bounds.pdf) covers the earlier 10.168% guarantee.
 
 For every side of at least 61,030,304, [some start](blocking.md) with fewer than 21.1966% of *n* queens cannot be finished. The exact limit between 11.23095% and that figure is still unknown.
