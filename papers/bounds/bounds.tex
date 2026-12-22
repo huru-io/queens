@@ -1,0 +1,383 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\usepackage{newunicodechar}
+\emergencystretch=3em
+\newunicodechar{∃}{\ensuremath{\exists}}
+\newunicodechar{∀}{\ensuremath{\forall}}
+\newunicodechar{≤}{\ensuremath{\le}}
+\newunicodechar{→}{\ensuremath{\to}}
+\newunicodechar{∧}{\ensuremath{\land}}
+\newunicodechar{∈}{\ensuremath{\in}}
+\newunicodechar{¬}{\ensuremath{\lnot}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\qc}{q_c}
+\newcommand{\qcf}{q_c^{*}}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\title[Formally verified bounds for the $n$-queens completion threshold]{Formally verified bounds for the\\ $n$-queens completion threshold}
+\author{J., Huru}
+\date{Draft of 18 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+A legal placement of $k$ queens on the $n\times n$ board extends if $n-k$ further queens can be added so that no two of the $n$ queens attack each other. Let $\qc(n)$ be the largest $k$ such that every legal placement of at most $k$ queens extends, and $\qcf(n)\ge\qc(n)$ its fractional analogue. Glock, Munh\'a Correia and Sudakov proved $n/60\le\qc(n)\le n/4$ for large $n$ and sharpened the upper bound to $0.241n$; Nielsen recently obtained $\qc(n)<0.216n$. We prove that for all sufficiently large $n$ every legal placement of at most $0.10168n$ queens extends, and that for every $n\ge 441$ there is a central legal placement of fewer than $\alpha n+53$ queens with no fractional completion, where $\alpha=1/(3+\sqrt{1496/507})=0.2119651\ldots$. Hence
+\[
+0.10168\le\liminf_{n\to\infty}\frac{\qc(n)}{n}\le\limsup_{n\to\infty}\frac{\qcf(n)}{n}\le\alpha<0.211966 .
+\]
+The lower bound uses a finite weight table on ranks, an additive repair of the mass lost to occupied diagonals, and a deterministic rounding procedure in place of random sampling. The upper bound uses a central configuration built as a product of an order 13 solution with a toroidal solution, which has smaller diagonal offsets than the configurations used before. Both bounds, including the rounding step, are verified in Lean~4 with Mathlib, with only the standard axioms. The cutoff for the lower bound produced by the formal proof is astronomically large; the upper bound holds from $n=441$, with the decimal form $0.211966n$ verified for $n\ge 61\,030\,304$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The completion threshold}
+Index rows and columns of the $n\times n$ board by $0,1,\dots,n-1$. The square $(r,c)$ lies on four lines: its row $r$, its column $c$, its \emph{sum diagonal} $r+c$ and its \emph{difference diagonal} $r-c$. A \emph{legal placement} is a set of squares, which we call queens, no two on a common line. A legal placement of $k$ queens \emph{extends} (or has a \emph{completion}) if it is contained in a legal placement of $n$ queens, that is, an $n$-queens solution.
+
+Following Glock, Munh\'a Correia and Sudakov~\cite{GMS}, let $\qc(n)$ be the largest $k\in\{0,\dots,n\}$ such that every legal placement of at most $k$ queens extends. We take $n\ge4$ throughout, so that $n$-queens solutions exist and the empty placement extends; for $n\in\{2,3\}$ no placement extends. A \emph{fractional completion} of a legal placement $Q$ of $k$ queens is an assignment of nonnegative real weights to the squares that share no line with any queen of $Q$, such that each of the $n-k$ rows and $n-k$ columns not used by $Q$ receives total weight exactly one and each diagonal receives total weight at most one. Let $\qcf(n)$ be the largest $k\in\{0,\dots,n\}$ such that every legal placement of at most $k$ queens has a fractional completion. A completion gives a fractional completion (put weight one on each added queen), so
+\[
+\qc(n)\le\qcf(n).
+\]
+
+Gent, Jefferson and Nightingale~\cite{GJN} showed that deciding whether a given partial placement extends is NP-complete. Glock, Munh\'a Correia and Sudakov~\cite{GMS} proved that $n/60\le \qc(n)\le n/4$ for large $n$ (their Theorem~1.2), and their argument in \S4 gives the upper bound $0.241n$. An unpublished bachelor thesis of Eitelmann~\cite{Eit} reports the lower bound $n/52$. Nielsen~\cite{Nie} proved $\qc(n)<0.216n$ for large $n$ (his Theorem~2), refining the weight profile in the upper-bound argument of~\cite{GMS}; his argument also bounds $\qcf$.
+
+\subsection{Results}
+
+\begin{theorem}[Lower bound]\label{thm:lower}
+There is $N_0$ such that for every $n\ge N_0$, every legal placement of at most $0.10168n=\tfrac{1271}{12500}n$ queens on the $n\times n$ board extends to an $n$-queens solution. In particular $\qc(n)\ge\lfloor 0.10168n\rfloor$ for $n\ge N_0$.
+\end{theorem}
+
+\begin{theorem}[Upper bound]\label{thm:upper}
+Let $\alpha=1/(3+\sqrt{1496/507})=0.2119651191\ldots$ and let $N$ be the largest odd integer with $N\le n$. For every $n\ge441$ there is a legal placement of $m<\alpha N+53$ queens, all inside a central square block, that has no fractional completion. Consequently
+\[
+\qc(n)\le\qcf(n)<\alpha N+52\qquad(n\ge441).
+\]
+Moreover the placement has fewer than $0.212n$ queens for $n\ge 1\,520\,000$ and fewer than $0.211966n$ queens for $n\ge 61\,030\,304$.
+\end{theorem}
+
+\begin{corollary}\label{cor}
+$0.10168\le\liminf\qc(n)/n\le\limsup\qcf(n)/n\le\alpha<0.211966$.
+\end{corollary}
+
+Table~\ref{tab:compare} compares these with the previous bounds.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & lower bound on $\qc(n)/n$ & upper bound on $\qc(n)/n$ \\
+\midrule
+Glock--Munh\'a Correia--Sudakov~\cite{GMS} & $1/60\approx0.01667$ & $1/4$; $0.241$ \\
+Eitelmann~\cite{Eit} (thesis) & $1/52\approx0.01923$ & \\
+Nielsen~\cite{Nie} & & $0.216$ \\
+This paper & $0.10168$ & $\alpha=0.2119651\ldots$ \\
+\bottomrule
+\end{tabular}
+\caption{Asymptotic bounds on the completion threshold. All upper bounds listed also bound $\qcf(n)/n$.}\label{tab:compare}
+\end{table}
+
+Two features of the upper bound are worth stating plainly. The blocking placement is central: its queens occupy a square block of side $m$ in the middle of the board, as in~\cite{GMS,Nie}. And the obstruction is fractional: the placement has no fractional completion, which implies it has no completion. The improvement over~\cite{Nie} comes from the choice of central configuration (Section~\ref{sec:perm}), not from a new weighting: the dual weights of Section~\ref{sec:dual} are of the same general kind as in~\cite{GMS,Nie}.
+
+For the lower bound, we follow the overall plan of~\cite{GMS} (fractional weights, then rounding) but change both halves. The fractional half (Section~\ref{sec:frac}) uses a fixed $64\times64$ table on ranks of the free rows and columns, rescaled to the board, and restores the weight lost to diagonals through the queens by an explicit additive iteration. The rounding half (Section~\ref{sec:round}) is deterministic: it replaces the random sampling and reservation of~\cite{GMS} by an averaging argument for the split into main and reserve cells, a potential-function packing, and four-cell augmenting walks.
+
+\subsection{Formal verification}
+Both theorems are proved in Lean~4~\cite{Lean4} with Mathlib~\cite{Mathlib}. The formal statements, the definitions they use, and the precise list of what is and is not checked are in Section~\ref{sec:formal}. In short: Theorem~\ref{thm:lower} is checked in full, including the rounding step, with an existentially quantified cutoff $N_0$ whose value, if extracted, is astronomically large (its logarithm is about $4C$, with $C\approx1.27\times10^{141}$). Theorem~\ref{thm:upper} is checked for ordinary completions and for fractional completions with rational weights; the reduction from real to rational weights (Lemma~\ref{lem:rational}) is standard and is proved by hand only. All headline theorems depend only on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+
+\subsection{Organization}
+Section~\ref{sec:upper} proves Theorem~\ref{thm:upper}. Section~\ref{sec:frac} constructs fractional weights for the lower bound, and Section~\ref{sec:round} rounds them. Section~\ref{sec:formal} describes the formalization. Section~\ref{sec:open} lists open questions.
+
+\section{The upper bound}\label{sec:upper}
+
+\subsection{Real and rational fractional completions}
+
+\begin{lemma}\label{lem:rational}
+If a legal placement has a fractional completion with real weights, it has one with rational weights.
+\end{lemma}
+
+\begin{proof}
+The fractional completions form a polytope defined by finitely many linear equations and inequalities with integer coefficients, and each variable lies in $[0,1]$. A nonempty polytope of this kind has a vertex, determined by linearly independent tight constraints with integer coefficients, so the vertex is rational by Cramer's rule.
+\end{proof}
+
+The formal statement (Section~\ref{sec:formal}) expresses a rational fractional completion with common denominator $d$ as a multiset of squares in which every free row and column occurs exactly $d$ times and every diagonal at most $d$ times. Lemma~\ref{lem:rational} is not formalized.
+
+\subsection{A permutation with small diagonal offsets}\label{sec:perm}
+For a permutation $P$ of $\{0,\dots,m-1\}$ define its \emph{energy}
+\[
+E(P)=\sum_{i=0}^{m-1}\bigl(|i-P(i)|+|i+P(i)-(m-1)|\bigr),
+\]
+the total absolute offset of its queens $(i,P(i))$ from the two main diagonals. Let
+\[
+p=(0,11,5,7,10,4,2,9,3,6,8,12,1),
+\]
+an order 13 solution. Its difference labels $i-p(i)$ and centred sum labels $i+p(i)-12$ are, sorted,
+\[
+\begin{aligned}
+&-10,-6,-4,-3,-2,-1,0,1,2,3,4,5,11,\\
+&-12,-5,-4,-3,-2,-1,0,1,2,3,4,6,11.
+\end{aligned}
+\]
+They are distinct within each family and have absolute sums $52$ and $54$, so $E(p)=106$.
+
+Let $b\ge1$ be coprime to $6$, put $m=13b$ and $f(i)=(2i+1)\bmod b$, and define
+\[
+P(bj+i)=b\,p(j)+f(i)\qquad(0\le j<13,\ 0\le i<b).
+\]
+This is the classical composition of an ordinary solution with a toroidal one, attributed to P\'olya; see Weakley~\cite[p.~155]{Weakley}.
+
+\begin{lemma}\label{lem:legal}
+$P$ is a solution of order $m$, and $m$ is odd.
+\end{lemma}
+
+\begin{proof}
+Since $b$ is coprime to $6$, $b$ is odd and so is $m=13b$. The fine row, column, difference and sum labels of the toroidal solution $f$ are $i$, $2i+1$, $-i-1$ and $3i+1$ modulo $b$; the slopes $1,2,-1,3$ are invertible modulo $b$ for $b>1$. Each product label has the form $bL+\ell$ with coarse label $L$ from $p$ and fine label $\ell$ with $|\ell|<b$. Two equal product labels of the same type therefore have equal fine labels modulo $b$, hence equal fine indices, hence equal coarse labels, hence (by the distinctness of the labels of $p$) equal coarse indices. For $b=1$, $P=p$.
+\end{proof}
+
+\begin{lemma}\label{lem:energy}
+$E(P)=106b^2+\tfrac23(b^2-1)=\tfrac{320}{507}m^2-\tfrac23$.
+\end{lemma}
+
+\begin{proof}
+Write each diagonal label of $P$ as $bL+\ell$ as above. For $L\neq0$ all labels in that block have the sign of $L$, since $|\ell|<b$, and each fine list sums to zero, so the block contributes $b^2|L|$; over both families this gives $b^2E(p)=106b^2$. The two blocks with $L=0$ contribute exactly $E(f)$, the energy of the toroidal solution $f$ of order $b$ in centred coordinates.
+
+For any toroidal solution of order $b$, each of the two fine diagonal lists is a complete residue system modulo $b$. Replace each actual label $\ell$ by its representative $z\equiv\ell$ in $[-(b-1)/2,(b-1)/2]$. Either $|\ell|=|z|$ or $|\ell|+|z|=b$, and in both cases $\ell^2-z^2=b(|\ell|-|z|)$. Summing over both lists, $\sum z^2=2\cdot b(b^2-1)/12=b(b^2-1)/6$ and $\sum|z|=2\cdot(b^2-1)/4=(b^2-1)/2$. On the other hand the actual labels are $x-y$ and $x+y$ where the centred row and column coordinates $x,y$ each run over $[-(b-1)/2,(b-1)/2]$, so $\sum\ell^2=2\sum(x^2+y^2)=b(b^2-1)/3$. Hence $b\sum|\ell|=b\sum|z|+\sum\ell^2-\sum z^2$, which gives $E(f)=\sum|\ell|=\tfrac23(b^2-1)$. Finally $106b^2+\tfrac23(b^2-1)=\tfrac{320}{3}b^2-\tfrac23=\tfrac{320}{507}m^2-\tfrac23$.
+\end{proof}
+
+The same computation shows that every toroidal solution of order $m$ has energy exactly $\tfrac23(m^2-1)$ (this is formalized, see Section~\ref{sec:formal}). The product therefore lowers the leading coefficient of the energy from $2/3=0.6667$ to $320/507=0.6312$; the saving is exactly $6b^2$. Replacing $f$ by another toroidal solution cannot change $E(P)$.
+
+\subsection{A necessary condition for fractional completion}\label{sec:dual}
+Let $N$ be the largest odd integer at most $n$, let $m=13b$ as above with $3m\le N$, and set
+\[
+t=\frac{N-m}{2},\qquad h=\Bigl\lfloor\frac{t+m}{2}\Bigr\rfloor .
+\]
+Since $N$ and $m$ are odd, $t$ is an integer; and $t\ge m$, so $h\ge m$. Place the prescribed queens at $(t+i,\,t+P(i))$ for $0\le i<m$. They occupy the central $m\times m$ block of the $N\times N$ board. The centre $(N-1)/2=t+(m-1)/2$ lies inside the block, so every free coordinate $j<N$ lies either below the block ($j<t$) or above it ($j\ge t+m$).
+
+For $j<N$ put $u(j)=\min(j,N-1-j)$, the distance of $j$ from the nearer end. Assign weights to lines as follows.
+\begin{itemize}
+\item A free row or column $j<N$ gets weight $A(j)=|2u(j)-(t-1)|-h$.
+\item If $n$ is even, row $N$ and column $N$ get weight $h$.
+\item A diagonal with no prescribed queen gets weight $T(z)=2\max(0,h-|z|)$, where $z=r-c$ for difference diagonals and $z=r+c-(N-1)$ for sum diagonals. (For even $n$ we keep the centre of the $N\times N$ board.)
+\end{itemize}
+
+\begin{lemma}\label{lem:cover}
+Every square that shares no line with a prescribed queen has total weight (the sum of the weights of its four lines) at least $0$.
+\end{lemma}
+
+\begin{proof}
+Let $(r,c)$ be such a square. If $r=N$ or $c=N$ then one axis weight is $h$ and the other is at least $-h$, and diagonal weights are nonnegative. Otherwise $r,c<N$. If $r$ and $c$ lie on the same side of the block (both below or both above), the difference diagonal of $(r,c)$ has $|z|=|u(r)-u(c)|$; if they lie on opposite sides, the sum diagonal has $|z|=|u(r)-u(c)|$. This diagonal carries no prescribed queen, since the square is available, so its weight is at least $2h-2|u(r)-u(c)|$. By the triangle inequality $A(r)+A(c)\ge2|u(r)-u(c)|-2h$. The sum is nonnegative.
+\end{proof}
+
+\begin{proposition}\label{prop:H}
+If the placement above has a fractional completion then
+\[
+0\le H:=t^2-(t\bmod2)-2ht+2h^2-2mh+E(P)+(n-N)h. \tag{1}\label{eq:H}
+\]
+\end{proposition}
+
+\begin{proof}
+Multiply the weight of each available square by its fractional weight and sum. By Lemma~\ref{lem:cover} the result is nonnegative. Regrouping by lines, each free row and column has load exactly one and each diagonal load at most one; diagonal weights are nonnegative, so the sum is at most the total weight of all lines. The free coordinates below $N$ are $u=0,\dots,t-1$, each twice, on each axis, giving $\sum_{u<t}|2u-(t-1)|=\lfloor t^2/2\rfloor$ twice per axis, minus $h$ for each of the $2t$ lines. A full diagonal family has weight $\sum_z2\max(0,h-|z|)=2h^2$. The prescribed queens occupy $2m$ diagonals, all with $|z|<m\le h$, removing $\sum2(h-|z|)=4mh-2E(P)$. For even $n$ row and column $N$ add $2h$. Hence
+\[
+0\le 4\lfloor t^2/2\rfloor - 4th+4h^2-4mh+2E(P)+2(n-N)h,
+\]
+which is twice~\eqref{eq:H}, using $2\lfloor t^2/2\rfloor=t^2-(t\bmod 2)$.
+\end{proof}
+
+\subsection{Choice of size}
+Write $s=\sqrt{1496/507}=1.7177573563\ldots$, so that $s^2=8(1-320/507)$ and $\alpha=1/(3+s)$. Substituting Lemma~\ref{lem:energy} and $2h=t+m-((t+m)\bmod2)$ into~\eqref{eq:H} gives the identity
+\[
+H=\frac{\bigl(N-(3+s)m\bigr)\bigl(N-(3-s)m\bigr)}8-\frac23-(t\bmod2)+\frac{(t+m)\bmod2}{2}+(n-N)h. \tag{2}\label{eq:H2}
+\]
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+Choose the least $m=13b$ with $b$ coprime to $6$ and $m\ge\alpha N+1$. Consecutive admissible values of $b$ differ by at most $4$, so $m<\alpha N+53$. Since $s>12/7$ we have $\alpha<7/33$, and for $N\ge441$ (which holds whenever $n\ge441$, as $441$ is odd) we get $m<\tfrac{7}{33}N+53\le N/3$, so Section~\ref{sec:dual} applies.
+
+In~\eqref{eq:H2} the first factor is $N-(3+s)m\le N-(3+s)(\alpha N+1)=-(3+s)<-33/7$, the second is at least $N-(3-s)N/3=sN/3>4N/7$, and the parity terms contribute at most $-2/3+1/2=-1/6$. As $n-N\le1$ and $h\le N/3$,
+\[
+H\le-\frac{33}{7}\cdot\frac{4N}{7}\cdot\frac18-\frac16+\frac N3=-\frac{N}{294}-\frac16<0 .
+\]
+By Proposition~\ref{prop:H} the placement has no fractional completion. It has $m$ queens, so $\qcf(n)\le m-1<\alpha N+52$.
+
+For the decimal forms let $a=322187/1520000=0.2119651315\ldots$. Then $a<1/3$ and $1496\cdot322187^2-507\,(1520000-3\cdot322187)^2=50\,154\,077>0$, which says $\alpha<a$. Since $53/250-a=53/1520000$, for $n\ge1\,520\,000$ we get $m<aN+53\le0.212n$. Similarly $0.211966-\alpha=8.8088\ldots\times10^{-7}>53/61\,030\,304$, so $m<\alpha n+53<0.211966n$ for $n\ge61\,030\,304$.
+\end{proof}
+
+\begin{remark}
+The decimal $0.211966$ cannot be rounded down for this construction: the chosen placement has $m\ge\alpha N+1>\alpha n\ge0.211965n$ queens for every $n\ge441$, since $N\ge n-1$ and $\alpha<1$. The formal statement \lean{Upper15.cannot\_round\_down} proves the same for the executable rational construction of \lean{Upper15}. For a construction using only rational arithmetic one can replace $\alpha$ by $a$ in the choice of $m$; the same sign argument works since $a<7/33$, with $m<aN+53$.
+\end{remark}
+
+\subsection{Scope of the improvement}
+For a central configuration with energy $E=cm^2+O(m)$, the leading term of~\eqref{eq:H} is $\bigl((N-3m)^2-8(1-c)m^2\bigr)/8$, which vanishes at $m/N=1/(3+\sqrt{8(1-c)})$. For $c=2/3$, the energy of any toroidal block (Lemma~\ref{lem:energy}), this crossing is $(9-2\sqrt6)/19=0.2158431849\ldots$. Our block has $c=320/507$ and crossing $\alpha$. We have not checked the energy of the doubling configuration used in~\cite{GMS,Nie}, and we make no claim about it; the comparison with~\cite{Nie} rests only on the final constants $0.216$ and $\alpha$.
+
+Nielsen~\cite[p.~8]{Nie} suggests two refinements of the dual weights: keeping only the largest weights per line family, and adding row and column constraints. Neither changes our bound. After adding $h$ to each free axis weight and dividing all weights by $2h$ the weights form a nonnegative cover, and each diagonal family has $2h-1-m\le t-1$ positive entries after the occupied labels are deleted, so keeping the largest $n-m$ entries per family changes nothing. We make no optimality claim about unrestricted covers, central configurations, or the threshold itself.
+
+\section{The lower bound: fractional weights}\label{sec:frac}
+
+Fix a legal placement of $k\le\rho n$ queens, $\rho=1271/12500=0.10168$. Put $m=n-k$; the free rows and free columns are those without a queen, $m$ of each. Order each set by coordinate and refer to the position of a free row or column in this order as its \emph{rank}. A free cell is a pair (free row, free column) sharing no diagonal with a queen.
+
+Each queen lies on one sum and one difference diagonal. Restricted to the free rows and columns, a diagonal is a \emph{strict chain} of rank pairs: a set of cells in which the row ranks strictly increase and the column ranks strictly increase (difference diagonals) or strictly decrease (sum diagonals). Let $e=2\rho/(1-\rho)=2542/11229$. The $2k\le em$ diagonals through queens remove at most $em$ cells from each free row and column. Since $e<1/4$, every free row and column has at least $3m/4$ free cells.
+
+\subsection{A table on ranks}
+Let $W_0$ be the $64\times64$ nonnegative integer table obtained by reflecting the $32\times32$ quadrant in the ancillary file \texttt{side64-quadrant.json} horizontally and vertically. It has
+\[
+A=90\,475\,516,\qquad U=6\,567\,168,\qquad D=64\,000\,420,
+\]
+where $A$ is every row and column sum, $U$ is the largest entry and
+$D$ is the largest total weight of a strict chain of either slope. The maximum weight of an increasing chain in an $i\times j$ prefix satisfies $P_{i,j}=\max(P_{i-1,j},P_{i,j-1},P_{i-1,j-1}+W_{ij})$, so these values are checked by a short dynamic program (ancillary \texttt{table\_check.py}, and in Lean).
+
+Put $k_0=\lceil m/64\rceil$. Repeat each rank of $W_0$ $k_0$ times in both directions and crop to $m\times m$, giving a table $W$ on ranks. Row and column sums of $W$ lie in $[Ak_0-63U,Ak_0]$. Along a strict chain on the fine ranks, each coarse rank occurs in one run of at most $k_0$ consecutive positions; taking every $k_0$-th position along the chain splits it into $k_0$ strict coarse chains, so every strict chain of $W$ has weight at most $Dk_0$.
+
+\subsection{Restoring the deleted weight}
+Start with $w=W$ on free cells and $w=0$ on the cells removed by the queens, and let $a=W-w$ be the deleted weight. Let $r_i$ and $c_j$ be the row and column sums of $a$, $R$ its total and $B$ its largest row or column sum. One round proposes the amount $(r_i+c_j)/m$ at every cell $(i,j)$; proposals on free cells are added to $w$, proposals on removed cells become the new $a$, and the common amount $R/m$ is added to a counter $t$.
+
+\begin{lemma}\label{lem:restore}
+After $\lceil\log_2m\rceil$ rounds: every free row and column of $w$ has sum within $O(U)$ of $Ak_0+t$; every diagonal has $w$-weight at most $Dk_0+2t$; every cell weight is at most $2U$; and $0\le t\le eDk_0/(1-2e)$.
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+On every row or column $L$, $w(L)+a(L)=W(L)+t$ is preserved, since the proposals on $L$ sum to its deficit plus $R/m$. For $R$, split each proposal into its row part $r_i/m$ and its column part $c_j/m$; summing the row parts over the removed cells of each row, and the column parts over the removed cells of each column, gives at most $eR$ each, so the new $R$ is at most $2eR$. For $B$, each proposal is at most $2B/m$ and each row or column has at most $em$ removed cells, so the new $B$ is at most $2eB$. Both shrink by a factor at most $2e<1/2$ per round. Initially $R\le emDk_0$ (each removed diagonal is a strict chain) and $B\le emU$, so after $\lceil\log_2m\rceil$ rounds $B\le U$, and summing the geometric series bounds $t$ and the cell weights. Each diagonal gains at most $2R/m$ per round, which sums to the stated bound. The formal development replaces the symmetric $O(U)$ window by the shifted level $T$ of the next subsection (\lean{Rounding.Board}).
+\end{proof}
+
+The margin between the axis level $Ak_0+t$ and the largest diagonal load is at least $Ak_0-Dk_0-t\ge k_0G$, with
+\[
+G=A-D-\frac{eD}{1-2e}=\frac{79456}{1229}\approx64.65>0 .
+\]
+The condition $G>0$ (with $e<1/4$) is equivalent to $\rho<(A-D)/(5A-3D)=3309387/32547040=0.10168012\ldots$; our rate $0.10168$ lies just inside.
+
+\subsection{The normalized board weights}
+Dividing by the appropriate integer scale, the formal development (\lean{SparseRefundBoard}) produces, for every legal placement with $100000k\le10168n$ and $m\ge2\cdot10^9$, nonnegative weights on the free cells, all at most one, and a level $T$ with $m/10\le T\le m$ such that
+\begin{itemize}
+\item every free row and column has total in $[T,T+32]$;
+\item every diagonal has total at most $T-\lfloor m/5\rfloor/(2U)$;
+\item cells removed by the queens have weight zero, and at least three quarters of each free row and column are free cells.
+\end{itemize}
+The diagonal slack is a fixed proportion of $T$: at least $T/(12U)$ for large $m$.
+
+\begin{remark}[A ceiling for this table method]
+For any square table, a second-moment argument (not formalized) gives $A/D\le\sqrt{2-1/s^2}$ for side $s$, so this method cannot pass $\rho=(\sqrt2-1)/(5\sqrt2-3)=0.1017456\ldots$. A $128\times128$ table, checked by computer but not formalized, reaches $0.101727$ in the fractional step; we do not claim that rate here.
+\end{remark}
+
+\section{The lower bound: deterministic rounding}\label{sec:round}
+
+\subsection{A rounding theorem on frames}
+A \emph{frame} of size $m$ consists of $m$ rows and $m$ columns with injective integer coordinates $r_i$, $c_j$; the cell $(i,j)$ has sum label $r_i+c_j$ and difference label $r_i-c_j$. Two distinct cells share at most one of their four labels (row, column, sum, difference). A set of cells is \emph{rainbow} if no two of its cells share a label. A rainbow set of $m$ free cells is exactly a completion.
+
+\begin{theorem}[\lean{Rounding.Frame.round}]\label{thm:round}
+Let $E$ be a set of cells of a frame of size $m$ such that each row and each column has at least $(1/2+\gamma)m$ cells of $E$. Let $0\le w\le1$ be weights on $E$ whose row and column sums are within $\ell$ of $T$ and whose diagonal sums are at most $(1-p)^2T$. Under explicit numerical side conditions on $m,T,p,\ell,\gamma$ and auxiliary constants, there is a rainbow set of $m$ cells inside $E$.
+\end{theorem}
+
+We apply it with $E$ the free cells, the weights of Section~\ref{sec:frac}, $\gamma=1/4$, $\ell=32$ and $p=1/(24U)=1/157\,612\,032$, so that $(1-p)^2T\ge T-T/(12U)$ dominates the diagonal bound. The auxiliary constants are
+\[
+\eta=\frac{p^2}{1000},\quad\kappa=\frac{\eta^3}{160},\quad\lambda=\frac{\eta^4}{40},\quad K=2+\frac2\kappa,\quad C=\frac{17K+15}{\lambda}\approx1.27\times10^{141},
+\]
+and an error parameter $\varepsilon=2(\lfloor m^{1/4}\rfloor+1)^3$. The side conditions hold once $m$ exceeds the explicit bound $N_m$ of \lean{Rounding.Final}. It contains the term $Q^4$ with $Q=\lceil16/\min(x,y)\rceil+1$, $x=p^4/1000$ and $y=\lambda^2/(8e^{C})$, so $N_m\ge(128e^{C}/\lambda^2)^4$ and $\log N_m$ is dominated by $4C$. The inner theorem \lean{Rounding.Final.extends\_10168} holds from $2N_m$; the wrapper \lean{every\_placement\_extends} uses the witness $2N_m+1$, which suffices; we make no claim of minimality. We sketch the three steps of the proof of Theorem~\ref{thm:round}; full details are in the Lean files named.
+
+\subsection{Step 1: splitting the diagonals (\lean{Rounding.Frame.split})}
+Assign to each diagonal label a bit, first for sum labels and then for difference labels. A cell is a \emph{main} cell if both its labels get $0$ and a \emph{reserve} cell if both get $1$; main and reserve cells share no diagonal. For bits of mean $p$, consider the potential
+\[
+\Psi=\sum_{v\ \text{axis}}\Bigl[\Bigl(\sum_{e\in M\cap v}w_ey_e\Bigr)^4+\Bigl(\sum_{e\in R\cap v}y_e\Bigr)^4\Bigr]+\operatorname{tr}\bigl((ZZ^{\mathsf T})^2\bigr),
+\]
+where $y_e$ is the centred bit of the label being decided, $M,R$ are the current main and reserve sets and $Z$ is the reserve matrix of centred bits. A fourth-moment computation bounds the average of $\Psi$ over all bit assignments by $14m^3$ (genuine rectangles average to zero in the trace), so some assignment does no worse than the average; no probability is needed. Applying this to both families and using $16m^3\le\varepsilon^4$, this gives main row and column weights within $2\varepsilon$ of $(1-p)^2$ times the original, reserve row and column counts within $2\varepsilon$ of $p^2$ times the original, and every reserve rectangle $S\times U'$ within $2\varepsilon m$ of $p^2|E\cap(S\times U')|$. Main diagonal weights can only decrease.
+
+\subsection{Step 2: monotone packing (\lean{Rounding.Lin.pack})}
+On the main cells, run a greedy procedure guided by the potential $\Phi=\sum_v\epsilon_v^2$, where with $s$ unmatched rows the target level is $D(s)=D_0(s/m)^3$, $D_0=(1-p)^2T$, and $\epsilon_v$ is the deviation of the surviving weight on label $v$ from $D(s)$ (for diagonals, only the excess counts). A \emph{real move} adds a cell to the packing and deletes its four labels; a \emph{singleton move} deletes one light diagonal. A drift lemma (\lean{Rounding.Lin.drift}) bounds the weighted average change of $\Phi$ over all moves, and \lean{Rounding.Lin.good\_move} extracts one move after which
+\[
+\Phi_{\rm next}\le(1+C/m)\Phi+Cm .
+\]
+There are at most $m$ real moves, interleaved with singleton moves that do not increase $\Phi$; both kinds strictly decrease the number of surviving cells, and the counter in the bound advances only at real moves (\lean{Rounding.PackRun}). This keeps $\Phi\le\lambda^2m^3$, which forces enough surviving weight to continue while $s\ge\eta m$. The output is a rainbow set of main cells leaving fewer than $\eta m$ rows unmatched. Compared with the hand version we followed, the formal proof corrects two details: an extra remainder term in the one-step square expansion when the old excess is positive, and the remainder constant for real moves, which is $16$ rather than $49$.
+
+\subsection{Step 3: four-cell augmentations (\lean{Rounding.Frame.complete})}
+Given an unmatched row $x$ and unmatched column $y$, with current matched pairs $(r_i,c_i)$, look for reserve cells
+\[
+(x,c_i),\quad(r_i,c_h),\quad(r_h,c_j),\quad(r_j,y)
+\]
+whose diagonals avoid the current set. Exchanging the three matched cells $(r_i,c_i)$, $(r_h,c_h)$, $(r_j,c_j)$ for these four increases the rainbow set by one. Interference with earlier placements is excluded first, by restricting the reserve to cells whose labels avoid the current set (\lean{Rounding.Frame.complete}). On that restricted reserve, the degree and rectangle bounds of Step~1 and the quantitative inequality on $\gamma$ used in \lean{Rounding.Walk} give at least of order $m^3$ walks, and at most $15|P|^2$ of them are degenerate, where $P$ is the current set: the fifteen bad events are three repetitions of indices and twelve coincidences of same-family diagonals among the four proposed cells, two for each pair. Since at most $\eta m$ augmentations are needed, the reserve labels used by earlier augmentations do not exhaust the count, and induction finishes the completion.
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+Section~\ref{sec:frac} supplies the hypotheses of Theorem~\ref{thm:round} on the frame of free rows and columns, and Theorem~\ref{thm:round} returns $m=n-k$ free cells forming a rainbow set. Together with the given queens they form an $n$-queens solution. Formally this is \lean{Rounding.Final.every\_placement\_extends}, transferred to the board-level statement in \lean{Audit135.full\_10168}.
+\end{proof}
+
+\section{Formalization}\label{sec:formal}
+
+\subsection{What is checked}
+The Lean project accompanying this paper (directory \texttt{Queens/Bounds}, Lean~4.35.0 and Mathlib tag \texttt{v4.35.0}) contains \lean{Headline.lean} with the two statements below. A placement is a list of integer pairs; \lean{Route100.Legal n C} says all coordinates lie in $[0,n)$ and any two queens differ in row, column, $r+c$ and $r-c$. \lean{Completes n C f} says that $f:\mathbb Z\to\mathbb Z$ restricted to $[0,n)$ is an $n$-queens solution (values in $[0,n)$, pairwise non-attacking) and that $f(r)=c$ for every queen $(r,c)\in C$.
+
+\begin{verbatim}
+theorem Queens.Headline.lower : ∃ N : Nat, ∀ (n : Nat) (C : Clues),
+    Route100.Legal n C → 100000 * C.length ≤ 10168 * n → N ≤ n →
+    ∃ f, Completes n C f ∧
+      ∀ c ∈ indices n, ∃! r : Int, r ∈ indices n ∧ f r = c
+
+theorem Queens.Headline.upper (n : Nat) (large : 61030304 ≤ n) :
+    ∃ qs : Clues, Route100.Legal n qs ∧
+      1000000 * qs.length < 211966 * n ∧
+      (¬ ∃ f, Completes n qs f) ∧ ¬ ThresholdFractional.Fractional n qs
+\end{verbatim}
+
+\noindent \lean{ThresholdFractional.Fractional n qs} asserts a rational fractional completion: some $d>0$ and a list of squares in which each row and column not used by \lean{qs} occurs exactly $d$ times, each other row and column not at all, each diagonal through a queen of \lean{qs} not at all, and each other diagonal at most $d$ times. The form of Theorem~\ref{thm:upper} for $n\ge441$ is \lean{ThresholdAssembly.sharp\_upper} (ordinary completions) and \lean{UpperDraft.fractional\_upper} (rational fractional completions), stated through the polynomial in~\eqref{eq:H2}; the $0.212n$ form is \lean{UpperDraft.decimal\_upper}. The toroidal energy identity used in the comparison of Section~\ref{sec:upper} is \lean{Upper15.universal}. These theorems do not all name the same placement: \lean{Upper15.decimal} and \lean{Upper15.cannot\_round\_down} concern an executable construction with rational rounding, while \lean{ThresholdAssembly.sharp\_upper} uses \lean{least\_construction}, which bounds a guaranteed size by a polynomial sign test; the proof in Section~\ref{sec:upper} picks the least size using $\alpha$ itself. Each statement is proved for its own witness. A Lean formalization of the Latin-square transference of Barber, K\"uhn, Lo, Osthus and Taylor~\cite{BKLOT} is available separately~\cite{Trav}; it is the closest formal work we know of.
+
+\subsection{Axioms and trusted base}
+The command \verb|#print axioms| reports exactly \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} for \lean{Headline.lower}, \lean{Headline.upper}, \lean{Headline.bounds} and the intermediate theorems named above. There is no \lean{sorry}, no added axiom, and no use of \lean{native\_decide} or \lean{Lean.ofReduceBool}; finite checks such as the table values use \lean{decide} in the kernel. The trusted base is the Lean kernel, Mathlib's definitions of the real numbers and finite sums used in the rounding step, and the reader's agreement that the definitions above express the mathematical statements.
+
+\subsection{What is not checked}
+\begin{itemize}
+\item Lemma~\ref{lem:rational} (real to rational fractional completions). The upper bound for ordinary completions does not need it.
+\item The second-moment ceiling and the $128\times128$ table in the remark of Section~\ref{sec:frac}; neither is used.
+\item The cutoff $N_0$ in Theorem~\ref{thm:lower} is proved to exist. The proof constructs it explicitly, but its size (its logarithm is about $4C$ with $C\approx1.27\times10^{141}$; see Section~\ref{sec:round}) means the formal proof gives no usable bound for any board one could draw. We do not claim any explicit range of $n$ for the lower bound.
+\end{itemize}
+
+\subsection{Reproduction}
+The package README gives the build command. The ancillary scripts \texttt{table\_check.py} and \texttt{upper\_check.py} recheck the table values and the upper-bound arithmetic with the Python standard library.
+
+\section{Open questions}\label{sec:open}
+\begin{enumerate}
+\item Does $\qc(n)/n$ converge, and does $\qcf(n)/n$ converge to the same limit? Our bounds leave the interval $[0.10168,\,0.21197]$.
+\item Is a central configuration optimal for the fractional obstruction, and which central configuration minimizes the energy? Our product with order $13$ is one choice; we know no matching lower bound on the energy.
+\item In our approach the rounding step is not the bottleneck: improving the lower bound requires better fractional weights. Can the fractional threshold $\qcf(n)/n$ be determined?
+\item Can the cutoff in Theorem~\ref{thm:lower} be made explicit and reasonable?
+\end{enumerate}
+
+\begin{thebibliography}{9}
+
+\bibitem{BKLOT}
+B.~Barber, D.~K\"uhn, A.~Lo, D.~Osthus and A.~Taylor, Clique decompositions of multipartite graphs and completion of Latin squares, \emph{J. Combin. Theory Ser. A} \textbf{151} (2017), 146--201.
+
+\bibitem{Eit}
+D.~Eitelmann, \emph{The $n$-queens completion problem}, Bachelor thesis, Heidelberg University, 2023.
+
+\bibitem{GJN}
+I.~P. Gent, C.~Jefferson and P.~Nightingale, Complexity of $n$-queens completion, \emph{J. Artificial Intelligence Res.} \textbf{59} (2017), 815--848.
+
+\bibitem{GMS}
+S.~Glock, D.~Munh\'a Correia and B.~Sudakov, The $n$-queens completion problem, \emph{Res. Math. Sci.} \textbf{9} (2022), Paper No.~41. arXiv:2111.11402.
+
+\bibitem{Lean4}
+L.~de Moura and S.~Ullrich, The Lean 4 theorem prover and programming language, in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Comput. Sci. \textbf{12699}, Springer, 2021, 625--635.
+
+\bibitem{Mathlib}
+The mathlib Community, The Lean mathematical library, in \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, 2020, 367--381.
+
+\bibitem{Nie}
+H.~M. Nielsen, Improved asymptotic upper bound on the $n$-queens completion threshold, arXiv:2606.24400, 2026.
+
+\bibitem{Trav}
+GitHub user \texttt{jtraverso}, Lean~4 formalization of Barber--K\"uhn--Lo--Osthus--Taylor, \texttt{multipartite-clique-decompositions}, 2026.
+
+\bibitem{Weakley}
+W.~D. Weakley, The automorphism group of the toroidal queen's graph, \emph{Australas. J. Combin.} \textbf{42} (2008), 141--158.
+
+\end{thebibliography}
+
+\end{document}
