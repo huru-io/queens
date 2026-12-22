@@ -23,9 +23,9 @@ theorem negative_0 (p : Profile N f) (x y : ℕ) (yx : 0 < y) (xy : y < x)
   rw [show (gap (2*x) (y) : ℕ) = 2*x-y by (try unfold gap); omega] at hi
   rw [show (gap (y) (x) : ℕ) = x-y by (try unfold gap); omega] at hi
   rw [show (gap (x) (2*x-y) : ℕ) = x-y by (try unfold gap); omega] at hi
-  rw [show ((2*x-y)+(x-y) : ℕ) = (2*x)+(y) by (try unfold gap); omega] at hi
+  rw [show ((2*x-y)+(x-y) : ℕ) = (2*x)+(y) by omega] at hi
   rw [show (gap (2*x-y) (x-y) : ℕ) = x by (try unfold gap); omega] at hi
-  rw [show ((x-y)+(2*x) : ℕ) = (x)+(2*x-y) by (try unfold gap); omega] at hi
+  rw [show ((x-y)+(2*x) : ℕ) = (x)+(2*x-y) by omega] at hi
   rw [show (gap (x-y) (2*x) : ℕ) = (y)+(x) by (try unfold gap); omega] at hi
   linarith only [h,hi,
     sq_nonneg (f (2*x) - 477/1000),
@@ -54,9 +54,9 @@ theorem negative_1 (p : Profile N f) (x y : ℕ) (yx : 0 < y) (xy : y < x)
   rw [show (gap (2*x) (y) : ℕ) = 2*x-y by (try unfold gap); omega] at hi
   rw [show (gap (y) (x) : ℕ) = x-y by (try unfold gap); omega] at hi
   rw [show (gap (x) (2*x-y) : ℕ) = x-y by (try unfold gap); omega] at hi
-  rw [show ((2*x-y)+(x-y) : ℕ) = (y)+(x) by (try unfold gap); omega] at hi
+  rw [show ((2*x-y)+(x-y) : ℕ) = (y)+(x) by omega] at hi
   rw [show (gap (2*x-y) (x-y) : ℕ) = x by (try unfold gap); omega] at hi
-  rw [show ((x-y)+(2*x) : ℕ) = (x)+(2*x-y) by (try unfold gap); omega] at hi
+  rw [show ((x-y)+(2*x) : ℕ) = (x)+(2*x-y) by omega] at hi
   rw [show (gap (x-y) (2*x) : ℕ) = (y)+(x) by (try unfold gap); omega] at hi
   linarith only [h,hi,
     sq_nonneg (f (2*x) - 477/1000),
@@ -86,7 +86,7 @@ theorem negative_2 (p : Profile N f) (x y : ℕ) (yx : 0 < y) (xy : y < x)
   rw [show (gap (y) (x) : ℕ) = x-y by (try unfold gap); omega] at hi
   rw [show (gap (x) (2*x-y) : ℕ) = x-y by (try unfold gap); omega] at hi
   rw [show (gap (2*x-y) (x-y) : ℕ) = x by (try unfold gap); omega] at hi
-  rw [show ((x-y)+(2*x) : ℕ) = (x)+(2*x-y) by (try unfold gap); omega] at hi
+  rw [show ((x-y)+(2*x) : ℕ) = (x)+(2*x-y) by omega] at hi
   rw [show (gap (x-y) (2*x) : ℕ) = (y)+(x) by (try unfold gap); omega] at hi
   linarith only [h,hi,
     sq_nonneg (f (2*x) - 477/1000),
