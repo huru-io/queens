@@ -1,0 +1,35 @@
+# Reading the completion proofs
+
+How many queens can you place before a legal start might become impossible to finish?
+A lower bound must handle **every** legal start up to a given size. An upper bound
+needs just **one** start that cannot be finished for each board size in its range.
+
+* The [combined paper](bounds/bounds.tex) proves completion up to 10.168% of the board side for sufficiently large boards. It also constructs blockers with fewer than 21.1966% of the side for every side of at least 61,030,304.
+* The [blocking argument](upper/paper.md) explains how a central pattern obstructs even a fractional completion.
+* [Reaching one ninth](lower-ninth/ninth-proof.md) and [coupling frequencies](lower-ninth/fourier-proof.md) describe subsequent improvements. These notes are separate from the combined paper. See the [package overview](../README.md) for the headline guarantees.
+
+## Check the arithmetic
+
+From the package root, run Python 3 with assertions enabled.
+
+```sh
+python3 papers/bounds/anc/table_check.py
+python3 papers/upper/verify.py
+```
+
+The first script reflects a quadrant to reconstruct the weight table and checks
+its sums and chain weights. The second checks the sizing rules for sides 441
+through 1,520,000. The [paper supplement](bounds/anc/upper_check.py) contains
+the same second script. These finite checks leave the general proof to Lean.
+
+## Typeset the combined paper
+
+With a full TeX Live installation, run the following in a clean copy.
+
+```sh
+cd papers/bounds
+pdflatex -no-shell-escape -halt-on-error bounds.tex
+pdflatex -no-shell-escape -halt-on-error bounds.tex
+```
+
+Check the log for unresolved references before reading the generated PDF.

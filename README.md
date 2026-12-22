@@ -65,6 +65,8 @@ git diff --exit-code HEAD -- lean-toolchain lakefile.toml lake-manifest.json
 
 ### Papers
 
+[Reading the completion proofs](papers/README.md) links the combined paper, later arguments and reproducible arithmetic checks.
+
 [How a partial board can block completion](docs/blocking.md) derives the decimal bound from a checked construction.
 
 ### English briefings
