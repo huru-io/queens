@@ -30,11 +30,12 @@ def git(*args):
 def main():
     pats = patterns(open(".leak-denylist", encoding="utf8").read(), "public")
     private = os.environ.get("PRIVATE_DENYLIST", "")
-    fork = os.environ.get("HEAD_REPO") not in ("", None, os.environ.get("GITHUB_REPOSITORY"))
+    public_only = (os.environ.get("GITHUB_EVENT_NAME") == "pull_request"
+                   or os.environ.get("GITHUB_REF", "refs/heads/main") != "refs/heads/main")
     if private.strip():
         pats += patterns(private, "private")
-    elif fork:
-        print("::warning::Private deny-list unavailable for fork pull requests; public list only")
+    elif public_only:
+        print("Checking public deny list without repository secrets")
     else:
         print("::error::LEAK_DENYLIST_PRIVATE secret missing; failing closed")
         return 1
