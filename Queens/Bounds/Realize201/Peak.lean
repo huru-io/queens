@@ -29,7 +29,7 @@ theorem optimal (rough : 10000 < N.minFac) (z : ℝ) :
       have h : N ≠ 1 := by intro e; simp [e] at rough
       have := NeZero.pos N
       omega
-    letI : Fact (1 < N) := ⟨hn⟩
+    have : Fact (1 < N) := ⟨hn⟩
     obtain ⟨d',s',hi,_⟩ := realize rough (1:G) one_ne_zero
     obtain ⟨a,nz,v⟩ := (threshold rough _ d' s' (excess (witness (1:G))/2)
       (by linarith only [hi])).mp (by linarith)
