@@ -13,7 +13,7 @@ On an *n* × *n* board, a legal start has no two queens in the same row, column 
 * On every sufficiently large *n* × *n* board, you can complete any legal start with at most 11.23095% of *n* queens without moving the original queens. [The new theorem](Queens/Bounds/Joint206/Board.lean) gives no practical starting size.
 * **Some start** with fewer than 0.211966 × *n* queens blocks every solution for each *n* ≥ 61,030,304. Even splitting the remaining queens into rational weights cannot rescue that start.
 
-The [combined paper (PDF)](https://github.com/huru-io/queens/releases/download/v0.2.0/bounds.pdf) covers only the earlier completion guarantee of 0.10168 × *n* queens (10.168% of *n*). It also explains the [blocking bound](Queens/Bounds/Headline.lean).
+Lean checks the proof. The [extended paper (PDF)](papers/bounds/bounds.pdf) explains the 11.23095% completion guarantee and the [blocking bound](Queens/Bounds/Headline.lean). The paper is under review (draft, not peer reviewed). The [v0.2.0 PDF](https://github.com/huru-io/queens/releases/download/v0.2.0/bounds.pdf) covers the earlier 10.168% guarantee.
 
 The exact threshold remains open between these bounds. The [count certificate](Queens/Counts.lean) checks arithmetic on supplied five-queen counts. It makes no claim about how many starts can be completed.
 
@@ -25,7 +25,7 @@ Use Lean 4.35.0 and the pinned Mathlib revision. Add this to your project's `lak
 [[require]]
 name = "queens"
 git = "https://github.com/huru-io/queens.git"
-rev = "v0.2.0"
+rev = "v0.2.1"
 ```
 
 Run `lake update queens` and commit the resolved manifest. Try this in a Lean file with `lake env lean Example.lean`.
@@ -68,7 +68,7 @@ git diff --exit-code HEAD -- lean-toolchain lakefile.toml lake-manifest.json
 
 ### Papers
 
-[Reading the completion proofs](papers/README.md) links the combined paper, later arguments and reproducible arithmetic checks.
+[Reading the completion proofs](papers/README.md) links the extended paper, supporting arguments and reproducible arithmetic checks.
 
 [How a partial board can block completion](docs/blocking.md) derives the decimal bound from a checked construction.
 
@@ -81,7 +81,7 @@ git diff --exit-code HEAD -- lean-toolchain lakefile.toml lake-manifest.json
 
 ## Citation and license
 
-J. and Huru (2026). *Queens. N-Queens completion bounds*, v0.2.0. See [CITATION.cff](CITATION.cff) and include the revision and declaration you used.
+J. and Huru (2026). *Queens. N-Queens completion bounds*, v0.2.1. See [CITATION.cff](CITATION.cff) and include the revision and declaration you used.
 
 Licensed under [Apache 2.0](LICENSE). See [NOTICE](NOTICE) for attribution.
 

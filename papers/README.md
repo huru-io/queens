@@ -4,7 +4,7 @@ How many queens can you place before a legal start might become impossible to fi
 A lower bound must handle **every** legal start up to a given size. An upper bound
 needs just **one** start that cannot be finished for each board size in its range.
 
-* The [revised paper source](bounds/bounds.tex) proves completion up to 11.23095% of the board side for sufficiently large boards. It also constructs blockers with fewer than 21.1966% of the side for every side of at least 61,030,304.
+* The [extended paper (PDF)](bounds/bounds.pdf) ([TeX source](bounds/bounds.tex)) proves completion up to 11.23095% of the board side for sufficiently large boards. It also constructs blockers with fewer than 21.1966% of the side for every side of at least 61,030,304.
 * The [blocking argument](upper/paper.md) explains how a central pattern obstructs even a fractional completion.
 * [Reaching one ninth](lower-ninth/ninth-proof.md) and [coupling frequencies](lower-ninth/fourier-proof.md) explain intermediate steps toward 11.23095%. The [v0.2.0 PDF](https://github.com/huru-io/queens/releases/download/v0.2.0/bounds.pdf) covers the earlier 10.168% guarantee. See the [package overview](../README.md) for the headline guarantees.
 
@@ -28,6 +28,8 @@ With a full TeX Live installation, run the following in a clean copy.
 
 ```sh
 cd papers/bounds
+export TZ=UTC SOURCE_DATE_EPOCH=1797974528 FORCE_SOURCE_DATE=1
+pdflatex -no-shell-escape -halt-on-error bounds.tex
 pdflatex -no-shell-escape -halt-on-error bounds.tex
 pdflatex -no-shell-escape -halt-on-error bounds.tex
 ```

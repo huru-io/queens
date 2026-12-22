@@ -40,13 +40,13 @@ jobs:
           from datetime import datetime, timezone
 
           REPO = "huru-io/queens"
-          TAG = "v0.2.0"
-          BODY = ("Queens v0.2.0\n\nOn every sufficiently large n × n board, you can complete "
+          TAG = "v0.2.1"
+          BODY = ("Queens v0.2.1\n\nOn every sufficiently large n × n board, you can complete "
                   "any legal start with at most 11.23095% of n queens without moving the original queens. "
-                  "The PDF covers only the earlier completion guarantee of 10.168% of n.")
-          TEX = "3f516ff3cb1c7656ac05a272f9eb837485c3b3d144803e29f844a4ec0e442976"
-          PDF = "sha256:3abc9018c43e0666a284c838cd4f322f88432abc323b88fba9eafc40f2319b3e"
-          SIZE = 437783
+                  "Lean checks the proof. The extended paper is under review (draft, not peer reviewed).")
+          TEX = "e46c09fae1c2e8f5fe3a352ff584eeddfd5d3db665a96fb39ff5a57b08ca53d2"
+          PDF = "sha256:2eb1a9e904b352659ba446a70d4e213bc7555ba41ff85c194f3deb5804c9e9b9"
+          SIZE = 506200
           BINARY = "application/octet-stream"
 
           def require(ok, reason):
