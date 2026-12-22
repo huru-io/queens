@@ -43,6 +43,11 @@ if __name__ == "__main__":
     paths = subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0")
     for name in filter(lambda n: n and n not in GATE, paths):
         path = Path(name)
+        if name == "papers/bounds/bounds.pdf" and not path.is_symlink():
+            expected = "3abc9018c43e0666a284c838cd4f322f88432abc323b88fba9eafc40f2319b3e"
+            if sha256(path.read_bytes()).hexdigest() != expected:
+                raise SystemExit("Unexpected paper digest")
+            continue
         if path.is_symlink() or unsafe(name) or unsafe(path.read_text(encoding="utf-8")):
             raise SystemExit("Unexpected reference or symlink in tracked files")
     print(f"Checked {len(paths)-1} tracked files")
