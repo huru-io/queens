@@ -5,15 +5,14 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage[hidelinks]{hyperref}
-\usepackage{newunicodechar}
 \emergencystretch=3em
-\newunicodechar{∃}{\ensuremath{\exists}}
-\newunicodechar{∀}{\ensuremath{\forall}}
-\newunicodechar{≤}{\ensuremath{\le}}
-\newunicodechar{→}{\ensuremath{\to}}
-\newunicodechar{∧}{\ensuremath{\land}}
-\newunicodechar{∈}{\ensuremath{\in}}
-\newunicodechar{¬}{\ensuremath{\lnot}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2227}{\ensuremath{\land}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{00AC}{\ensuremath{\lnot}}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
