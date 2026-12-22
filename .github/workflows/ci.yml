@@ -10,7 +10,7 @@ env:
 jobs:
   verify:
     runs-on: [self-hosted, public-ephemeral]
-    timeout-minutes: 80
+    timeout-minutes: 180
     steps:
       - name: Require a low-priority runner
         shell: bash
