@@ -1,0 +1,254 @@
+name: Queens release
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish after an approved dry run on this commit
+        type: boolean
+        required: true
+        default: false
+permissions: {}
+concurrency:
+  group: queens-release
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'huru-io/queens' && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: &runner ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      day: ${{ steps.check.outputs.day }}
+    steps: &steps
+      - id: check
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLISH: ${{ inputs.publish }}
+        run: |
+          python3 -I - <<'PY'
+          import base64
+          import hashlib
+          import json
+          import os
+          import re
+          import urllib.error
+          import urllib.request
+          from datetime import datetime, timezone
+
+          REPO = "huru-io/queens"
+          TAG = "v0.2.0"
+          BODY = ("Queens v0.2.0\n\nOn every sufficiently large n × n board, you can complete "
+                  "any legal start with at most 11.23095% of n queens without moving the original queens. "
+                  "The PDF covers only the earlier completion guarantee of 10.168% of n.")
+          TEX = "3f516ff3cb1c7656ac05a272f9eb837485c3b3d144803e29f844a4ec0e442976"
+          PDF = "sha256:3abc9018c43e0666a284c838cd4f322f88432abc323b88fba9eafc40f2319b3e"
+          SIZE = 437783
+          BINARY = "application/octet-stream"
+
+          def require(ok, reason):
+              if not ok:
+                  raise RuntimeError(reason)
+
+          def summary(text):
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+                  print(text, file=out)
+
+          def report(record):
+              summary("Stopped after a write attempt. A missing ID means unknown state. "
+                      "Inspect before any further action.\n\n    " + json.dumps(record))
+
+          def today():
+              return datetime.now(timezone.utc).date().isoformat()
+
+          def digest(blob):
+              return "sha256:" + hashlib.sha256(blob).hexdigest()
+
+          class Downloads(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  require(req.get_method() == "GET" and newurl.startswith("https://"),
+                          "unexpected redirect")
+                  return urllib.request.Request(newurl)
+
+          def request(method, path, data=None, accept="application/vnd.github+json"):
+              url = "https://api.github.com/repos/" + REPO + path if path.startswith("/") else path
+              headers = {"Accept": accept}
+              if data is not None:
+                  if isinstance(data, bytes):
+                      headers["Content-Type"] = "application/pdf"
+                  else:
+                      headers["Content-Type"] = "application/json"
+                      data = json.dumps(data).encode()
+              req = urllib.request.Request(url, data=data, headers=headers, method=method)
+              if not url.startswith("https://github.com/"):
+                  req.add_unredirected_header("Authorization", "Bearer " + os.environ["GH_TOKEN"])
+              try:
+                  with urllib.request.build_opener(Downloads).open(req, timeout=30) as res:
+                      body = res.read()
+                      return res.status, body if accept == BINARY else json.loads(body)
+              except urllib.error.HTTPError as err:
+                  return err.code, None
+
+          def get(path, accept="application/vnd.github+json"):
+              code, obj = request("GET", path, accept=accept)
+              require(code == 200, "read failed " + str(code))
+              return obj
+
+          def pages(path, key=None):
+              rows = []
+              sep = "&" if "?" in path else "?"
+              for page in range(1, 102):
+                  obj = get(f"{path}{sep}per_page=100&page={page}")
+                  chunk = obj[key] if key else obj
+                  require(isinstance(chunk, list), "invalid page")
+                  if not chunk:
+                      if key:
+                          require(len(rows) == obj["total_count"], "incomplete listing")
+                      return rows
+                  rows.extend(chunk)
+              raise RuntimeError("listing too large")
+
+          def file_at(sha, path):
+              obj = get(f"/contents/{path}?ref={sha}")
+              require(obj["type"] == "file" and obj["encoding"] == "base64", "invalid file")
+              return base64.b64decode(obj["content"])
+
+          def local_pdf(sha):
+              return file_at(sha, "papers/bounds/bounds.pdf")
+
+          def metadata(sha):
+              tex = hashlib.sha256(file_at(sha, "papers/bounds/bounds.tex")).hexdigest()
+              citation = file_at(sha, "CITATION.cff").decode()
+              readme = file_at(sha, "README.md").decode()
+              def field(text, key, sep):
+                  values = [line for line in text.splitlines() if line.startswith(key + sep)]
+                  require(len(values) == 1, "missing or duplicate " + key)
+                  return json.loads(values[0].split(sep, 1)[1])
+              return (tex, field(citation, "version", ":"), field(citation, "date-released", ":"),
+                      field(readme, "rev", " = "))
+
+          def successful(row):
+              return row["status"] == "completed" and row["conclusion"] == "success"
+
+          def checks(sha):
+              runs = pages(f"/actions/runs?head_sha={sha}&branch=main&event=push", "workflow_runs")
+              for name, job in (("ci", "verify"), ("leak-gate", "leak-gate")):
+                  matches = [r for r in runs if r["path"] == f".github/workflows/{name}.yml"
+                             and r["head_branch"] == "main" and r["head_sha"] == sha
+                             and r["event"] == "push"]
+                  require(matches, "missing " + job)
+                  latest = max(r["run_number"] for r in matches)
+                  candidates = [r for r in matches if r["run_number"] == latest]
+                  require(len(candidates) == 1 and successful(candidates[0]), "ambiguous or failed " + job)
+                  run = candidates[0]
+                  rid, attempt = run["id"], run["run_attempt"]
+                  jobs = pages(f"/actions/runs/{rid}/attempts/{attempt}/jobs", "jobs")
+                  found = [j for j in jobs if j["name"] == job]
+                  require(len(found) == 1 and found[0]["run_id"] == rid
+                          and found[0]["run_attempt"] == attempt and successful(found[0]), job)
+                  summary(f"- {job} run {rid}, attempt {attempt}")
+
+          def head(sha, day=None):
+              ref = get("/git/ref/heads/main")["object"]
+              require(ref["type"] == "commit" and ref["sha"] == sha, "main moved")
+              current = today()
+              require(day is None or current == day, "UTC day changed")
+              return current
+
+          def valid_pdf(blob):
+              require(len(blob) == SIZE and digest(blob) == PDF, "PDF mismatch")
+
+          def valid_asset(asset, aid):
+              expected = dict(id=aid, name="bounds.pdf", state="uploaded", size=SIZE, digest=PDF)
+              require(all(asset[k] == v for k, v in expected.items()), "asset changed")
+
+          def run(ctx, writing=False, verified_day=None):
+              sha = ctx["sha"]
+              require(ctx["ref"] == "refs/heads/main" and ctx["event"] == "workflow_dispatch"
+                      and ctx["run_attempt"] == 1 and re.fullmatch("[0-9a-f]{40}", sha), "dispatch")
+              require(not writing or (ctx["publish"] is True and verified_day), "write denied")
+              day = head(sha, verified_day)
+              summary(f"Run {ctx['run_id']} • {sha} • {TAG} • {day} UTC • {PDF}")
+              checks(sha)
+              require(metadata(sha) == (TEX, TAG[1:], day, TAG), "metadata or paper changed")
+              pdf = local_pdf(sha)
+              valid_pdf(pdf)
+              require(request("GET", "/git/ref/tags/" + TAG)[0] == 404, "tag lookup")
+              for release in pages("/releases"):
+                  require(TAG not in (release["tag_name"], release["name"]), "existing release")
+              if not writing:
+                  return day
+
+              state = dict(run_id=ctx["run_id"], sha=sha, draft_id=None, tag="last_seen_absent")
+              def tag():
+                  state["tag"] = "unknown"
+                  ref = get("/git/ref/tags/" + TAG)["object"]
+                  state["tag"] = dict(type=ref["type"], sha=ref["sha"])
+                  require(state["tag"] == dict(type="commit", sha=sha), "wrong tag")
+
+              draft = dict(draft=True, name=TAG, tag_name=TAG, body=BODY, target_commitish=sha)
+              try:
+                  code, created = request("POST", "/releases", draft)
+                  require(code == 201 and created["draft"] is True, "draft creation")
+                  rid = created["id"]
+                  require(type(rid) is int and rid > 0, "draft ID")
+                  state["draft_id"] = rid
+                  path = f"/releases/{rid}"
+                  code, asset = request("POST", "https://uploads.github.com/repos/" + REPO
+                                        + path + "/assets?name=bounds.pdf", pdf)
+                  require(code == 201, "upload")
+                  aid = asset["id"]
+                  require(type(aid) is int and aid > 0, "asset ID")
+                  valid_asset(asset, aid)
+                  valid_pdf(get(f"/releases/assets/{aid}", BINARY))
+
+                  head(sha, day)
+                  checks(sha)
+                  head(sha, day)
+                  state["tag"] = "unknown"
+                  code, _ = request("POST", "/git/refs", dict(ref="refs/tags/" + TAG, sha=sha))
+                  require(code == 201, "tag creation")
+                  tag()
+
+                  head(sha, day)
+                  checks(sha)
+                  current = get(path)
+                  require(current["id"] == rid and all(current[k] == v for k, v in draft.items())
+                          and len(current["assets"]) == 1, "draft changed")
+                  valid_asset(current["assets"][0], aid)
+                  tag()
+                  head(sha, day)
+                  code, result = request("PATCH", path, {"draft": False})
+                  require(code == 200 and result["id"] == rid and result["draft"] is False, "publication")
+                  tag()
+                  valid_pdf(get(f"https://github.com/{REPO}/releases/download/{TAG}/bounds.pdf", BINARY))
+                  summary(f"Verified public release {rid}, asset {aid}")
+                  return day
+              except Exception:
+                  report(state)
+                  raise
+
+          if __name__ == "__main__":
+              e = os.environ
+              ctx = dict(sha=e["GITHUB_SHA"], ref=e["GITHUB_REF"], event=e["GITHUB_EVENT_NAME"],
+                         run_id=int(e["GITHUB_RUN_ID"]), run_attempt=int(e["GITHUB_RUN_ATTEMPT"]),
+                         publish=e["PUBLISH"] == "true")
+              day = run(ctx, e["GITHUB_JOB"] == "publish", e.get("VERIFIED_DAY"))
+              with open(e["GITHUB_OUTPUT"], "a") as out:
+                  print("day=" + day, file=out)
+          PY
+  publish:
+    needs: verify
+    if: inputs.publish && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    environment: release
+    runs-on: *runner
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    env:
+      VERIFIED_DAY: ${{ needs.verify.outputs.day }}
+    steps: *steps
