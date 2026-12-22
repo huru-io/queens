@@ -51,4 +51,18 @@ run_cmd do
 
 #print axioms Queens.Counts.certificate
 
+run_cmd do
+  let extra := unexpected (← collectAxioms ``Queens.Join168.above_ninth)
+  unless extra.isEmpty do
+    throwError "Queens.Join168.above_ninth uses unexpected axioms: {extra}"
+
+#print axioms Queens.Join168.above_ninth
+
+run_cmd do
+  let extra := unexpected (← collectAxioms ``Queens.Audit168.below_ninth)
+  unless extra.isEmpty do
+    throwError "Queens.Audit168.below_ninth uses unexpected axioms: {extra}"
+
+#print axioms Queens.Audit168.below_ninth
+
 end AxiomTests

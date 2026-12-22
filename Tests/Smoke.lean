@@ -20,3 +20,6 @@ example : 100000 * 10168 ≤ 10168 * 100000 := by decide
 example : ¬ 100000 * 10169 ≤ 10168 * 100000 := by decide
 example : 1000000 * 211965 < 211966 * 1000000 := by decide
 example : ¬ 1000000 * 211966 < 211966 * 1000000 := by decide
+
+#check Queens.Join168.above_ninth
+#check Queens.Audit168.below_ninth
