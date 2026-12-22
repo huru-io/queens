@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   leak-gate:
-    runs-on: [self-hosted, linux, x64, math-ci]
+    runs-on: [self-hosted, public-ephemeral]
     timeout-minutes: 10
     steps:
       - name: Require a low-priority runner
