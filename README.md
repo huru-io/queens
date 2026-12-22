@@ -54,7 +54,7 @@ git diff --exit-code HEAD -- lean-toolchain lakefile.toml lake-manifest.json
 ## Repository map
 
 * [Queens.lean](Queens.lean) imports the library. [Placement](Queens/Placement.lean) checks a full board given its columns in row order.
-* [Bounds](Queens/Bounds) contains 161 proof modules. Start with [Headline](Queens/Bounds/Headline.lean).
+* [Bounds](Queens/Bounds) contains 197 proof modules. Start with [Headline](Queens/Bounds/Headline.lean).
 * [Counts](Queens/Counts.lean) records five-queen populations. [Tests](Tests) contains examples, the axiom audit and an independent count check.
 
 ## Read more
