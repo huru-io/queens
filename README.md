@@ -75,6 +75,7 @@ git diff --exit-code HEAD -- lean-toolchain lakefile.toml lake-manifest.json
 ### English briefings
 
 * [Can these queens stay?](docs/completion.md) walks through two starts on a tiny board.
+* [From 10.168% to 11.23095%](docs/completion-history.md) explains how the completion guarantee improved.
 * [What do the counts count?](docs/counts.md) explains why rotating a board matters.
 * [Which boards stay the same when turned?](docs/rotations.md) works through a five-queen example and checks the rotation counts.
 
