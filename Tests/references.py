@@ -18,6 +18,8 @@ BLOCKED = {
 LOCAL = re.compile(r"/(?:home|users)/|private\s+repo", re.I)
 # Allow common encoding, license and Lean projection expressions.
 TICKET = re.compile(r"\b(?!(?:utf-8|apache-2|license-2|tonat-1)\b)[a-z]{2,}-[0-9]+", re.I)
+# The leak gate files hold deny patterns by design; the gate itself checks them.
+GATE = {".leak-denylist", ".github/leak_gate.py", ".github/workflows/leak-gate.yml"}
 REPOSITORY = re.compile(r"github\.com[/:]([\w.-]+/[\w.-]+)", re.I)
 
 
@@ -39,7 +41,7 @@ def unsafe(text):
 
 if __name__ == "__main__":
     paths = subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0")
-    for name in filter(None, paths):
+    for name in filter(lambda n: n and n not in GATE, paths):
         path = Path(name)
         if path.is_symlink() or unsafe(name) or unsafe(path.read_text(encoding="utf-8")):
             raise SystemExit("Unexpected reference or symlink in tracked files")
