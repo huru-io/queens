@@ -1,5 +1,8 @@
 name: Lean checks
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
 permissions:
   contents: read
 env:
@@ -7,7 +10,7 @@ env:
 jobs:
   verify:
     runs-on: [self-hosted, public-ephemeral]
-    timeout-minutes: 45
+    timeout-minutes: 80
     steps:
       - name: Require a low-priority runner
         shell: bash
@@ -25,8 +28,21 @@ jobs:
         with:
           auto-config: "false"
           build: "false"
-          use-mathlib-cache: "true"
+          use-mathlib-cache: "false"
           use-github-cache: "false"
+      - name: Fetch the Mathlib imports and their dependencies
+        shell: bash
+        env:
+          MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
+        run: |
+          mapfile -t modules < <(
+            git grep -hE '^[[:space:]]*((public|meta)[[:space:]]+)*import[[:space:]]' -- '*.lean' |
+              awk '{for (i=1; i<=NF; i++) {if ($i ~ /^--/) break; if ($i ~ /^Mathlib([.][A-Za-z0-9_]+)*$/) print $i}}' |
+              sort -u
+          )
+          (( ${#modules[@]} > 0 ))
+          lake exe cache get "${modules[@]}"
+          lake build --no-build "${modules[@]}"
       - name: Build Queens and report compiler errors
         id: build
         shell: bash
