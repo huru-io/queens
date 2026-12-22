@@ -48,7 +48,7 @@ theorem four_slots (rough : 10000 < N.minFac) (S : Finset G)
   intro x
   rw [exactA,hb,hc,last4]
   simp only [exists_mem_insert,mem_singleton,exists_eq_left,m2,m3,m4]
-  <;> rfl
+  rfl
 
 #print axioms four_slots
 end

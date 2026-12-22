@@ -20,12 +20,12 @@ theorem positive_0 (p : Profile N f) (x y : ℕ) (xp : 0 < x) (yp : 0 < y) (_hal
   have h := list_mass p _ distinct size
   simp only [List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,add_zero] at h
   unfold score at hi
-  rw [show ((2*x)+(y) : ℕ) = 2*x+y by (try unfold gap); omega] at hi
-  rw [show ((y)+(x) : ℕ) = x+y by (try unfold gap); omega] at hi
+  rw [show ((2*x)+(y) : ℕ) = 2*x+y by omega] at hi
+  rw [show ((y)+(x) : ℕ) = x+y by omega] at hi
   rw [show (gap (y) (x) : ℕ) = gap (2*x) (y) by (try unfold gap); omega] at hi
   rw [show (gap (x) (2*x+y) : ℕ) = x+y by (try unfold gap); omega] at hi
   rw [show (gap (2*x+y) (x+y) : ℕ) = x by (try unfold gap); omega] at hi
-  rw [show ((x+y)+(2*x) : ℕ) = (x)+(2*x+y) by (try unfold gap); omega] at hi
+  rw [show ((x+y)+(2*x) : ℕ) = (x)+(2*x+y) by omega] at hi
   rw [show (gap (x+y) (2*x) : ℕ) = gap (2*x) (y) by (try unfold gap); omega] at hi
   linarith only [h,hi,
     sq_nonneg (f (2*x) - 477/1000),
@@ -51,12 +51,12 @@ theorem positive_1 (p : Profile N f) (x y : ℕ) (xp : 0 < x) (yp : 0 < y) (_hal
   have h := list_mass p _ distinct size
   simp only [List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,add_zero] at h
   unfold score at hi
-  rw [show ((2*x)+(y) : ℕ) = 2*x+y by (try unfold gap); omega] at hi
+  rw [show ((2*x)+(y) : ℕ) = 2*x+y by omega] at hi
   rw [show (gap (2*x) (y) : ℕ) = 2*x by (try unfold gap); omega] at hi
-  rw [show ((y)+(x) : ℕ) = x+y by (try unfold gap); omega] at hi
+  rw [show ((y)+(x) : ℕ) = x+y by omega] at hi
   rw [show (gap (x) (2*x+y) : ℕ) = x+y by (try unfold gap); omega] at hi
   rw [show (gap (2*x+y) (x+y) : ℕ) = x by (try unfold gap); omega] at hi
-  rw [show ((x+y)+(2*x) : ℕ) = (x)+(2*x+y) by (try unfold gap); omega] at hi
+  rw [show ((x+y)+(2*x) : ℕ) = (x)+(2*x+y) by omega] at hi
   rw [show (gap (x+y) (2*x) : ℕ) = gap (y) (x) by (try unfold gap); omega] at hi
   linarith only [h,hi,
     sq_nonneg (f (2*x) - 636/1000),

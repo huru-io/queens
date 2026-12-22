@@ -22,9 +22,9 @@ theorem middle_0 (p : Profile N f) (x y : ℕ) (yx : 0 < y) (xy : y < x)
   unfold score at hi
   rw [show (gap (x) (2*x) : ℕ) = x by (try unfold gap); omega] at hi
   rw [show (gap (2*x) (y) : ℕ) = 2*x-y by (try unfold gap); omega] at hi
-  rw [show ((y)+(x+y) : ℕ) = 2*x-y by (try unfold gap); omega] at hi
+  rw [show ((y)+(x+y) : ℕ) = 2*x-y by omega] at hi
   rw [show (gap (y) (x+y) : ℕ) = x by (try unfold gap); omega] at hi
-  rw [show ((x+y)+(2*x-y) : ℕ) = (x)+(2*x) by (try unfold gap); omega] at hi
+  rw [show ((x+y)+(2*x-y) : ℕ) = (x)+(2*x) by omega] at hi
   rw [show (gap (x+y) (2*x-y) : ℕ) = y by (try unfold gap); omega] at hi
   linarith only [h,hi,
     sq_nonneg (f (x) - 795/1000),
@@ -54,8 +54,8 @@ theorem middle_1 (p : Profile N f) (x y : ℕ) (yx : 0 < y) (xy : y < x)
   rw [show (gap (x) (2*x) : ℕ) = x by (try unfold gap); omega] at hi
   rw [show (gap (2*x) (y) : ℕ) = 2*x-y by (try unfold gap); omega] at hi
   rw [show (gap (y) (x+y) : ℕ) = x by (try unfold gap); omega] at hi
-  rw [show ((x+y)+(2*x-y) : ℕ) = (x)+(2*x) by (try unfold gap); omega] at hi
-  rw [show ((2*x-y)+(x) : ℕ) = (y)+(x+y) by (try unfold gap); omega] at hi
+  rw [show ((x+y)+(2*x-y) : ℕ) = (x)+(2*x) by omega] at hi
+  rw [show ((2*x-y)+(x) : ℕ) = (y)+(x+y) by omega] at hi
   rw [show (gap (2*x-y) (x) : ℕ) = gap (x+y) (2*x-y) by (try unfold gap); omega] at hi
   linarith only [h,hi,
     sq_nonneg (f (x) - 795/1000),
