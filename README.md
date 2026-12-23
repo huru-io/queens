@@ -1,21 +1,24 @@
 # N-Queens
 
-Math Foundry is an experimental Huru project.
+This repository contains Lean proofs about finishing an *n* × *n* chessboard puzzle. For all sufficiently large *n*, you can keep any nonattacking start of at most **11.23095% of *n* queens** and add more to reach *n* nonattacking queens. This is a modest improvement in the guaranteed number of pre-placed queens, not a breakthrough.
 
-Imagine someone starts an eight-queens puzzle for you. The queens on the board are safe from one another. Can you finish the puzzle without moving any of them?
+* [Current paper (PDF, v0.2.1)](https://github.com/huru-io/queens/releases/download/v0.2.1/bounds.pdf) covers 11.23095% and the blocking bound. The paper is a draft and has not been peer reviewed.
+* [Earlier paper (PDF, v0.2.0)](https://github.com/huru-io/queens/releases/download/v0.2.0/bounds.pdf) gives the earlier 10.168% guarantee.
+* [English briefings](#english-briefings) include a [small puzzle](docs/completion.md) and [how the guarantee changed](docs/completion-history.md).
 
-Now vary the size of the board. We ask how many queens you can let someone else place while still being sure you can finish. We also count ways to place five queens safely, including starts that might lead nowhere.
+**Main theorem** [`Queens.Joint206.board`](Queens/Bounds/Joint206/Board.lean#L957-L961) gives no numerical starting size. [Run the checks](#run-the-checks-locally) or [cite Queens](#citation-and-license).
 
 ## Completion bounds
 
+The guarantee improves on *n*/60 proved by Glock, Munhá Correia and Sudakov and *n*/52 reported in Eitelmann’s unpublished bachelor’s thesis. See the [paper’s comparison](papers/bounds/bounds.tex#L57). The exact threshold remains open.
+
 On an *n* × *n* board, a legal start has no two queens in the same row, column or diagonal. A solution has *n* queens.
 
-* On every sufficiently large *n* × *n* board, you can complete any legal start with at most 11.23095% of *n* queens without moving the original queens. [The new theorem](Queens/Bounds/Joint206/Board.lean) gives no practical starting size.
-* **Some start** with fewer than 0.211966 × *n* queens blocks every solution for each *n* ≥ 61,030,304. Even splitting the remaining queens into rational weights cannot rescue that start.
+For every *n* ≥ 61,030,304, [some legal start](Queens/Bounds/Headline.lean#L45-L47) with fewer than 0.211966 × *n* queens blocks every solution. Even splitting the remaining queens into rational weights cannot rescue that start.
 
-Lean checks the proof. The [extended paper (PDF)](papers/bounds/bounds.pdf) explains the 11.23095% completion guarantee and the [blocking bound](Queens/Bounds/Headline.lean). The paper is under review (draft, not peer reviewed). The [v0.2.0 PDF](https://github.com/huru-io/queens/releases/download/v0.2.0/bounds.pdf) covers the earlier 10.168% guarantee.
+The [count certificate](Queens/Counts.lean) checks arithmetic on supplied five-queen counts. It makes no claim about how many starts can be completed.
 
-The exact threshold remains open between these bounds. The [count certificate](Queens/Counts.lean) checks arithmetic on supplied five-queen counts. It makes no claim about how many starts can be completed.
+Math Foundry is an experimental Huru project.
 
 ## Quick start
 
