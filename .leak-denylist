@@ -9,4 +9,4 @@
 (?i)\binternal[- ](only|decision|note)\b
 (?i)\bdo not publish\b
 (?i)\bowner item\b
-(?i)\bdecision for (jota|erick)\b
+(?i)\bdecision for [a-z]+\b
