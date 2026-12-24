@@ -10,11 +10,11 @@ This repository contains Lean proofs about finishing an *n* × *n* chessboard pu
 
 ## Completion bounds
 
-The guarantee improves on *n*/60 proved by Glock, Munhá Correia and Sudakov and *n*/52 reported in Eitelmann’s unpublished bachelor’s thesis. See the [paper’s comparison](papers/bounds/bounds.tex#L57). The exact threshold remains open.
+The guarantee improves on *n*/60 proved by Glock, Munhá Correia and Sudakov and *n*/52 reported in Eitelmann’s unpublished bachelor’s thesis. See the [paper’s comparison](papers/bounds/bounds.tex#L57). The threshold is not known even asymptotically; Glock, Munhá Correia and Sudakov posed this as an open problem.
 
 On an *n* × *n* board, a legal start has no two queens in the same row, column or diagonal. A solution has *n* queens.
 
-For every *n* ≥ 61,030,304, [some legal start](Queens/Bounds/Headline.lean#L45-L47) with fewer than 0.211966 × *n* queens blocks every solution. Even splitting the remaining queens into rational weights cannot rescue that start.
+For every *n* ≥ 61,030,304, [some legal start](Queens/Bounds/Headline.lean#L45-L47) with fewer than 0.211966 × *n* queens blocks every solution. Even splitting the remaining queens into rational weights cannot rescue that start. Earlier blocking bounds, for large *n*, were 0.241 × *n* by Glock, Munhá Correia and Sudakov and 0.216 × *n* by Nielsen.
 
 The [count certificate](Queens/Counts.lean) checks arithmetic on supplied five-queen counts. It makes no claim about how many starts can be completed.
 
@@ -47,6 +47,7 @@ With Git, elan and Python 3 installed, run the [CI checks](.github/workflows/ci.
 
 ```sh
 python3 Tests/references.py
+python3 Tests/audit.py
 lean --version
 lake exe cache get
 lake build

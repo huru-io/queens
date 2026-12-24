@@ -8,6 +8,8 @@ Picture a board with a million rows. The guarantee would grow from 101,680 start
 
 Neither proof places the missing queens directly. Each free row and column first spreads about one queen's worth of weight over its safe squares. If every diagonal carries a little less than that and no square carries too much, a rounding step turns the weights into whole queens on large boards. The later proofs all use [this rounding theorem](../Queens/Bounds/Audit159/Ordinary.lean). The improvement comes from choosing better weights.
 
+This plan follows Glock, Munhá Correia and Sudakov, who used it to prove that *n*/60 queens can always be completed on sufficiently large boards. They in turn built on earlier work on rainbow subgraphs.
+
 ## Where the gain came from
 
 | Guarantee | What changed | Lean theorem |
@@ -20,7 +22,7 @@ Neither proof places the missing queens directly. Each free row and column first
 
 The table skips some smaller steps. Reaching one ninth accounts for about 89% of the whole gain.
 
-**One table for every start.** The earlier proof stretches a 64 × 64 table over the free rows and columns. It then moves the weight that landed on attacked squares. The [paper](../papers/bounds/bounds.tex) explains, in an argument not checked in Lean, why square tables used this way cannot get past about 10.175%. Going further needed another method.
+**One table for every start.** The earlier proof stretches a 64 × 64 table over the free rows and columns. Glock, Munhá Correia and Sudakov also began with a stretched table, of size 3 × 3. Our earlier proof then moves the weight that landed on attacked squares. The [paper](../papers/bounds/bounds.tex) explains, in an argument not checked in Lean, why square tables used this way cannot get past about 10.175%. Going further needed another method.
 
 **Weights that react to the start.** The next proof gives each usable row, column and diagonal its own number. A square's weight comes from adding the numbers of its four lines. Solving a system of linear equations balances the totals. To make the counting regular, the proof works on a slightly larger board whose edges wrap around, then uses only squares of the original.
 

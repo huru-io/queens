@@ -25,3 +25,5 @@ Since *N* ≤ *n*, it suffices to absorb the additive term into the difference b
 At *n* = 61,030,304, the margin is 80,560,001.28, exceeding 1,520,000 × 53 = 80,560,000. It increases thereafter. Dividing by 1,520,000 gives the stated strict bound. An ordinary completion would give a rational one by putting unit weights on its new queens.
 
 [Upper15.decimal](../Queens/Bounds/Upper15.lean) checks the arithmetic in Lean. [Headline.upper](../Queens/Bounds/Headline.lean) states both obstructions using the same legal placement. This argument concerns rational weights only.
+
+Placing the queens in a central block and weighting the lines is the method of Glock, Munhá Correia and Sudakov. Nielsen refined the weights and reached 0.216 × *n* for large *n*. Composing a solution with one on a toroidal board is attributed to Pólya (see Weakley 2008, p. 155). What we changed is the central pattern.

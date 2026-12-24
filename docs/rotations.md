@@ -24,7 +24,7 @@ A reflection contributes zero. A queen off the mirror line would need a partner 
 
 ## Why divide by eight?
 
-Group boards that differ only by a rotation or reflection. If a group has k distinct boards, each board in it is fixed by 8/k symmetries. Indeed, the eight symmetries send it to each of the k boards equally often, since composing with a symmetry carrying one target to another pairs up the ways to reach them. So every group contributes eight to the sum of fixed counts.
+Group boards that differ only by a rotation or reflection. If a group has k distinct boards, each board in it is fixed by 8/k symmetries. Indeed, the eight symmetries send it to each of the k boards equally often, since composing with a symmetry carrying one target to another pairs up the ways to reach them. So every group contributes eight to the sum of fixed counts. This way of counting is known as Burnside's lemma.
 
 For side 25, the identity counts every legal start. Add the half turn, both quarter turns and the four reflections, then divide by eight.
 
