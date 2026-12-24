@@ -66,7 +66,7 @@ $$
 $$
 
 Put $H=N/p$. For $|A|+|B|\le N$ and $1\le l\le\min(|A|,|B|)$, [Poll174.clipped](../../Queens/Bounds/Poll174/Clipped.lean) gives
-$\sum_t\min(l,r_{A,B}(t))\ge l(|A|+|B|-l)-H^2/4$.
+$\sum_t\min(l,r_{A,B}(t))\ge l(|A|+|B|-l)-H^2/4$. This is a variant of Pollard's theorem (1974, as quoted in Grynkiewicz and Wang, arXiv:2601.17922). Green and Ruzsa (2005) extended that theorem to finite abelian groups, and a bound with the same kind of loss is attributed to Hamidoune and Serra (Grynkiewicz and Wang, Theorem 1.6).
 
 Indeed if $|B|\le H$, the sum is at least $l|A|$. Otherwise translate $B$ to overlap $A$ in $0<i<|B|$ elements. Without a partial overlap $A$ would be invariant under $B-B$, which generates $G$ since every proper subgroup has size at most $H$. Translating only reorders counts. The histogram splits into the counts for (union, intersection) and the two differences paired together. If $i\ge l$, induct on the smaller second set in the first pair. Otherwise take all $i(|A|+|B|-i)$ contributions there and induct on the differences with cap $l-i$. The error is incurred once.
 

@@ -24,7 +24,7 @@ When k/N < 1/10 the first term alone is at least (N/10 − 6h) M. Neither case n
 
 ### 3. Convert agreement into actual queens
 
-This positive lower bound makes A invertible. Solve Ay = 1. If the negative part z of y is nonzero, the sign of the off-diagonal entries gives zᵀA(y+z) ≤ 0, contradicting zᵀAy ≥ 0 and zᵀAz > 0. Thus y is nonnegative. The [inverse estimate](../../Queens/Bounds/Inverse168/Peak.lean) also gives yᵢ ≤ 5000002/n.
+This positive lower bound makes A invertible. Solve Ay = 1. If the negative part z of y is nonzero, the sign of the off-diagonal entries gives zᵀA(y+z) ≤ 0, contradicting zᵀAy ≥ 0 and zᵀAz > 0. Thus y is nonnegative. This is a proposition of Stieltjes (1887, Section 1, p. 385) on symmetric positive definite matrices with no positive entry off the diagonal, and the argument is essentially his. The [inverse estimate](../../Queens/Bounds/Inverse168/Peak.lean) also gives yᵢ ≤ 5000002/n.
 
 Add the four line values at each retained cell and normalize as in the [plan proof](../../Queens/Bounds/Real168/Plan.lean). The margins are one on free coordinates. The extra diagonal labels supply uniform slack σ = 1/20000000 and we may take U = 5000002. Rounding on the physical board and restoring the clues yields the required ordinary solution. The auxiliary torus disappears.
 

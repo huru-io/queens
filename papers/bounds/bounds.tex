@@ -30,7 +30,7 @@
 
 \title[Formally verified bounds for the $n$-queens completion threshold]{Formally verified bounds for the\\ $n$-queens completion threshold}
 \author{J., Huru}
-\date{Draft of 22 December 2026}
+\date{Draft of 24 December 2026}
 
 \begin{document}
 
@@ -49,7 +49,7 @@ We construct fractional weights on an enlarged cyclic board. A Fourier estimate 
 \subsection{The completion threshold}
 Index rows and columns of the $n\times n$ board by $0,1,\dots,n-1$. The square $(r,c)$ lies on four lines: its row $r$, its column $c$, its \emph{sum diagonal} $r+c$ and its \emph{difference diagonal} $r-c$. A \emph{legal placement} is a set of squares, which we call queens, no two on a common line. A legal placement of $k$ queens \emph{extends} (or has a \emph{completion}) if it is contained in a legal placement of $n$ queens, that is, an $n$-queens solution.
 
-Following Glock, Munh\'a Correia and Sudakov~\cite{GMS}, let $\qc(n)$ be the largest $k\in\{0,\dots,n\}$ such that every legal placement of at most $k$ queens extends. We take $n\ge4$ throughout, so that $n$-queens solutions exist and the empty placement extends; for $n\in\{2,3\}$ no placement extends. A \emph{fractional completion} of a legal placement $Q$ of $k$ queens is an assignment of nonnegative real weights to the squares that share no line with any queen of $Q$, such that each of the $n-k$ rows and $n-k$ columns not used by $Q$ receives total weight exactly one and each diagonal receives total weight at most one. Let $\qcf(n)$ be the largest $k\in\{0,\dots,n\}$ such that every legal placement of at most $k$ queens has a fractional completion. A completion gives a fractional completion (put weight one on each added queen), so
+Following Glock, Munh\'a Correia and Sudakov~\cite{GMS}, let $\qc(n)$ be the largest $k\in\{0,\dots,n\}$ such that every legal placement of at most $k$ queens extends. We take $n\ge4$ throughout, so that $n$-queens solutions exist and the empty placement extends; for $n\in\{2,3\}$ no placement extends. The following fractional version is also theirs~\cite[\S5]{GMS}. A \emph{fractional completion} of a legal placement $Q$ of $k$ queens is an assignment of nonnegative real weights to the squares that share no line with any queen of $Q$, such that each of the $n-k$ rows and $n-k$ columns not used by $Q$ receives total weight exactly one and each diagonal receives total weight at most one. Let $\qcf(n)$ be the largest $k\in\{0,\dots,n\}$ such that every legal placement of at most $k$ queens has a fractional completion. A completion gives a fractional completion (put weight one on each added queen), so
 \[
 \qc(n)\le\qcf(n).
 \]
@@ -91,7 +91,7 @@ This paper & $0.1123095$ & $\alpha=0.2119651\ldots$ \\
 \caption{Asymptotic bounds on the completion threshold. All upper bounds listed also bound $\qcf(n)/n$.}\label{tab:compare}
 \end{table}
 
-Two features of the upper bound are worth stating plainly. The blocking placement is central: its queens occupy a square block of side $m$ in the middle of the board, as in~\cite{GMS,Nie}. And the obstruction is fractional: the placement has no fractional completion, which implies it has no completion. The improvement over~\cite{Nie} comes from the choice of central configuration (Section~\ref{sec:perm}), not from a new weighting: the dual weights of Section~\ref{sec:dual} are of the same general kind as in~\cite{GMS,Nie}.
+Two features of the upper bound are worth stating plainly. The blocking placement is central: its queens occupy a square block of side $m$ in the middle of the board, as in~\cite{GMS,Nie}. And the obstruction is fractional: the placement has no fractional completion, which implies it has no completion. The improvement over~\cite{Nie} comes from the choice of central configuration (Section~\ref{sec:perm}), not from a new weighting: the dual weights of Section~\ref{sec:dual} are, up to scaling and rounding, those of Nielsen~\cite{Nie}, which refine the weights of~\cite{GMS}. The method, a cover of the free squares by line weights, is~\cite[Proposition 4.1]{GMS}.
 
 We first give a construction at $0.10168n$ based on a table of weights on the ranks of free rows and columns. It illustrates the two ingredients needed for deterministic rounding: slack on every diagonal and a bound on each individual weight. The table method has a ceiling below $n/9$. To pass it we use a different construction. On a slightly larger cyclic board, pairs of line families meet in a particularly simple way. Comparing the values on lines that meet at deleted cells recovers enough weight to reach $0.1123095n$. The same rounding principle applies to both constructions.
 
@@ -219,11 +219,13 @@ The decimal $0.211966$ cannot be rounded down for this construction: the chosen 
 \end{remark}
 
 \subsection{Scope of the improvement}
-For a central configuration with energy $E=cm^2+O(m)$, the leading term of~\eqref{eq:H} is $\bigl((N-3m)^2-8(1-c)m^2\bigr)/8$, which vanishes at $m/N=1/(3+\sqrt{8(1-c)})$. For $c=2/3$, the energy of any toroidal block (Lemma~\ref{lem:energy}), this crossing is $(9-2\sqrt6)/19=0.2158431849\ldots$. Our block has $c=320/507$ and crossing $\alpha$. We have not checked the energy of the doubling configuration used in~\cite{GMS,Nie}, and we make no claim about it; the comparison with~\cite{Nie} rests only on the final constants $0.216$ and $\alpha$.
+For a central configuration with energy $E=cm^2+O(m)$, the leading term of~\eqref{eq:H} is $\bigl((N-3m)^2-8(1-c)m^2\bigr)/8$, which vanishes at $m/N=1/(3+\sqrt{8(1-c)})$. For $c=2/3$, the energy of any toroidal block (Lemma~\ref{lem:energy}), this crossing is $(9-2\sqrt6)/19=0.2158431849\ldots$. Our block has $c=320/507$ and crossing $\alpha$. The doubling configuration used in~\cite{GMS,Nie} has $m\equiv1\pmod6$. It is toroidal: since $m$ is coprime to~$6$, the labels $2i$, $3i$ and $-i$ of its columns, sums and differences each run through all residues modulo~$m$. So it has $c=2/3$; the upper estimate of this energy is~\cite[Proposition 4.2]{GMS}. For that configuration these weights therefore give no obstruction at any fixed ratio $m/N$ below the crossing $0.21584\ldots$ when $n$ is large enough, in agreement with Nielsen's constant $0.216$. This comparison is by hand; Lean checks only the energy identity.
 
 Nielsen~\cite[p.~8]{Nie} suggests two refinements of the dual weights: keeping only the largest weights per line family, and adding row and column constraints. Neither changes our bound. After adding $h$ to each free axis weight and dividing all weights by $2h$ the weights form a nonnegative cover, and each diagonal family has $2h-1-m\le t-1$ positive entries after the occupied labels are deleted, so keeping the largest $n-m$ entries per family changes nothing. We make no optimality claim about unrestricted covers, central configurations, or the threshold itself.
 
 \section{The table construction at 10.168 percent}\label{sec:frac}
+
+Glock, Munh\'a Correia and Sudakov~\cite[Propositions 2.3 and 2.4]{GMS} also stretch a small table, there $3\times3$ on the whole board, and then shift weight. Our table lies on the ranks of the free rows and columns, and the repair is different.
 
 Fix a legal placement of $k\le\rho n$ queens, $\rho=1271/12500=0.10168$. Put $m=n-k$; the free rows and free columns are those without a queen, $m$ of each. Order each set by coordinate and refer to the position of a free row or column in this order as its \emph{rank}. A free cell is a pair (free row, free column) sharing no diagonal with a queen.
 
@@ -270,6 +272,8 @@ For any square table, a second-moment argument (not formalized) gives $A/D\le\sq
 \end{remark}
 
 \section{The lower bound: deterministic rounding}\label{sec:round}
+
+The outline of this section follows Glock, Munh\'a Correia and Sudakov~\cite[\S\S2--3]{GMS}: weights with room on the diagonals, an almost complete rainbow matching, diagonals held in reserve, and short augmenting exchanges. Their reserve step builds, as they say, on an observation of Alon, Pokrovskiy and Sudakov~\cite{APS}. We work with the weights directly instead of a random subgraph, choose the reserve by averaging, find the almost complete matching by a guided greedy procedure, state explicit conditions, and use a degree condition in place of their density condition.
 
 \subsection{A rounding theorem on frames}
 A \emph{frame} of size $m$ consists of $m$ rows and $m$ columns with injective integer coordinates $r_i$, $c_j$; the cell $(i,j)$ has sum label $r_i+c_j$ and difference label $r_i-c_j$. Two distinct cells share at most one of their four labels (row, column, sum, difference). A set of cells is \emph{rainbow} if no two of its cells share a label. A rainbow set of $m$ free cells is exactly a completion.
@@ -523,7 +527,16 @@ Here is the counting argument, also needed below for differences.
 For nonempty $A,B\subset G$ with $|A|+|B|\le N$ and
 $1\le l\le\min(|A|,|B|)$, write $r_{A,B}$ for the sum histogram.
 We claim that its mass clipped at $l$ is at least
-$l(|A|+|B|-l)-h_0^2/4$. Induct on $|B|$. If $|B|\le h_0$, clipping
+$l(|A|+|B|-l)-h_0^2/4$.
+This is a variant of Pollard's theorem (\cite{Pol}, as quoted
+in~\cite{GW}). Green and Ruzsa~\cite[Proposition~6.1]{GR} extended
+that theorem to finite abelian groups by the same exchange argument,
+with a loss of $lh_0$. A loss of a quarter of the square of a subgroup
+order, as here, is also known: see~\cite[Theorem~1.6]{GW}, where it is
+attributed to Hamidoune and Serra. That theorem contains ours whenever
+$A+B$ is not the whole group.
+
+To prove the claim, induct on $|B|$. If $|B|\le h_0$, clipping
 keeps at least the fraction $l/|B|$ of the total, and
 $l(|B|-l)\le h_0^2/4$. Otherwise translate $B$ so that
 $i=|A\cap B|$ lies strictly between zero and $|B|$. Indeed, if
@@ -770,7 +783,9 @@ $Ay=\mathbf 1$. Write $y=y^+-y^-$ with nonnegative parts of disjoint
 support. The off-diagonal sign gives $(y^-)^{\mathsf T}Ay^+\le0$.
 If $y^-\ne0$, positive definiteness gives
 $(y^-)^{\mathsf T}Ay<0$, contrary to $(y^-)^{\mathsf T}\mathbf 1\ge0$.
-Thus $y\ge0$.
+Thus $y\ge0$. This is a proposition of Stieltjes~\cite[\S1, p.~385]{Sti} on
+symmetric positive definite matrices with no positive entry off the
+diagonal; the argument is essentially his.
 
 For each retained line $i$, $A_{ii}$ counts its cells in $P$.
 At most $3k+2h$ of its $N$ cells are lost to the other three families.
@@ -899,7 +914,7 @@ theorem Queens.Headline.upper (n : Nat) (large : 61030304 ≤ n) :
       (¬ ∃ f, Completes n qs f) ∧ ¬ ThresholdFractional.Fractional n qs
 \end{verbatim}
 
-\noindent \lean{ThresholdFractional.Fractional n qs} asserts a rational fractional completion: some $d>0$ and a list of squares in which each row and column not used by \lean{qs} occurs exactly $d$ times, each other row and column not at all, each diagonal through a queen of \lean{qs} not at all, and each other diagonal at most $d$ times. The form of Theorem~\ref{thm:upper} for $n\ge441$ is \lean{ThresholdAssembly.sharp\_upper} (ordinary completions) and \lean{UpperDraft.fractional\_upper} (rational fractional completions), stated through the polynomial in~\eqref{eq:H2}; the $0.212n$ form is \lean{UpperDraft.decimal\_upper}. The toroidal energy identity used in the comparison of Section~\ref{sec:upper} is \lean{Upper15.universal}. These theorems do not all name the same placement: \lean{Upper15.decimal} and \lean{Upper15.cannot\_round\_down} concern an executable construction with rational rounding, while \lean{ThresholdAssembly.sharp\_upper} uses \lean{least\_construction}, which bounds a guaranteed size by a polynomial sign test; the proof in Section~\ref{sec:upper} picks the least size using $\alpha$ itself. Each statement is proved for its own witness. A Lean formalization of the Latin-square transference of Barber, K\"uhn, Lo, Osthus and Taylor~\cite{BKLOT} is available separately~\cite{Trav}; it is the closest formal work we know of.
+\noindent \lean{ThresholdFractional.Fractional n qs} asserts a rational fractional completion: some $d>0$ and a list of squares in which each row and column not used by \lean{qs} occurs exactly $d$ times, each other row and column not at all, each diagonal through a queen of \lean{qs} not at all, and each other diagonal at most $d$ times. The form of Theorem~\ref{thm:upper} for $n\ge441$ is \lean{ThresholdAssembly.sharp\_upper} (ordinary completions) and \lean{UpperDraft.fractional\_upper} (rational fractional completions), stated through the polynomial in~\eqref{eq:H2}; the $0.212n$ form is \lean{UpperDraft.decimal\_upper}. The toroidal energy identity used in the comparison of Section~\ref{sec:upper} is \lean{Upper15.universal}. These theorems do not all name the same placement: \lean{Upper15.decimal} and \lean{Upper15.cannot\_round\_down} concern an executable construction with rational rounding, while \lean{ThresholdAssembly.sharp\_upper} uses \lean{least\_construction}, which bounds a guaranteed size by a polynomial sign test; the proof in Section~\ref{sec:upper} picks the least size using $\alpha$ itself. Each statement is proved for its own witness. Nielsen's bound $\qc(n)<0.216n$ for large $n$ has been formalized in Lean by Google DeepMind~\cite{GDM}. A Lean formalization of the Latin-square transference of Barber, K\"uhn, Lo, Osthus and Taylor~\cite{BKLOT} is available separately~\cite{Trav}.
 
 \subsection{Axioms and trusted base}
 The checks in \texttt{Tests/Axioms.lean} include
@@ -930,7 +945,10 @@ The package README gives the build command. The ancillary scripts \texttt{table\
 \item Can the cutoff in Theorem~\ref{thm:lower} be made explicit and reasonable?
 \end{enumerate}
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+
+\bibitem{APS}
+N.~Alon, A.~Pokrovskiy and B.~Sudakov, Random subgraphs of properly edge-coloured complete graphs and long rainbow cycles, \emph{Israel J. Math.} \textbf{222} (2017), 317--331. arXiv:1608.07028.
 
 \bibitem{BKLOT}
 B.~Barber, D.~K\"uhn, A.~Lo, D.~Osthus and A.~Taylor, Clique decompositions of multipartite graphs and completion of Latin squares, \emph{J. Combin. Theory Ser. A} \textbf{151} (2017), 146--201.
@@ -938,11 +956,20 @@ B.~Barber, D.~K\"uhn, A.~Lo, D.~Osthus and A.~Taylor, Clique decompositions of m
 \bibitem{Eit}
 D.~Eitelmann, \emph{The $n$-queens completion problem}, Bachelor thesis, Heidelberg University, 2023.
 
+\bibitem{GDM}
+Google DeepMind, \texttt{formal-papers-2026}, directory \texttt{arxiv/2606.24400}, theorem \texttt{improved\_upperbound\_qc}, GitHub, commit \texttt{f9d1bd91}, 2026.
+
 \bibitem{GJN}
 I.~P. Gent, C.~Jefferson and P.~Nightingale, Complexity of $n$-queens completion, \emph{J. Artificial Intelligence Res.} \textbf{59} (2017), 815--848.
 
 \bibitem{GMS}
 S.~Glock, D.~Munh\'a Correia and B.~Sudakov, The $n$-queens completion problem, \emph{Res. Math. Sci.} \textbf{9} (2022), Paper No.~41. arXiv:2111.11402.
+
+\bibitem{GR}
+B.~Green and I.~Z. Ruzsa, Sum-free sets in abelian groups, \emph{Israel J. Math.} \textbf{147} (2005), 157--188. arXiv:math/0307142.
+
+\bibitem{GW}
+D.~J. Grynkiewicz and R.~Wang, Pollard's theorem in general abelian groups, arXiv:2601.17922, 2026.
 
 \bibitem{Lean4}
 L.~de Moura and S.~Ullrich, The Lean 4 theorem prover and programming language, in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Comput. Sci. \textbf{12699}, Springer, 2021, 625--635.
@@ -952,6 +979,12 @@ The mathlib Community, The Lean mathematical library, in \emph{Proceedings of th
 
 \bibitem{Nie}
 H.~M. Nielsen, Improved asymptotic upper bound on the $n$-queens completion threshold, arXiv:2606.24400, 2026.
+
+\bibitem{Pol}
+J.~M. Pollard, A generalisation of the theorem of Cauchy and Davenport, \emph{J. London Math. Soc. (2)} \textbf{8} (1974), 460--462.
+
+\bibitem{Sti}
+T.~J. Stieltjes, Sur les racines de l'\'equation $X_n=0$, \emph{Acta Math.} \textbf{9} (1887), 385--400.
 
 \bibitem{Trav}
 GitHub user \texttt{jtraverso}, Lean~4 formalization of Barber--K\"uhn--Lo--Osthus--Taylor, \texttt{multipartite-clique-decompositions}, 2026.

@@ -17,6 +17,8 @@ jobs:
           persist-credentials: false
       - name: Check tracked files for private references
         run: python3 Tests/references.py
+      - name: Compare the guide with the axiom audit
+        run: python3 Tests/audit.py
       - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
         with:
           auto-config: "false"

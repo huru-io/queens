@@ -18,9 +18,19 @@ BLOCKED = {
 LOCAL = re.compile(r"/(?:home|users)/|private\s+repo", re.I)
 # Allow common encoding, license and Lean projection expressions.
 TICKET = re.compile(r"\b(?!(?:utf-8|apache-2|license-2|tonat-1)\b)[a-z]{2,}-[0-9]+", re.I)
+# One cited repository name looks like a ticket. It may stand once, in the paper's bibliography.
+PAPER = "papers/bounds/bounds.tex"
+CITED = r"\texttt{formal-papers" + "-2026}"
 # The leak gate files hold deny patterns by design; the gate itself checks them.
 GATE = {".leak-denylist", ".github/leak_gate.py", ".github/workflows/leak-gate.yml"}
 REPOSITORY = re.compile(r"github\.com[/:]([\w.-]+/[\w.-]+)", re.I)
+
+
+def checked(name, text):
+    if name == PAPER:
+        body, mark, entries = text.partition(r"\begin{thebibliography}")
+        text = body + mark + entries.replace(CITED, "", 1)
+    return text
 
 
 def unsafe(text):
@@ -48,6 +58,6 @@ if __name__ == "__main__":
             if sha256(path.read_bytes()).hexdigest() != expected:
                 raise SystemExit("Unexpected paper digest")
             continue
-        if path.is_symlink() or unsafe(name) or unsafe(path.read_text(encoding="utf-8")):
+        if path.is_symlink() or unsafe(name) or unsafe(checked(name, path.read_text(encoding="utf-8"))):
             raise SystemExit("Unexpected reference or symlink in tracked files")
     print(f"Checked {len(paths)-1} tracked files")
