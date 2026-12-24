@@ -17,4 +17,4 @@ For partial boards, the current guarantee is 11.23095% of the side, [`Queens.Joi
 * `upper` produces clues that block ordinary and rational fractional completion. Multiplying by 1,000,000 preserves the strict inequality.
 * `bounds` combines the ordinary conclusions only.
 
-[Smoke tests](../Tests/Smoke.lean) exercise valid and invalid placements. The [axiom audit](../Tests/Axioms.lean) checks transitive dependencies of the headline results, ten helper theorems, the four-queen example and the [count certificate](../Queens/Counts.lean). It permits only `propext`, `Classical.choice` and `Quot.sound`. Review the statements too. An axiom audit cannot tell you whether the formal question matches your own.
+[Smoke tests](../Tests/Smoke.lean) exercise valid and invalid placements. The [axiom audit](../Tests/Axioms.lean) checks transitive dependencies of the headline results, eleven helper theorems, the four-queen example and the [count certificate](../Queens/Counts.lean). It permits only `propext`, `Classical.choice` and `Quot.sound`. Review the statements too. An axiom audit cannot tell you whether the formal question matches your own.

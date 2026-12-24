@@ -80,6 +80,13 @@ run_cmd do
 #print axioms Queens.Joint206.lower_limit
 
 run_cmd do
+  let extra := unexpected (← collectAxioms ``Queens.Audit159.ordinary)
+  unless extra.isEmpty do
+    throwError "Queens.Audit159.ordinary uses unexpected axioms: {extra}"
+
+#print axioms Queens.Audit159.ordinary
+
+run_cmd do
   let extra := unexpected (← collectAxioms ``Queens.Join168.above_ninth)
   unless extra.isEmpty do
     throwError "Queens.Join168.above_ninth uses unexpected axioms: {extra}"
