@@ -2,7 +2,7 @@
 
 ### 1 · The quantity to recover
 
-**Theorem at round 177.** For every sufficiently large $n$, every legal set of $k\le\lfloor0.1121553n\rfloor$ clues on an ordinary square extends to a permutation preserving the clues with distinct integer sums and distinct integer differences. Legality requires distinct rows, columns and both diagonal labels. See [Tight177.ordinary](../../Queens/Bounds/Tight177/Final.lean). All theorem names below omit the namespace *Queens*. Decimals denote exact rationals. Ranks here start at one, in Lean at zero.
+**Theorem.** For every sufficiently large $n$, every legal set of $k\le\lfloor0.1121553n\rfloor$ clues on an ordinary square extends to a permutation preserving the clues with distinct integer sums and distinct integer differences. Legality requires distinct rows, columns and both diagonal labels. See [Tight177.ordinary](../../Queens/Bounds/Tight177/Final.lean). All theorem names below omit the namespace *Queens*. Decimals denote exact rationals. Ranks here start at one, in Lean at zero.
 
 Use the padded board of the one-ninth proof. Choose $N=n+h$ odd with $n/10^7\le h\le n/5000000$ and least prime divisor $p>10000$ ([Reflect174.padding](../../Queens/Bounds/Reflect174/Pad.lean)). On $G=\mathbb Z/N$ write $\ell_i$ for the four labels $r,c,r+c,r-c$. Keep $n-k$ labels on each axis and $N-k$ on each diagonal family. For real functions $y_i$ supported on the retained labels put $m=\sum_{i,t}y_i(t)^2$, $T_i=\sum_t y_i(t)$. The earlier counting lemma [Links168.payment](../../Queens/Bounds/Links168/Payment.lean) gives
 
