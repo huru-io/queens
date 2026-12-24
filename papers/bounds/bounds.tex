@@ -300,7 +300,7 @@ On the main cells, run a greedy procedure guided by the potential $\Phi=\sum_v\e
 \[
 \Phi_{\rm next}\le(1+C/m)\Phi+Cm .
 \]
-There are at most $m$ real moves, interleaved with singleton moves that do not increase $\Phi$; both kinds strictly decrease the number of surviving cells, and the counter in the bound advances only at real moves (\lean{Rounding.PackRun}). This keeps $\Phi\le\lambda^2m^3$, which forces enough surviving weight to continue while $s\ge\eta m$. The output is a rainbow set of main cells leaving fewer than $\eta m$ rows unmatched. Compared with the hand version we followed, the formal proof corrects two details: an extra remainder term in the one-step square expansion when the old excess is positive, and the remainder constant for real moves, which is $16$ rather than $49$.
+There are at most $m$ real moves, interleaved with singleton moves that do not increase $\Phi$; both kinds strictly decrease the number of surviving cells, and the counter in the bound advances only at real moves (\lean{Rounding.PackRun}). This keeps $\Phi\le\lambda^2m^3$, which forces enough surviving weight to continue while $s\ge\eta m$. The output is a rainbow set of main cells leaving fewer than $\eta m$ rows unmatched. Two details are easy to miss: in the one-step square expansion the squared change must also be counted when only the old excess is positive, and the remainder constant for real moves is $16$ per label.
 
 \subsection{Step 3: four-cell augmentations (\lean{Rounding.Frame.complete})}
 Given an unmatched row $x$ and unmatched column $y$, with current matched pairs $(r_i,c_i)$, look for reserve cells
@@ -922,7 +922,7 @@ The checks in \texttt{Tests/Axioms.lean} include
 \lean{Joint206.ordinary}, \lean{Joint206.lower\_limit},
 \lean{Headline.lower}, \lean{Headline.upper} and \lean{Headline.bounds}.
 They allow only \lean{propext}, \lean{Classical.choice} and
-\lean{Quot.sound}. There is no \lean{sorry}, no added axiom, and no use of \lean{native\_decide} or \lean{Lean.ofReduceBool}; finite checks such as the table values use \lean{decide} in the kernel. The trusted base is the Lean kernel, Mathlib's definitions of the real numbers and finite sums used in the rounding step, and the reader's agreement that the definitions above express the mathematical statements.
+\lean{Quot.sound}. There is no \lean{sorry}, no added axiom, and no use of \lean{native\_decide} or \lean{Lean.ofReduceBool}; finite checks such as the table values use \lean{decide} in the kernel. The trusted base is the Lean kernel, Mathlib's definitions of the real numbers and finite sums used in the rounding step, and the reader's agreement that the definitions above express the mathematical statements.{\emergencystretch=10em\par}
 
 \subsection{What is not checked}
 \begin{itemize}
