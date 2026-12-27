@@ -40,13 +40,18 @@ jobs:
           from datetime import datetime, timezone
 
           REPO = "huru-io/queens"
-          TAG = "v0.2.1"
-          BODY = ("Queens v0.2.1\n\nOn every sufficiently large n × n board, you can complete "
+          TAG = "v0.2.2"
+          BODY = ("Queens v0.2.2\n\nOn every sufficiently large n × n board, you can complete "
                   "any legal start with at most 11.23095% of n queens without moving the original queens. "
-                  "Lean checks the proof. The extended paper is under review (draft, not peer reviewed).")
-          TEX = "e46c09fae1c2e8f5fe3a352ff584eeddfd5d3db665a96fb39ff5a57b08ca53d2"
-          PDF = "sha256:2eb1a9e904b352659ba446a70d4e213bc7555ba41ff85c194f3deb5804c9e9b9"
-          SIZE = 506200
+                  "For every side n ≥ 61,030,304, some legal start with fewer than 21.1966% of n queens cannot be finished. "
+                  "Lean 4 with Mathlib verifies the lower bound including rounding, and the upper bound for "
+                  "ordinary completions and fractional completions with rational weights. "
+                  "We prove the reduction from real to rational weights by hand (Lemma 2.1).\n\n"
+                  "The v0.2.0 and v0.2.1 papers overstated what Lean checks. "
+                  "This correction changes no theorem. The paper is a draft and has not been peer reviewed.")
+          TEX = "c6f4828ff9a73c6c1a1d0e373bcbe7f012ec1a08c05201295c3f8af62f704009"
+          PDF = "sha256:e02683bd530eb5f8e8219e5e762d84ee111f86aabbdf0e371948d63aa946a5b3"
+          SIZE = 512040
           BINARY = "application/octet-stream"
 
           def require(ok, reason):
