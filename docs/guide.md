@@ -2,7 +2,7 @@
 
 Rows and columns start at zero. In [Placement](../Queens/Placement.lean), the list `[1, 3, 0, 2]` puts the first queen in column 1 of row 0. Read down the rows. Each column occurs once. The row plus column values are 1, 4, 2, 5 and the differences are −1, −2, 2, 1. Neither list repeats a value, so no diagonal contains two queens.
 
-For partial boards, the current guarantee is 11.23095% of the side, [`Queens.Joint206.board`](../Queens/Bounds/Joint206/Board.lean). [Headline](../Queens/Bounds/Headline.lean) holds an earlier guarantee of 10.168% and the upper bound. The [paper](https://github.com/huru-io/queens/releases/download/v0.2.1/bounds.pdf) is a draft and has not been peer reviewed. After `import Queens`, run these commands.
+For partial boards, the current guarantee is 11.23095% of the side, [`Queens.Joint206.board`](../Queens/Bounds/Joint206/Board.lean). [Headline](../Queens/Bounds/Headline.lean) holds an earlier guarantee of 10.168% and the upper bound. The [paper](https://github.com/huru-io/queens/releases/download/v0.2.2/bounds.pdf) is a draft and has not been peer reviewed. After `import Queens`, run these commands.
 
 ```lean
 #check Queens.Joint206.board

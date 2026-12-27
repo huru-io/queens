@@ -2,8 +2,8 @@
 
 This repository contains Lean proofs about finishing an *n* × *n* chessboard puzzle. For all sufficiently large *n*, you can keep any nonattacking start of at most **11.23095% of *n* queens** and add more to reach *n* nonattacking queens. This is a modest improvement in the guaranteed number of pre-placed queens, not a breakthrough.
 
-* [Current paper (PDF, v0.2.1)](https://github.com/huru-io/queens/releases/download/v0.2.1/bounds.pdf) covers 11.23095% and the blocking bound. The paper is a draft and has not been peer reviewed.
-* [Earlier paper (PDF, v0.2.0)](https://github.com/huru-io/queens/releases/download/v0.2.0/bounds.pdf) gives the earlier 10.168% guarantee.
+* [Current paper (PDF, v0.2.2)](https://github.com/huru-io/queens/releases/download/v0.2.2/bounds.pdf) covers 11.23095% and the blocking bound. The paper is a draft and has not been peer reviewed.
+* [Earlier paper (PDF, v0.2.0)](https://github.com/huru-io/queens/releases/download/v0.2.0/bounds.pdf) gives the earlier 10.168% guarantee. That paper overstates what Lean checks. The step from real to rational weights is proved by hand.
 * [English briefings](#english-briefings) include a [small puzzle](docs/completion.md) and [how the guarantee changed](docs/completion-history.md).
 
 **Main theorem** [`Queens.Joint206.board`](Queens/Bounds/Joint206/Board.lean#L957-L961) gives no numerical starting size. [Run the checks](#run-the-checks-locally) or [cite Queens](#citation-and-license).
@@ -28,7 +28,7 @@ Use Lean 4.35.0 and the pinned Mathlib revision. Add this to your project's `lak
 [[require]]
 name = "queens"
 git = "https://github.com/huru-io/queens.git"
-rev = "v0.2.1"
+rev = "v0.2.2"
 ```
 
 Run `lake update queens` and commit the resolved manifest. Try this in a Lean file with `lake env lean Example.lean`.
@@ -85,7 +85,7 @@ git diff --exit-code HEAD -- lean-toolchain lakefile.toml lake-manifest.json
 
 ## Citation and license
 
-J. and Huru (2026). *Queens. N-Queens completion bounds*, v0.2.1. See [CITATION.cff](CITATION.cff) and include the revision and declaration you used.
+J. and Huru (2026). *Queens. N-Queens completion bounds*, v0.2.2. See [CITATION.cff](CITATION.cff) and include the revision and declaration you used.
 
 Licensed under [Apache 2.0](LICENSE). See [NOTICE](NOTICE) for attribution.
 
