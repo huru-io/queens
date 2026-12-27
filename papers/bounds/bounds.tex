@@ -28,7 +28,7 @@
 \newcommand{\qcf}{q_c^{*}}
 \newcommand{\lean}[1]{\texttt{#1}}
 
-\title[Formally verified bounds for the $n$-queens completion threshold]{Formally verified bounds for the\\ $n$-queens completion threshold}
+\title[Bounds for the $n$-queens completion threshold]{Bounds for the\\ $n$-queens completion threshold}
 \author{J., Huru}
 \date{Draft of 24 December 2026}
 
@@ -39,7 +39,7 @@ A legal placement of $k$ queens on the $n\times n$ board extends if $n-k$ furthe
 \[
 0.1123095\le\liminf_{n\to\infty}\frac{\qc(n)}{n}\le\limsup_{n\to\infty}\frac{\qcf(n)}{n}\le\alpha<0.211966 .
 \]
-We construct fractional weights on an enlarged cyclic board. A Fourier estimate for the deleted lines gives a uniform margin beyond one ninth. We then round the weights deterministically on the original square. The upper bound uses a central configuration built as a product of an order 13 solution with a toroidal solution, which has smaller diagonal offsets than the configurations used before. Both bounds, including the rounding step, are verified in Lean~4 with Mathlib, with only the standard axioms. We give no numerical starting size for the lower bound. The upper bound holds from $n=441$, with the decimal form $0.211966n$ verified for $n\ge 61\,030\,304$.
+We construct fractional weights on an enlarged cyclic board. A Fourier estimate for the deleted lines gives a uniform margin beyond one ninth. We then round the weights deterministically on the original square. The upper bound uses a central configuration built as a product of an order 13 solution with a toroidal solution, which has smaller diagonal offsets than the configurations used before. Lean~4 with Mathlib verifies the lower bound including rounding, and the upper bound for ordinary completions and fractional completions with rational weights. We prove the reduction from real to rational weights by hand (Lemma~\ref{lem:rational}). We give no numerical starting size for the lower bound. The upper bound holds from $n=441$, with the decimal form $0.211966n$ verified for $n\ge 61\,030\,304$.
 \end{abstract}
 
 \maketitle
@@ -96,7 +96,7 @@ Two features of the upper bound are worth stating plainly. The blocking placemen
 We first give a construction at $0.10168n$ based on a table of weights on the ranks of free rows and columns. It illustrates the two ingredients needed for deterministic rounding: slack on every diagonal and a bound on each individual weight. The table method has a ceiling below $n/9$. To pass it we use a different construction. On a slightly larger cyclic board, pairs of line families meet in a particularly simple way. Comparing the values on lines that meet at deleted cells recovers enough weight to reach $0.1123095n$. The same rounding principle applies to both constructions.
 
 \subsection{Formal verification}
-Both theorems are proved in Lean~4~\cite{Lean4} with Mathlib~\cite{Mathlib}. The formal statements, the definitions they use, and the precise list of what is and is not checked are in Section~\ref{sec:formal}. Theorem~\ref{thm:lower} is checked in full, including rounding, with a single existential cutoff for all the permitted placements. Theorem~\ref{thm:upper} is checked for ordinary completions and for fractional completions with rational weights; the reduction from real to rational weights (Lemma~\ref{lem:rational}) is standard and is proved by hand only. All headline theorems depend only on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+We use Lean~4~\cite{Lean4} with Mathlib~\cite{Mathlib} for the formal proofs. The formal statements, the definitions they use, and the precise list of what is and is not checked are in Section~\ref{sec:formal}. Theorem~\ref{thm:lower} is checked in full, including rounding, with a single existential cutoff for all the permitted placements. Theorem~\ref{thm:upper} is checked for ordinary completions and for fractional completions with rational weights; the reduction from real to rational weights (Lemma~\ref{lem:rational}) is standard and is proved by hand only. All headline theorems depend only on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
 
 \subsection{Organization}
 Section~\ref{sec:upper} proves Theorem~\ref{thm:upper}. Sections~\ref{sec:frac} and~\ref{sec:round} give the table construction and deterministic rounding. Section~\ref{sec:joint} replaces the table by a line system and proves Theorem~\ref{thm:lower}. Section~\ref{sec:formal} describes the formalization. Section~\ref{sec:open} lists open questions.
