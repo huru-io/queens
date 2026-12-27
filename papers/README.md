@@ -20,7 +20,9 @@ python3 papers/upper/verify.py
 The first script reflects a quadrant to reconstruct the weight table and checks
 its sums and chain weights. The second checks the sizing rules for sides 441
 through 1,520,000. The [paper supplement](bounds/anc/upper_check.py) contains
-the same second script. These finite checks leave the general proof to Lean.
+the same second script. Lean checks the upper bound for ordinary completions
+and fractional completions with rational weights. The paper proves the
+reduction from real to rational weights by hand in Lemma 2.1.
 
 ## Typeset the combined paper
 
@@ -28,7 +30,7 @@ With a full TeX Live installation, run the following in a clean copy.
 
 ```sh
 cd papers/bounds
-export TZ=UTC SOURCE_DATE_EPOCH=1797974528 FORCE_SOURCE_DATE=1
+export TZ=UTC SOURCE_DATE_EPOCH=1798145641 FORCE_SOURCE_DATE=1
 pdflatex -no-shell-escape -halt-on-error bounds.tex
 pdflatex -no-shell-escape -halt-on-error bounds.tex
 pdflatex -no-shell-escape -halt-on-error bounds.tex

@@ -3,10 +3,10 @@ import Queens.Bounds.Upper15
 import Queens.Bounds.UpperDraft
 
 /-!
-# Headline: both bounds of the paper, in one place
+# An earlier completion bound and the blocking bound
 
-`lower` is the completion bound (Theorem 1.1 of the paper): for all large `n`,
-every legal placement of at most `0.10168 n` queens extends to a full solution.
+`lower` gives the earlier table bound of `0.10168 n`. The paper's Theorem 1.1
+uses the stronger `0.1123095 n` bound proved in `Queens.Joint206.board`.
 
 `upper` is the blocking bound (Theorem 1.2, decimal form): for every
 `n ≥ 61 030 304` there is a legal placement of fewer than `0.211966 n` queens
