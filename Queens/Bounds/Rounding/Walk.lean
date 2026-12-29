@@ -5,9 +5,9 @@ import Queens.Bounds.Rounding.Augment
 
 A walk is a triple `(a, b, d)` of cells of `P` with the four new cells
 `(x, a.2)`, `(a.1, b.2)`, `(b.1, d.2)`, `(d.1, y)` all in `C`. It is degenerate
-when two of `a, b, d` coincide or two new cells share a diagonal. Each of the
-fifteen kinds of degeneracy determines one of the three cells from the other
-two, so there are at most `15 |P|²` degenerate walks.
+when two of `a, b, d` coincide or two new cells share a diagonal.
+When `P` is rainbow, each of the fifteen kinds of degeneracy determines one of the
+three cells from the other two, giving at most `15 |P|²` degenerate walks.
 -/
 
 namespace Queens.Rounding

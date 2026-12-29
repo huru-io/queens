@@ -6,7 +6,7 @@ Picture a board with a million rows. The guarantee would grow from 101,680 start
 
 ## The shared idea
 
-Neither proof places the missing queens directly. Each free row and column first spreads about one queen's worth of weight over its safe squares. If every diagonal carries a little less than that and no square carries too much, a rounding step turns the weights into whole queens on large boards. The later proofs all use [this rounding theorem](../Queens/Bounds/Audit159/Ordinary.lean). The improvement comes from choosing better weights.
+Neither proof places the missing queens directly. Both spread weight over safe squares. The earlier table proof gets close to one unit per free row and column. In the later proofs each free row and column gets exactly one unit. Fix a starting fraction below one fifth. On sufficiently large boards, rounding works if every diagonal stays a fixed amount below one and each square gets at most a fixed constant divided by the number of free rows. The later proofs all use [this rounding theorem](../Queens/Bounds/Audit159/Ordinary.lean). The improvement comes from choosing better weights.
 
 This plan follows Glock, Munhá Correia and Sudakov, who used it to prove that *n*/60 queens can always be completed on sufficiently large boards. They in turn built on earlier work on rainbow subgraphs.
 

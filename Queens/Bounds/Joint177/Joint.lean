@@ -5,7 +5,8 @@ open Finset Orbit171
 variable {N : ℕ}
 local notation "G" => ZMod N
 
-/-- At least one doubled frequency escapes the original signed pairs. -/
+/-- When `N.minFac > 1000`, doubling a list of one to nine nonzero frequencies
+sends at least one outside the original pairs up to sign. -/
 theorem escape (rough : 1000 < N.minFac) (j : ℕ) (lo : 1 ≤ j) (hi : j ≤ 9)
     (r : ℕ → G) (nz : ∀ i ∈ range j, r i ≠ 0) :
     ∃ e ∈ range j, ∀ i ∈ range j, ¬Signed (r i) (2*r e) := by

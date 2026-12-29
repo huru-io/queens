@@ -92,8 +92,9 @@ variable (L : Labels m ι)
 /-- Centred bit of a cell's label. -/
 def y (p : ℝ) (X : ι → Bool) (e : Cell m) : ℝ := cen p (X (L.lab e))
 
-/-- Weighted line sums: fourth moment at most `3 |s|²` when labels are distinct
-on `s` and weights at most one. -/
+/-- With independent bits of mean `0 ≤ p ≤ 1`, the centred weighted sum has fourth
+moment at most `3 |s|²` when labels on `s` are distinct and each weight has
+absolute value at most one. -/
 theorem Ex_pow4_le {p : ℝ} (h0 : 0 ≤ p) (h1 : p ≤ 1) (s : Finset (Cell m))
     (hs : ∀ e ∈ s, ∀ f ∈ s, L.lab e = L.lab f → e = f)
     (u : Cell m → ℝ) (hu : ∀ e ∈ s, |u e| ≤ 1) :

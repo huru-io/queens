@@ -66,7 +66,8 @@ def project (n : Nat) (C : Clues) (f : Board) :=
 @[simp] theorem projected : p ∈ project n C f ↔ p ∈ points n f ∧ p ∉ C := by
   simp [project]
 
-/-- Restrict any ordinary completion to the exact target number of cells. -/
+/-- For a legal clue list, restricting a completion to unpinned cells gives exactly
+`n - C.length` cells. Deduplicate arbitrary inputs first. -/
 theorem project_ok (legal : Legal n C) (h : Completes n C f) :
     Selection n C (project n C f) := by
   obtain ⟨full,pins⟩ := graph.mpr h

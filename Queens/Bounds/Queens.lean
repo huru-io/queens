@@ -542,7 +542,9 @@ theorem separated_line {n : Int} (pos : 0 < n) (h : n % 6 = 1 ∨ n % 6 = 5)
   · rw [show 6*(r-s) = -6*((r-(2*r+b))-(s-(2*s+b))) by omega]
     exact Int.dvd_mul_of_dvd_right (dvd e)
 
-/-- Independent five-way choice of clue on every one of the first p rows. -/
+/-- For positive `p` congruent to 1 or 5 modulo 6, a board of side `5p` allows five
+independent column choices in each of the first `p` rows, all congruent to twice
+the row modulo `p`. -/
 theorem five_choices {p : Int} (pos : 0 < p) (h : p % 6 = 1 ∨ p % 6 = 5)
     (digit : Int → Int) (bounds : ∀ r, 0 ≤ r → r < p → 0 ≤ digit r ∧ digit r < 5) :
     ∃ f, Solution (5*p) f ∧ ∀ r, 0 ≤ r → r < p →
@@ -639,8 +641,9 @@ private theorem choose_digits (p : Int) (hp : 0 < p) (k : Nat) (L : List Tpl)
         obtain ⟨r,lo,hi,m⟩ := miss T kept
         exact ⟨r,lo,by omega,by simpa [ds',show r ≠ (k : Int) by omega] using m⟩
 
-/-- Fewer than 2^k predetermined pairs of templates can be defeated by the
-first k rows of a single completable board. This does not apply to templates
+/-- For positive p congruent to 1 or 5 modulo 6 and k ≤ p, fix any library of fewer
+than 2^k template pairs. Some solution of side 5p defeats every pair in that
+library within its first k rows. This does not apply to templates
 chosen in response to the clues. -/
 theorem static_library_fails {p : Int} (pos : 0 < p) (h : p % 6 = 1 ∨ p % 6 = 5)
     (k : Nat) (kfit : (k : Int) ≤ p) (L : List Tpl) (small : L.length < 2^k) :
@@ -698,8 +701,9 @@ private theorem encode_perm {α : Type} (P : α → Nat) {A B : List α} (h : A.
   | swap a b xs => simp [encode, Nat.mul_left_comm]
   | trans _ _ ih ih' => exact ih.trans ih'
 
-/-- Equal products of known pairwise coprime labels encode exactly equal
-multisets of lines. This also applies to the slack factors for unused diagonals. -/
+/-- If distinct labels receive pairwise coprime natural numbers greater than one,
+two products agree exactly when the label multisets agree. This also applies
+to the slack factors for unused diagonals. -/
 theorem product_iff_perm {α : Type} [DecidableEq α] (P : α → Nat)
     (large : ∀ x, 1 < P x) (disjoint : ∀ a b, a ≠ b → (P a).Coprime (P b))
     (A B : List α) : encode P A = encode P B ↔ A.Perm B := by

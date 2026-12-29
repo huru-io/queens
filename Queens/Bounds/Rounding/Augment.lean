@@ -4,10 +4,10 @@ import Queens.Bounds.Rounding.Frame
 # Four-cell augmentations (section 5 of `sparse-rounding-audit.md`)
 
 A rainbow partial placement `P` misses a free row `x` and a free column `y`.
-`C` is a set of *clean* cells: none of them shares a diagonal with any cell of
-`P`. If clean cells are spread like a dense random set (every row and column
-has many, and no rectangle has many more than a `ρ` share), then three cells
-`a, b, d` of `P` can be traded for the four clean cells
+Let `C` be a set of *clean* cells. The clean cells avoid all diagonals of the
+current rainbow set. If `P` misses at most `η m` rows and the clean cells and
+constants satisfy the row, column, rectangle and numerical bounds of
+`exists_walk`, one can trade three cells `a, b, d` of `P` for the four clean cells
 
     (x, a.2), (a.1, b.2), (b.1, d.2), (d.1, y),
 
@@ -102,9 +102,9 @@ theorem card_cols_eq_sum (s : Finset (Cell m)) (U : Finset (Fin m)) :
   · intro e he
     exact (mem_filter.1 he).2
 
-/-- **Dense rows see many dense columns.** If every row of `S` has at least
-`δ m` cells of `C`, rectangles of `C` are bounded by `ρ |X||Y| + z m²`, and a
-column is *high* when it has at least `β m` cells of `C` in rows `S`, then
+/-- **Dense rows see many dense columns.** Assume `β ≥ 0`, every row has at least
+`δ m` cells of `C`, and each rectangle contains at most `ρ |X||Y| + z m²` cells of
+`C`. Call a column high if it has at least `β m` cells of `C` in rows `S`. Then
 `|S| δ m ≤ ρ |S| |high| + (z + β) m²`. -/
 theorem high_cols (C : Finset (Cell m)) (S : Finset (Fin m)) {δ ρ z β : ℝ}
     (hβ : 0 ≤ β)
