@@ -6,7 +6,8 @@ import Queens.Bounds.Rounding.Step
 Start from a rainbow partial packing `P0` and a set `R` of reserve cells. The
 reserve cells never clash with the cells of `M0` (the main part of `P0`), are
 dense in every row and column, and fill no rectangle much beyond a `ρ` share.
-Then repeated augmentation completes `P0` to `m` cells inside `P0 ∪ R`.
+Under the numerical hypotheses below, repeated exchanges give a rainbow set of `m`
+cells inside `P0 ∪ R`. Some original cells may be removed.
 
 Every step adds four reserve cells and removes three cells, so the reserve
 cells in use grow by at most four per step; the numerical hypotheses are

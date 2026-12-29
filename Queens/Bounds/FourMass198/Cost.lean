@@ -10,7 +10,7 @@ def collisions : List ℕ → ℕ
 def slots (a b c d : ℕ) :=
   [a,b,c,d,a+b,b-a,a+c,c-a,a+d,d-a,b+c,c-b,b+d,d-b,c+d,d-c]
 
-/-- The sum of squared residuals changes at exactly one index per insertion. -/
+/-- Only the summand at the inserted index can change. -/
 theorem residual (f : ℕ → ℝ) (A : Finset ℕ) (l : List ℕ) (mem : ∀ i ∈ l, i ∈ A) :
     ∑ i ∈ A, ((l.count i : ℝ) - 3*f i)^2 =
       9 * (∑ i ∈ A, (f i)^2) - 6 * (l.map f).sum + l.length + 2*(collisions l : ℝ) := by

@@ -109,7 +109,8 @@ theorem scan_done (h : ∀ c ∈ cs, (child c).1 ≠ .unknown) :
     · exact ih ht
     · exact (hc e).elim
 
-/-- b units pay for b leaves. A forced move preserves all units. -/
+/-- For positive budget b and depth k, the visit count is at most (k + 1)b. A
+forced move passes the whole budget to its child. -/
 def visit (p : Policy) (n : Nat) : Nat → Nat → Clues → Report
   | 0, _, C => (match finish n C with | some f => .yes f | none => .no, 1)
   | k+1, b, C =>

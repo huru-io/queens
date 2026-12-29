@@ -353,7 +353,8 @@ theorem sum_y (p : ℝ) (X : ι → Bool) (s : Finset (Cell m)) :
   rw [sum_ite, sum_const_zero, add_zero, sum_const, nsmul_eq_mul, mul_one, mul_comm]
 
 omit [Fintype ι] [DecidableEq ι] in
-/-- Weighted centred sum: the main part loses `(1 - p)` of its weight. -/
+/-- The weighted centred sum equals `(1 - p)` times the total weight minus the
+weight retained in the main part. -/
 theorem sum_uy (p : ℝ) (X : ι → Bool) (s : Finset (Cell m)) (u : Cell m → ℝ) :
     ∑ e ∈ s, u e * L.y p X e =
       (1 - p) * ∑ e ∈ s, u e - ∑ e ∈ s.filter (fun e => X (L.lab e) = false), u e := by
