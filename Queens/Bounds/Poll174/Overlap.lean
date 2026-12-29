@@ -19,7 +19,8 @@ private def periods (A : Finset G) : AddSubgroup G where
     intro a ha x
     simpa using (ha (x + -a)).symm
 
-/-- If B exceeds the largest proper subgroup, some translate hits A partially. -/
+/-- If A is nonempty and proper and B is larger than the largest proper subgroup,
+some translate of B has points both inside and outside A. -/
 theorem overlap (A B : Finset (ZMod N)) (ha : A.Nonempty) (small : A.card < N)
     (large : N / N.minFac < B.card) :
     ∃ e : ZMod N, (A ∩ B.image (fun b => b+e)).Nonempty ∧

@@ -21,8 +21,9 @@ structure Full (n d : Nat) (xs : Clues) : Prop where
   up : ∀ i, load xs sumLine i ≤ d
   down : ∀ i, load xs diffLine i ≤ d
 
-/-- Equivalently specified on residual squares by their line loads.
-    Every label already occupied by a pin has residual capacity zero. -/
+/-- For valid pins in distinct rows, the residual line loads are equivalent to full
+loads after adding `d` copies of each pin.
+Each occupied line has residual capacity zero. -/
 structure Free (n d : Nat) (qs xs : Clues) : Prop where
   row : ∀ i, load xs Prod.fst i = if i ∈ indices n ∧ i ∉ qs.map Prod.fst then d else 0
   col : ∀ i, load xs Prod.snd i = if i ∈ indices n ∧ i ∉ qs.map Prod.snd then d else 0

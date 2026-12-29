@@ -10,8 +10,9 @@ noncomputable section
 variable {N : ℕ} [NeZero N]
 local notation "G" => ZMod N
 
-/-- Every short list of different exponents in the doubling orbit can be
-priced by rank, including nonconsecutive pairs. -/
+/-- Under the stated modulus and density bounds, for a nonzero starting frequency
+one can price distinct exponents from 0 through 9 by rank, including nonconsecutive
+pairs. -/
 private theorem orbitCost (rough : 10000 < N.minFac) (S : Finset G)
     (dense : 560684*N ≤ 5000001*#S) (small : 2*#S ≤ N) (a : G) (ha : a ≠ 0)
     (j : ℕ) (k : ℕ → ℕ) (bound : ∀ i ∈ range j, k i < 10)

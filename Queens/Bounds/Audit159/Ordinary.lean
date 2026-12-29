@@ -132,7 +132,7 @@ def Fractional (ρ : ℝ) : Prop :=
   ∃ (σ U : ℝ) (L : ℕ), 0 < σ ∧ 0 < U ∧
     ∀ b : Input, L ≤ b.n → (b.pins.length : ℝ) ≤ ρ * b.n → Nonempty (Plan b.frame b.E σ U)
 
-/-- Conjecture F at ρ suffices for large-board completion at the same ρ. -/
+/-- For ρ < 1/5, Conjecture F at ρ suffices for large-board completion at rate ρ. -/
 theorem ordinary (ρ : ℝ) (hr : ρ < 1/5) (family : Fractional ρ) :
     ∃ N : ℕ, ∀ (n : ℕ) (C : Clues), Route100.Legal n C →
       (C.length : ℝ) ≤ ρ * n → N ≤ n →
@@ -146,7 +146,9 @@ theorem ordinary (ρ : ℝ) (hr : ρ < 1/5) (family : Fractional ρ) :
   obtain ⟨f,h⟩ := finish b (le_trans (le_max_right _ _) hn) rate plan
   exact ⟨f,h,Audit135.column_cover h⟩
 
-/-- The n/9 target still needs the uniform plan hypothesis. -/
+/-- This reduction assumes a uniform plan at 1/9. The later theorem
+`Queens.Join168.ninth` gives large-board completion at that rate without this
+hypothesis. -/
 theorem ninth (family : Fractional (1/9)) :
     ∃ N : ℕ, ∀ (n : ℕ) (C : Clues), Route100.Legal n C → 9 * C.length ≤ n → N ≤ n →
       ∃ f, Completes n C f ∧ ∀ c ∈ indices n, ∃! r : ℤ, r ∈ indices n ∧ f r = c := by

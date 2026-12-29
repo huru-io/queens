@@ -345,7 +345,9 @@ theorem le_deg {A : Finset α} {f : α} (hf : f ∈ A) {u : V} (hu : u ∈ G.lab
     (hw : ∀ f ∈ A, 0 ≤ w f) : w f ≤ G.deg w A u :=
   single_le_sum (fun g hg => hw g (mem_filter.1 hg).1) (mem_filter.2 ⟨hf, hu⟩)
 
-/-- Each label's total deleting mass is the target plus its error. -/
+/-- Assume all surviving cells have positive weight and the chosen cell’s labels
+lie in `U`. For each of those labels, deleting mass equals the target plus the
+label’s error, with the chosen cell’s weight subtracted on both sides. -/
 theorem ident_E (U : Finset V) (A : Finset α) (Ax : Finset V) (T : ℝ) {f : α} (hf : f ∈ A)
     {u : V} (hu : u ∈ G.labs f) (hU : G.labs f ⊆ U) (hw : ∀ f ∈ A, 0 < w f) :
     G.deg w A u - w f + (if u ∈ G.single w U A Ax T then T - G.deg w A u else 0) =

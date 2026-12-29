@@ -117,7 +117,8 @@ private theorem short (B : Finset (ZMod N)) (density : N ≤ 20 * B.card)
   have : 0 < N := Nat.pos_of_ne_zero (NeZero.ne N)
   omega
 
-/-- Every residue has a word of fewer than forty differences from B. -/
+/-- If `N.minFac > 20` and `20 |B| ≥ N`, every residue modulo N is a sum of fewer
+than forty differences of elements of B. -/
 theorem cover (B : Finset (ZMod N)) (density : N ≤ 20 * B.card)
     (rough : 20 < N.minFac) (u : ZMod N) :
     ∃ w : List (ZMod N), Steps B w ∧ w.sum = u ∧ w.length < 40 := by

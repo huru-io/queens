@@ -22,7 +22,8 @@ open Finset
 
 set_option linter.unusedSectionVars false
 
-/-- The recursion bound of the packing block stays below `exp C (Φ0 + C m²)`. -/
+/-- For positive `m`, nonnegative `Φ0, C` and `j ≤ m`, the recursion bound at step
+`j` is at most `exp(C) · (Φ0 + C m²)`. -/
 theorem Lin.Bseq_le (Φ0 C : ℝ) (m : ℕ) (hm : 0 < m) (hΦ : 0 ≤ Φ0) (hC : 0 ≤ C) (j : ℕ)
     (hj : j ≤ m) : Lin.Bseq Φ0 C m j ≤ Real.exp C * (Φ0 + C * (m : ℝ) ^ 2) := by
   have hm' : (0 : ℝ) < m := by exact_mod_cast hm

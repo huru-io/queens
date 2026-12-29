@@ -1,7 +1,8 @@
 import Mathlib.Data.ZMod.Basic
 import Queens.Bounds.Fourier171.Gaps
 
-/-! Short prefixes of ranked opposite-frequency pairs cannot be closed under doubling. -/
+/-! For `N.minFac > 1000`, a ranking of at least ten nonzero opposite-frequency
+pairs has no doubling-invariant prefix of length one through nine. -/
 namespace Queens.Orbit171
 open Finset
 
@@ -34,7 +35,8 @@ theorem uncancelled (rough : 1000 < N.minFac) {d : ℕ} (pos : 0 < d) (le : d �
   intro e
   exact ha ((small_unit rough pos le).mul_right_inj.mp (by rw [e, mul_zero]))
 
-/-- Ten iterates are distinct even modulo sign. The largest sum is 512 + 256. -/
+/-- For nonzero a and `N.minFac > 1000`, the ten residues `2^i a` for `0 ≤ i < 10`
+are distinct up to sign. The largest sum is 512 + 256. -/
 theorem separate (rough : 1000 < N.minFac) {a : G} (ha : a ≠ 0)
     {i j : ℕ} (h : i < j) (hj : j < 10) : ¬ Signed (2^j*a) (2^i*a) := by
   have lt := Nat.pow_lt_pow_right (a:=2) (by decide) h
@@ -47,7 +49,8 @@ theorem separate (rough : 1000 < N.minFac) {a : G} (ha : a ≠ 0)
   · apply uncancelled rough (d:=2^j+2^i) (by omega) (by omega) ha
     rw [Nat.cast_add, Nat.cast_pow, Nat.cast_pow, Nat.cast_ofNat, add_mul, e, neg_add_cancel]
 
-/-- Any nonempty set of ranks closed under signed doubling has at least ten entries.
+/-- When `N.minFac > 1000`, a set of ranks closed under signed doubling and
+containing a nonzero label has at least ten entries.
 No permutation, distinctness of labels or completeness of their enumeration is used. -/
 theorem large_closed (rough : 1000 < N.minFac) (label : ℕ → G) (p : ℕ → ℕ)
     (S : Finset ℕ) (i : ℕ) (hi : i ∈ S) (nz : label i ≠ 0)

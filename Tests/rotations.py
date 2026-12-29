@@ -12,8 +12,8 @@ def legal(board):
 
 
 def fixed(n):
-    # An odd half-turn invariant set contains the center and two opposite
-    # pairs. A quarter-turn invariant set is also half-turn invariant.
+    # A half-turn invariant set of five squares consists of the center
+    # and two opposite pairs. A quarter-turn invariant set is also half-turn invariant.
     if n % 2 == 0:
         return 0, 0
     m = n // 2

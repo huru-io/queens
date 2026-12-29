@@ -216,7 +216,9 @@ theorem diag_sum (add : Bool) (d : ℤ) :
   refine sum_congr rfl fun e _ => ?_
   split <;> simp [wt, div_eq_mul_inv]
 
-/-- Every diagonal sum stays `⌊m/5⌋ / (2 · 6567168)` below `T`. -/
+/-- When the number of pins is at most 0.10168 n and there are at least
+2,000,000,000 free rows, every scaled diagonal sum is at most
+`T - ⌊m/5⌋ / (2 · 6567168)`. -/
 theorem diag_band (density : 100000 * b.pins.length ≤ 10168 * b.n) (size : 2000000000 ≤ b.m)
     (add : Bool) (d : ℤ) :
     ∑ e ∈ b.E.filter (fun e => (if add then b.r e.1 + b.c e.2 else b.r e.1 - b.c e.2) = d), b.wt e ≤

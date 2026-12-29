@@ -6,7 +6,7 @@ Picture a board with a million rows. The guarantee would grow from 101,680 start
 
 ## The shared idea
 
-Neither proof places the missing queens directly. Each free row and column first spreads about one queen's worth of weight over its safe squares. If every diagonal carries a little less than that and no square carries too much, a rounding step turns the weights into whole queens on large boards. The later proofs all use [this rounding theorem](../Queens/Bounds/Audit159/Ordinary.lean). The improvement comes from choosing better weights.
+Neither proof places the missing queens directly. Both spread weight over safe squares. The earlier table proof gets close to one unit per free row and column. In the later proofs each free row and column gets exactly one unit. Fix a starting fraction below one fifth. On sufficiently large boards, rounding works if every diagonal stays a fixed amount below one and each square gets at most a fixed constant divided by the number of free rows. The later proofs all use [this rounding theorem](../Queens/Bounds/Audit159/Ordinary.lean). The improvement comes from choosing better weights.
 
 This plan follows Glock, Munhá Correia and Sudakov, who used it to prove that *n*/60 queens can always be completed on sufficiently large boards. They in turn built on earlier work on rainbow subgraphs.
 
@@ -34,4 +34,4 @@ The equations have a suitable solution if a certain quantity stays positive. For
 
 The [v0.2.2 PDF](https://github.com/huru-io/queens/releases/download/v0.2.2/bounds.pdf) explains the 11.23095% guarantee. It is a draft, not peer reviewed. The [v0.2.0 PDF](https://github.com/huru-io/queens/releases/download/v0.2.0/bounds.pdf) covers the earlier 10.168% guarantee. That paper overstates what Lean checks. The step from real to rational weights is proved by hand.
 
-For every side of at least 61,030,304, [some start](blocking.md) with fewer than 21.1966% of *n* queens cannot be finished. The exact limit between 11.23095% and that figure is still unknown.
+For every side of at least 61,030,304, [some start](blocking.md) with fewer than 21.1966% of *n* queens cannot be finished. We do not know whether the largest guaranteed fraction converges as the board grows, or what its limit would be.

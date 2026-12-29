@@ -3,9 +3,9 @@ import Queens.Bounds.Rounding.Walk
 /-!
 # One augmentation step
 
-If clean cells are dense in every row and column and no rectangle holds much
-more than a `ρ` share of them, then a nondegenerate walk exists. Numerical
-hypotheses are stated without division: `θ` is any lower bound with
+For a rainbow packing with at most `η m` unmatched rows, the row, column, rectangle
+and numerical bounds of `exists_walk` imply the existence of a nondegenerate walk.
+We state the numerical hypotheses without division. The lower bound `θ` satisfies
 `θ ρ (δ - η) ≤ δ (δ - η) - (z + β)`.
 -/
 

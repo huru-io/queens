@@ -92,8 +92,9 @@ variable (L : Labels m ι)
 /-- Centred bit of a cell's label. -/
 def y (p : ℝ) (X : ι → Bool) (e : Cell m) : ℝ := cen p (X (L.lab e))
 
-/-- Weighted line sums: fourth moment at most `3 |s|²` when labels are distinct
-on `s` and weights at most one. -/
+/-- With independent bits of mean `0 ≤ p ≤ 1`, the centred weighted sum has fourth
+moment at most `3 |s|²` when labels on `s` are distinct and each weight has
+absolute value at most one. -/
 theorem Ex_pow4_le {p : ℝ} (h0 : 0 ≤ p) (h1 : p ≤ 1) (s : Finset (Cell m))
     (hs : ∀ e ∈ s, ∀ f ∈ s, L.lab e = L.lab f → e = f)
     (u : Cell m → ℝ) (hu : ∀ e ∈ s, |u e| ≤ 1) :
@@ -353,7 +354,8 @@ theorem sum_y (p : ℝ) (X : ι → Bool) (s : Finset (Cell m)) :
   rw [sum_ite, sum_const_zero, add_zero, sum_const, nsmul_eq_mul, mul_one, mul_comm]
 
 omit [Fintype ι] [DecidableEq ι] in
-/-- Weighted centred sum: the main part loses `(1 - p)` of its weight. -/
+/-- The weighted centred sum equals `(1 - p)` times the total weight minus the
+weight retained in the main part. -/
 theorem sum_uy (p : ℝ) (X : ι → Bool) (s : Finset (Cell m)) (u : Cell m → ℝ) :
     ∑ e ∈ s, u e * L.y p X e =
       (1 - p) * ∑ e ∈ s, u e - ∑ e ∈ s.filter (fun e => X (L.lab e) = false), u e := by

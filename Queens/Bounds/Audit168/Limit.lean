@@ -72,7 +72,7 @@ theorem below_ninth (ρ : ℝ) (r0 : 0 ≤ ρ) (r1 : ρ < 1/9) :
       ∃ f, Completes n C f ∧ ∀ c ∈ indices n, ∃! r : ℤ, r ∈ indices n ∧ f r = c :=
   Audit159.ordinary ρ (by linarith) (fractional ρ r0 r1)
 
-/-- A concrete integer percentage, 11.11% inclusive, below the limiting rate. -/
+/-- The inclusive bound of 11.11% lies below the 1/9 endpoint of this argument. -/
 theorem at_1111 :
     ∃ N : ℕ, ∀ (n : ℕ) (C : Clues), Route100.Legal n C →
       10000 * C.length ≤ 1111 * n → N ≤ n →

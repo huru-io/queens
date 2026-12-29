@@ -113,7 +113,8 @@ theorem spectral (δ : ℝ) (lo : 0 ≤ δ) (hi : δ ≤ 1) (S : Finset G) (hs :
   rw [mul_sum,energy]
   exact sum_le_sum (fun k _ => single δ S hs f g k)
 
-/-- Any specified set of deleted labels, simultaneously reusable across all links. -/
+/-- For odd `N` and `0 ≤ δ ≤ 1`, any nonempty subset of the deleted labels of the
+given family can be reused in links satisfying the coordinate hypotheses below. -/
 theorem physical (δ : ℝ) (lo : 0 ≤ δ) (hi : δ ≤ 1) {R : Keep} {a b c : Kind} (odd : Odd (N:ℤ)) (ne : a ≠ c) (y : Vec)
     (L T : ℤ → G) (hl : Set.InjOn L (axis N)) (ht : Set.InjOn T (axis N))
     (law : ∀ p : Point, L (atLine N a p) + T (atLine N c p) = castTo N (atLine N b p))

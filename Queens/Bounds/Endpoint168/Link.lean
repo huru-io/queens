@@ -7,8 +7,9 @@ noncomputable section
 variable {N : ℕ} [NeZero N]
 local notation "G" => ZMod N
 
-/-- A full translation energy with k ≥ N/10 shifts pays a fixed
-    fraction of the squared masses of both endpoints. -/
+/-- For `N.minFac > 20` and `k ≥ N/10` distinct shifts, the translation energy is
+at least `k²/(12800 N)` times the sum of the two squared masses, provided each
+endpoint vanishes on a set of size `k`. -/
 theorem link (S Z W : Finset G) (dense : N ≤ 10 * S.card)
     (rough : 20 < N.minFac) (a : Z.card = S.card) (b : W.card = S.card)
     (f g : G → ℝ) (hz : ∀ x ∈ Z, f x = 0) (hw : ∀ x ∈ W, g x = 0) :
