@@ -26,14 +26,15 @@ reduction from real to rational weights by hand in Lemma 2.1.
 
 ## Typeset the combined paper
 
-With a full TeX Live installation, run the following in a clean copy.
+With a full TeX Live 2026 installation, run the following in a clean copy.
 
 ```sh
 cd papers/bounds
-export TZ=UTC SOURCE_DATE_EPOCH=1798145641 FORCE_SOURCE_DATE=1
+export TZ=UTC SOURCE_DATE_EPOCH=1798511805 FORCE_SOURCE_DATE=1
 pdflatex -no-shell-escape -halt-on-error bounds.tex
 pdflatex -no-shell-escape -halt-on-error bounds.tex
 pdflatex -no-shell-escape -halt-on-error bounds.tex
 ```
 
 Check the log for unresolved references before reading the generated PDF.
+The expected SHA256 checksum of `bounds.pdf` is `c20b90a6827be98800fc4da56dbcf6766556de620cd8d63cdf2fc19f8b427772`.

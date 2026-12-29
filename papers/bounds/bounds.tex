@@ -39,7 +39,7 @@ A legal placement of $k$ queens on the $n\times n$ board extends if $n-k$ furthe
 \[
 0.1123095\le\liminf_{n\to\infty}\frac{\qc(n)}{n}\le\limsup_{n\to\infty}\frac{\qcf(n)}{n}\le\alpha<0.211966 .
 \]
-We construct fractional weights on an enlarged cyclic board. A Fourier estimate for the deleted lines gives a uniform margin beyond one ninth. We then round the weights deterministically on the original square. The upper bound uses a central configuration built as a product of an order 13 solution with a toroidal solution, which has smaller diagonal offsets than the configurations used before. Lean~4 with Mathlib verifies the lower bound including rounding, and the upper bound for ordinary completions and fractional completions with rational weights. We prove the reduction from real to rational weights by hand (Lemma~\ref{lem:rational}). We give no numerical starting size for the lower bound. The upper bound holds from $n=441$, with the decimal form $0.211966n$ verified for $n\ge 61\,030\,304$.
+We construct fractional weights on an enlarged cyclic board. A Fourier estimate for the deleted lines gives a uniform margin beyond one ninth. We then round the weights deterministically on the original square. The upper bound uses a central configuration built as a product of an order 13 solution with a toroidal solution, which has smaller diagonal offsets than the configurations used before. Lean~4 with Mathlib verifies the lower bound including rounding. It checks each upper estimate separately for ordinary completions and fractional completions with rational weights. We prove the reduction from real to rational weights by hand (Lemma~\ref{lem:rational}). We give no numerical starting size for the lower bound. The upper bound holds from $n=441$, with the decimal form $0.211966n$ verified for $n\ge 61\,030\,304$.
 \end{abstract}
 
 \maketitle
@@ -96,7 +96,7 @@ Two features of the upper bound are worth stating plainly. The blocking placemen
 We first give a construction at $0.10168n$ based on a table of weights on the ranks of free rows and columns. It illustrates the two ingredients needed for deterministic rounding: slack on every diagonal and a bound on each individual weight. The table method has a ceiling below $n/9$. To pass it we use a different construction. On a slightly larger cyclic board, pairs of line families meet in a particularly simple way. Comparing the values on lines that meet at deleted cells recovers enough weight to reach $0.1123095n$. The same rounding principle applies to both constructions.
 
 \subsection{Formal verification}
-We use Lean~4~\cite{Lean4} with Mathlib~\cite{Mathlib} for the formal proofs. The formal statements, the definitions they use, and the precise list of what is and is not checked are in Section~\ref{sec:formal}. Theorem~\ref{thm:lower} is checked in full, including rounding, with a single existential cutoff for all the permitted placements. Theorem~\ref{thm:upper} is checked for ordinary completions and for fractional completions with rational weights; the reduction from real to rational weights (Lemma~\ref{lem:rational}) is standard and is proved by hand only. All headline theorems depend only on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+We use Lean~4~\cite{Lean4} with Mathlib~\cite{Mathlib} for the formal proofs. The formal statements, the definitions they use, and the precise list of what is and is not checked are in Section~\ref{sec:formal}. Theorem~\ref{thm:lower} is checked in full, including rounding, with a single existential cutoff for all the permitted placements. Lean checks each upper estimate in Theorem~\ref{thm:upper} for ordinary completions and fractional completions with rational weights. The witnesses can differ between estimates (Section~\ref{sec:formal}). We prove by hand that one placement meets all applicable bounds and that real weights can be replaced by rational weights (Lemma~\ref{lem:rational}). All headline theorems depend only on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
 
 \subsection{Organization}
 Section~\ref{sec:upper} proves Theorem~\ref{thm:upper}. Sections~\ref{sec:frac} and~\ref{sec:round} give the table construction and deterministic rounding. Section~\ref{sec:joint} replaces the table by a line system and proves Theorem~\ref{thm:lower}. Section~\ref{sec:formal} describes the formalization. Section~\ref{sec:open} lists open questions.
@@ -113,7 +113,7 @@ If a legal placement has a fractional completion with real weights, it has one w
 The fractional completions form a polytope defined by finitely many linear equations and inequalities with integer coefficients, and each variable lies in $[0,1]$. A nonempty polytope of this kind has a vertex, determined by linearly independent tight constraints with integer coefficients, so the vertex is rational by Cramer's rule.
 \end{proof}
 
-The formal statement (Section~\ref{sec:formal}) expresses a rational fractional completion with common denominator $d$ as a multiset of squares in which every free row and column occurs exactly $d$ times and every diagonal at most $d$ times. Lemma~\ref{lem:rational} is not formalized.
+The formal statement (Section~\ref{sec:formal}) expresses a rational fractional completion with positive integer denominator $d$ as a multiset of squares. Each occupied line has residual capacity zero. Only squares sharing no line with a prescribed queen can occur. Each free row and column occurs exactly $d$ times and each free diagonal at most $d$ times. Lemma~\ref{lem:rational} is not formalized.
 
 \subsection{A permutation with small diagonal offsets}\label{sec:perm}
 For a permutation $P$ of $\{0,\dots,m-1\}$ define its \emph{energy}
@@ -157,7 +157,7 @@ Write each diagonal label of $P$ as $bL+\ell$ as above. For $L\neq0$ all labels 
 For any toroidal solution of order $b$, each of the two fine diagonal lists is a complete residue system modulo $b$. Replace each actual label $\ell$ by its representative $z\equiv\ell$ in $[-(b-1)/2,(b-1)/2]$. Either $|\ell|=|z|$ or $|\ell|+|z|=b$, and in both cases $\ell^2-z^2=b(|\ell|-|z|)$. Summing over both lists, $\sum z^2=2\cdot b(b^2-1)/12=b(b^2-1)/6$ and $\sum|z|=2\cdot(b^2-1)/4=(b^2-1)/2$. On the other hand the actual labels are $x-y$ and $x+y$ where the centred row and column coordinates $x,y$ each run over $[-(b-1)/2,(b-1)/2]$, so $\sum\ell^2=2\sum(x^2+y^2)=b(b^2-1)/3$. Hence $b\sum|\ell|=b\sum|z|+\sum\ell^2-\sum z^2$, which gives $E(f)=\sum|\ell|=\tfrac23(b^2-1)$. Finally $106b^2+\tfrac23(b^2-1)=\tfrac{320}{3}b^2-\tfrac23=\tfrac{320}{507}m^2-\tfrac23$.
 \end{proof}
 
-The same computation shows that every toroidal solution of order $m$ has energy exactly $\tfrac23(m^2-1)$ (this is formalized, see Section~\ref{sec:formal}). The product therefore lowers the leading coefficient of the energy from $2/3=0.6667$ to $320/507=0.6312$; the saving is exactly $6b^2$. Replacing $f$ by another toroidal solution cannot change $E(P)$.
+The same computation shows that every toroidal solution of order $m$ has energy exactly $\tfrac23(m^2-1)$ (this is formalized, see Section~\ref{sec:formal}). The product therefore lowers the leading coefficient of the energy from $2/3\approx0.6667$ to $320/507\approx0.6312$. The saving is exactly $6b^2$. Replacing $f$ by another toroidal solution cannot change $E(P)$.
 
 \subsection{A necessary condition for fractional completion}\label{sec:dual}
 Let $N$ be the largest odd integer at most $n$, let $m=13b$ as above with $3m\le N$, and set
@@ -237,7 +237,7 @@ Let $W_0$ be the $64\times64$ nonnegative integer table obtained by reflecting t
 A=90\,475\,516,\qquad U=6\,567\,168,\qquad D=64\,000\,420,
 \]
 where $A$ is every row and column sum, $U$ is the largest entry and
-$D$ is the largest total weight of a strict chain of either slope. The maximum weight of an increasing chain in an $i\times j$ prefix satisfies $P_{i,j}=\max(P_{i-1,j},P_{i,j-1},P_{i-1,j-1}+W_{ij})$, so these values are checked by a short dynamic program (ancillary \texttt{table\_check.py}, and in Lean).
+$D$ is the largest total weight of a strict chain of either slope. The maximum weight of an increasing chain in an $i\times j$ prefix satisfies $P_{i,j}=\max(P_{i-1,j},P_{i,j-1},P_{i-1,j-1}+W_{ij})$. The ancillary script \texttt{table\_check.py} computes both maxima. Lean verifies the common row and column sum $A$ and the entry bound $U$. It uses a potential to verify the chain bound $D$ for both slopes.
 
 Put $k_0=\lceil m/64\rceil$. Repeat each rank of $W_0$ $k_0$ times in both directions and crop to $m\times m$, giving a table $W$ on ranks. Row and column sums of $W$ lie in $[Ak_0-63U,Ak_0]$. Along a strict chain on the fine ranks, each coarse rank occurs in one run of at most $k_0$ consecutive positions; taking every $k_0$-th position along the chain splits it into $k_0$ strict coarse chains, so every strict chain of $W$ has weight at most $Dk_0$.
 
@@ -289,7 +289,7 @@ For the table construction we apply it with $E$ the free cells, the weights of S
 and an error parameter $\varepsilon=2(\lfloor m^{1/4}\rfloor+1)^3$. The side conditions hold once $m$ exceeds the explicit bound $N_m$ of \lean{Rounding.Final}. It contains the term $Q^4$ with $Q=\lceil16/\min(x,y)\rceil+1$, $x=p^4/1000$ and $y=\lambda^2/(8e^{C})$, so $N_m\ge(128e^{C}/\lambda^2)^4$ and $\log N_m$ is dominated by $4C$. The inner theorem \lean{Rounding.Final.extends\_10168} holds from $2N_m$; the wrapper \lean{every\_placement\_extends} uses the witness $2N_m+1$, which suffices; we make no claim of minimality. We sketch the three steps of the proof of Theorem~\ref{thm:round}; full details are in the Lean files named.
 
 \subsection{Step 1: splitting the diagonals (\lean{Rounding.Frame.split})}
-Assign to each diagonal label a bit, first for sum labels and then for difference labels. A cell is a \emph{main} cell if both its labels get $0$ and a \emph{reserve} cell if both get $1$; main and reserve cells share no diagonal. For bits of mean $p$, consider the potential
+Assign to each diagonal label a bit, first for sum labels and then for difference labels. A cell is a \emph{main} cell if both its labels get $0$ and a \emph{reserve} cell if both get $1$; main and reserve cells share no diagonal. For each family, average over independent bits of mean $p$, weighting each assignment by the product of its bit weights. Consider the potential
 \[
 \Psi=\sum_{v\ \text{axis}}\Bigl[\Bigl(\sum_{e\in M\cap v}w_ey_e\Bigr)^4+\Bigl(\sum_{e\in R\cap v}y_e\Bigr)^4\Bigr]+\operatorname{tr}\bigl((ZZ^{\mathsf T})^2\bigr),
 \]
@@ -307,7 +307,7 @@ Given an unmatched row $x$ and unmatched column $y$, with current matched pairs 
 \[
 (x,c_i),\quad(r_i,c_h),\quad(r_h,c_j),\quad(r_j,y)
 \]
-whose diagonals avoid the current set. Exchanging the three matched cells $(r_i,c_i)$, $(r_h,c_h)$, $(r_j,c_j)$ for these four increases the rainbow set by one. Interference with earlier placements is excluded first, by restricting the reserve to cells whose labels avoid the current set (\lean{Rounding.Frame.complete}). On that restricted reserve, the degree and rectangle bounds of Step~1 and the quantitative inequality on $\gamma$ used in \lean{Rounding.Walk} give at least of order $m^3$ walks, and at most $15|P|^2$ of them are degenerate, where $P$ is the current set: the fifteen bad events are three repetitions of indices and twelve coincidences of same-family diagonals among the four proposed cells, two for each pair. Since at most $\eta m$ augmentations are needed, the reserve labels used by earlier augmentations do not exhaust the count, and induction finishes the completion.
+whose diagonals avoid the current set. Exchanging the three matched cells $(r_i,c_i)$, $(r_h,c_h)$, $(r_j,c_j)$ for these four increases the rainbow set by one. We first restrict the reserve to clean cells (\lean{Rounding.Frame.complete}). The clean cells avoid all diagonals of the current rainbow set. The exchange reuses the rows and columns of the three matched cells it removes. On that restricted reserve, the degree and rectangle bounds of Step~1 and the quantitative inequality on $\gamma$ used in \lean{Rounding.Walk} give at least of order $m^3$ walks, and at most $15|P|^2$ of them are degenerate, where $P$ is the current set: the fifteen bad events are three repetitions of indices and twelve coincidences of same-family diagonals among the four proposed cells, two for each pair. Since at most $\eta m$ augmentations are needed, the reserve labels used by earlier augmentations do not exhaust the count, and induction finishes the completion.
 
 \begin{proof}[Completion at the table rate]
 Section~\ref{sec:frac} supplies the hypotheses of Theorem~\ref{thm:round} on the frame of free rows and columns, and Theorem~\ref{thm:round} returns $m=n-k$ free cells forming a rainbow set. Together with the given queens they form an $n$-queens solution. Formally this is \lean{Rounding.Final.every\_placement\_extends}, transferred to the board-level statement in \lean{Audit135.full\_10168}.
@@ -458,7 +458,7 @@ $\widehat f(u)=\sum_{t\in G}f(t)e^{-2\pi iut/N}$. Put
  b_a(u)=1-\nu_a(u),\quad c_a(u)=\min\{b_a(u),\delta\},
  \qquad \delta=.318 .\end{gathered}
 \]
-All four functions are even. In particular each pair $\{u,-u\}$ contributes twice its value at one representative. In the following formulas finite decimals
+All four functions are even. Each nonzero pair $\{u,-u\}$ contributes twice its value at one representative. Zero occurs once. In the following formulas finite decimals
 are exact. Set $t=1.91$, $w=(1-\delta)/t=682/1910$,
 $e=(2-t)^2=.09^2$. For a family $a$, let $a'$ be the other member
 of its pair $\{r,c\}$ or $\{+,-\}$. Define
@@ -612,7 +612,7 @@ For $j\ge4$ the first bound follows from
 \]
 since $c(u)=.318-(\nu(u)-.682)_+$. Indeed, if this failed then
 \lean{FourMass198.rigidity} applies (the sum would be at least $1.388$).
-It places the frequencies with $\nu(u)>.682$ exactly at
+It places the nonzero frequencies with $\nu(u)>.682$ exactly at
 $\pm a,\pm2a,\pm3a,\pm4a$ for some $a\ne0$. Hence
 $\sum_{i=1}^4\nu(ia)\ge3.42827$, contradicting \lean{Ninth204.peak}.
 This is the argument in \texttt{Total205/Final.lean}.
@@ -653,10 +653,12 @@ For $\rho_*=560684/5000001$, the average is therefore at least
  \left[\left(1-\frac{2r_l+1/10000}{2\rho_*}\right)_+^2
        -\frac1{2(10000\rho_*)^2}\right].
 \]
-Indeed, apply the clipped convolution bound to differences:
-for a set of $Q\le 2k$ labels take $l'=\lfloor(2k-Q)/2\rfloor$.
+For a set of $Q\le 2k-2$ labels, apply the clipped convolution bound
+to differences with $l'=\lfloor(2k-Q)/2\rfloor$.
 At most $Ql'$ of the clipped mass lies in the set, so the mass
-outside is at least $((2k-Q)^2-1-h_0^2)/4$. For $Q>2k$ use zero.
+outside is at least $((2k-Q)^2-1-h_0^2)/4$. For $Q=2k-1$ or $Q=2k$
+this bound is nonpositive, so it follows from nonnegativity alone.
+For $Q>2k$ use zero.
 This proves the displayed bound by summing the nested arc complements.
 For a short way to check the arithmetic, decrease $\rho_*$ to
 $.112136$ and increase the subtracted error to $10^{-6}$.

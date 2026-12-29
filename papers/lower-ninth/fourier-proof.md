@@ -48,7 +48,7 @@ $$
 
 Thus $NC\ge k\sum_i E_i$ ([Edge176.total, of_lines](../../Queens/Bounds/Edge176/Total.lean)). We need $E_i\ge\beta N\sum_t y_i(t)^2$ for each family. The missing zero frequency will be recovered using $y_i=0$ on $D_i$.
 
-**Coupling.** Fix $S=D_b$ and sort $\nu_b(a)$ decreasingly as $u_1,u_2,\dots$, one representative per nonzero pair $\{\pm a\}$. Phase-align characters $U,V$ of frequencies $a,b$ to have nonnegative averages on $S$. Average $|1-xU-y\overline V|^2\ge0$ for $x,y\ge0$ ([Signal175.signal](../../Queens/Bounds/Signal175/Linear.lean)). The sumset of zero and the first $i$ signed pairs with zero and the first $j$ signed pairs has size at least $2(i+j)+1$ by the small-set Cauchy–Davenport bound. Thus some sum avoids zero and the first $i+j-1$ pairs. For $i+j\le10$ this yields ([Arc175.bridge](../../Queens/Bounds/Arc175/Rank.lean), [Signal175.actual](../../Queens/Bounds/Signal175/Actual.lean))
+**Coupling.** Fix $S=D_b$ and sort $\nu_b(a)$ decreasingly as $u_1,u_2,\dots$, one representative per nonzero pair $\{\pm a\}$. Phase-align characters $U,V$ of frequencies $a,b$ to have nonnegative averages on $S$. Average $|1-xU-y\overline V|^2\ge0$ for $x,y\ge0$ ([Signal175.signal](../../Queens/Bounds/Signal175/Linear.lean)). For positive $i,j$ with $i+j\le10$, take the first $i$ signed pairs together with zero and the first $j$ signed pairs together with zero. By the small-set Cauchy–Davenport bound their sumset has at least $2(i+j)+1$ elements. Thus some sum avoids zero and the first $i+j-1$ pairs. This yields ([Arc175.bridge](../../Queens/Bounds/Arc175/Rank.lean), [Signal175.actual](../../Queens/Bounds/Signal175/Actual.lean))
 
 $$
  2xu_i+2yu_j\le1+x^2+y^2+2xyu_{i+j}.

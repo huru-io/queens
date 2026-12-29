@@ -10,7 +10,7 @@ Coordinates start at zero. A legal placement uses each row, column and ordinary 
 
 Real feasibility here implies rational feasibility. The finitely many constraints have integer coefficients and bound each variable between zero and one. If the resulting polytope is nonempty, it has a vertex. Independent tight equations determine that vertex by rational elimination. Clearing denominators gives a single positive integer denominator as in the formal model. This argument connecting the two domains is written here and remains outside Lean.
 
-Following [Glock, Munhá Correia and Sudakov, §§1 and 5](https://arxiv.org/pdf/2111.11402), define \(q_c(n)\) and \(q_c^*(n)\) to be the largest \(k\) for which every legal placement of **at most** \(k\) queens admits, respectively, an ordinary or fractional completion.
+For \(n\ge4\), following [Glock, Munhá Correia and Sudakov, §§1 and 5](https://arxiv.org/pdf/2111.11402), define \(q_c(n)\) and \(q_c^*(n)\) to be the largest \(k\in\{0,\dots,n\}\) for which every legal placement of **at most** \(k\) queens admits, respectively, an ordinary or fractional completion.
 
 **Theorem 1.** Let \(N\) be the largest odd integer at most \(n\). For every \(n\ge441\) there is a legal placement of \(m<\alpha N+53\) queens admitting no fractional completion. Thus
 \[
