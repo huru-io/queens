@@ -21,7 +21,7 @@ def records : List Record := [
 reflection-fixed legal five-sets. This does not verify search coverage. -/
 def balanced (r : Record) : Bool :=
   r.labelled + r.half + 2 * r.quarter == 8 * r.orbits
-
+/-- This checks the orbit arithmetic and the sum of the listed placement counts for sides 25 through 28, taking the counts as input. -/
 theorem certificate :
     records.map Record.side = [25, 26, 27, 28] ∧
     records.all balanced = true ∧

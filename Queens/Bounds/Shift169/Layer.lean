@@ -79,7 +79,7 @@ private theorem bounded {α β : Type} (A : Finset α) (B : Finset β) (r : ℕ)
         exact le_antisymm (le_of_not_gt fun e => non ⟨_,left x hx e⟩) (nn x hx)
       rw [sum_eq_zero empty]
       exact add_nonneg (mul_nonneg (Nat.cast_nonneg r) (sum_nonneg ng)) (mul_nonneg (Nat.cast_nonneg e) mp)
-
+/-- Let M ≥ 0 bound the first of two finite nonnegative families from above. For natural numbers r and e, suppose that for every t ≥ 0 the first family has at most r times as many entries strictly above t as the second, plus e. Then the first sum is at most r times the second sum plus eM. -/
 theorem layer_general {α β : Type} (A : Finset α) (B : Finset β) (r e : ℕ)
     (f : α → ℝ) (g : β → ℝ)
     (nn : ∀ x ∈ A, 0 ≤ f x) (ng : ∀ x ∈ B, 0 ≤ g x)
