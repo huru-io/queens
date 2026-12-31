@@ -132,7 +132,7 @@ theorem cover (B : Finset (ZMod N)) (density : N ≤ 20 * B.card)
   intro l hl eq
   rw [hn]
   exact Nat.find_min' h ⟨l,hl,eq.trans he,rfl⟩
-
+/-- Under the covering hypotheses, a subadditive cost vanishing at zero and bounded by K ≥ 0 on differences of elements of B is bounded by 40K everywhere. -/
 theorem global_cost (B : Finset (ZMod N)) (density : N ≤ 20 * B.card)
     (rough : 20 < N.minFac) (cost : ZMod N → ℝ) (zero : cost 0 = 0)
     (triangle : ∀ a b, cost (a + b) ≤ cost a + cost b)
